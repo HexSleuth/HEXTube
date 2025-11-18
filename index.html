@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<html lang="en">
+<head>
+    <meta <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HexMusic • User</title>
+  <style>
+    /* ==================== CONFIG & RESET ==================== */
+    :root {
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --primary: #ff3b5c;
+      --text: #ffffff;
+      --text-secondary: #b3b3b3;
+      --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [data-theme="light"] {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --text: #000000;
+      --text-secondary: #555555;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+    img { max-width:100%; display:block; }
+
+    /* ==================== SPLASH LOADER ==================== */
+    #splash {
+      position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:9999;
+      transition: opacity 0.8s; flex-direction:column; gap:20px;
+    }
+    #splash.hidden { opacity:0; pointer-events:none; }
+    .spinner {
+      width:60px; height:60px; border:5px solid var(--surface); border-top-color:var(--primary); border-radius:50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* ==================== LAYOUT ==================== */
+    header {
+      position:sticky; top:0; background:var(--bg); padding:12px 16px; border-bottom:1px solid #333; z-index:100; backdrop-filter:blur(10px);
+    }
+    .search-bar {
+      width:100%; padding:12px 16px; border-radius:30px; border:none; background:var(--surface); color:var(--text); font-size:16px;
+    }
+    .theme-toggle {
+      position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:24px; cursor:pointer;
+    }
+
+    /* Banner Carousel */
+    .carousel {
+      overflow:hidden; border-radius:var(--radius); margin:16px;
+    }
+    .carousel-inner {
+      display:flex; transition:transform 0.5s ease;
+    }
+    .banner {
+      min-width:100%; height:200px; object-fit:cover; border-radius:var(--radius);
+    }
+
+    /* Sections */
+    section { padding:0 16px 24px; }
+    h2 { margin:24px 16px 12px; font-size:20px; }
+    .grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:16px;
+    }
+    .card {
+      background:var(--surface); border-radius:var(--radius); overflow:hidden; cursor:pointer; transition:var(--transition);
+    }
+    .card:hover { transform:scale(1.05); }
+    .card img { width:100%; height:150px; object-fit:cover; }
+    .card-info { padding:12px; }
+    .card-title { font-weight:600; }
+    .card-artist { font-size:14px; color:var(--text-secondary); }
+
+    /* Bottom Sheet Player */
+    #player-sheet {
+      position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top-left-radius:24px; border-top-right-radius:24px;
+      transform:translateY(100%); transition:var(--transition); z-index:200; max-height:90vh; overflow-y:auto;
+    }
+    #player-sheet.active { transform:translateY(0); }
+    .player-header {
+      padding:16px; text-align:center; border-bottom:1px solid #333; position:relative;
+    }
+    .drag-handle {
+      width:40px; height:5px; background:#666; border-radius:10px; margin:0 auto 16px;
+    }
+    .album-art-container {
+      width:250px; height:250px; margin:20px auto; border-radius:50%; overflow:hidden; animation: rotate 20s linear infinite paused;
+    }
+    .album-art-container.playing { animation-play-state:running; }
+    @keyframes rotate { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    .controls {
+      display:flex; justify-content:center; align-items:center; gap:30px; margin:20px 0;
+    }
+    .controls button { background:none; border:none; font-size:32px; cursor:pointer; color:var(--text); }
+    .progress-container {
+      padding:0 20px; margin-bottom:20px;
+    }
+    .progress {
+      height:6px; background:#444; border-radius:3px; overflow:hidden; position:relative; cursor:pointer;
+    }
+    .progress-fill {
+      height:100%; background:var(--primary); width:0%; transition:width 0.1s;
+    }
+    .progress-handle {
+      position:absolute; top:50%; right:0; width:16px; height:16px; background:var(--primary); border-radius:50%;
+      transform:translate(50%, -50%); opacity:0; transition:opacity 0.2s;
+    }
+    .progress:hover .progress-handle { opacity:1; }
+
+    /* Modal */
+    .modal {
+      position:fixed; inset:0; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:300;
+    }
+    .modal.active { display:flex; }
+    .modal-content {
+      background:var(--surface); padding:32px; border-radius:var(--radius); text-align:center; max-width:90%;
+    }
+
+    /* Mini Player Bar */
+    #mini-player {
+      position:fixed; bottom:0; left:0; right:0; background:var(--surface); padding:12px 16px; display:none; align-items:center; border-top:1px solid #333; z-index:150;
+    }
+    #mini-player.active { display:flex; }
+    #mini-player img { width:50px; height:50px; border-radius:8px; margin-right:12px; }
+    .mini-info { flex:1; }
+    .mini-title { font-weight:600; }
+    .mini-artist { font-size:14px; color:var(--text-secondary); }
+
+    /* Utilities */
+    .btn { padding:10px 20px; background:var(--primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:600; }
+    .heart { font-size:28px; cursor:pointer; }
+    .liked { color:var(--primary); }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="spinner"></div>
+    <h1 style="font-size:28px;">HexMusic</h1>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <input type="text" class="search-bar" placeholder="Search songs, artists..." id="searchInput"/>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+  </header>
+
+  <!-- Banner Carousel -->
+  <div class="carousel">
+    <div class="carousel-inner" id="carouselInner"></div>
+  </div>
+
+  <!-- Sections -->
+  <section>
+    <h2>Trending Now</h2>
+    <div class="grid" id="songGrid"></div>
+  </section>
+
+  <!-- Mini Player -->
+  <div id="mini-player">
+    <img id="miniArt" src="" alt=""/>
+    <div class="mini-info">
+      <div class="mini-title" id="miniTitle"></div>
+      <div class="mini-artist" id="miniArtist"></div>
+    </div>
+    <button id="miniPlayPause">▶️</button>
+  </div>
+
+  <!-- Bottom Sheet Player -->
+  <div id="player-sheet">
+    <div class="player-header">
+      <div class="drag-handle"></div>
+      <h3 id="playerTitle">Song Title</h3>
+      <p id="playerArtist">Artist</p>
+    </div>
+    <div style="text-align:center;">
+      <div class="album-art-container" id="albumArtContainer">
+        <img id="playerAlbumArt" src="" alt="Album Art"/>
+      </div>
+      <div style="margin:20px 0;">
+        <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-handle"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prevBtn">⏮️</button>
+        <button id="playPauseBtn">▶️</button>
+        <button id="nextBtn">⏭️</button>
+      </div>
+      <div style="display:flex; justify-content:center; gap:40px; margin-top:20px;">
+        <span class="heart" id="likeBtn">❤️</span>
+        <span id="downloadBtn">⬇️ Download</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Modal -->
+  <div class="modal" id="premiumModal">
+    <div class="modal-content">
+      <h2>Premium Required</h2>
+      <p>Like ❤️ and Download ⬇️ are premium features.</p>
+      <button class="btn" id="goPremiumBtn">Go Premium</button>
+      <button style="margin-top:12px; background:none; color:var(--text-secondary);" id="closeModal">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="audio" preload="metadata"></audio>
+
+<script type="module">
+/* ==================== CONFIG ==================== */
+const CONFIG = {
+  STORAGE_KEY: 'hexmusic_data',
+  USERS_KEY: 'hexmusic_users',
+  CURRENT_USER: 'current_user_id', // simple single-user simulation
+  DEFAULT_BANNERS: [
+    { image: 'https://images.unsplash.com/photo-1614149162883-504ce4d13909?w=800', link: '#' },
+    { image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800', link: '#' }
+  ],
+  DEFAULT_SONGS: [
+    {id:1,title:"Midnight City",artist:"M83",src:"https://cdn.pixabay.com/audio/2024/04/18/03-14-57-394_6jL.mp3",cover:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400"},
+    {id:2,title:"Electric Feel",artist:"MGMT",src:"https://cdn.pixabay.com/audio/2023/09/26/12-42-25-7_3k6.mp3",cover:"https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=400"},
+    {id:3,title:"Blinding Lights",artist:"The Weeknd",src:"https://cdn.pixabay.com/audio/2024/04/30/03-10-08-381_6jL.mp3",cover:"https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=400"},
+    {id:4,title:"Levitating",artist:"Dua Lipa",src:"https://cdn.pixabay.com/audio/2024/05/21/19-57-42-963_6jL.mp3",cover:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400"},
+    {id:5,title:"Dreams",artist:"Fleetwood Mac",src:"https://cdn.pixabay.com/audio/2023/11/03/14-36-58-828_6jL.mp3",cover:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400"},
+    {id:6,title:"Heat Waves",artist:"Glass Animals",src:"https://cdn.pixabay.com/audio/2024/01/25/17-28-25-381_6jL.mp3",cover:"https://images.unsplash.com/photo-1574270549513-0db6e4d2b9e4?w=400"}
+  ]
+};
+
+/* ==================== STORAGE ==================== */
+const Storage = {
+  get() {
+    const data = localStorage.getItem(CONFIG.STORAGE_KEY);
+    return data ? JSON.parse(data) : { songs: CONFIG.DEFAULT_SONGS, banners: CONFIG.DEFAULT_BANNERS, settings: { upi: "", qr: "", monthlyPrice: 99, yearlyPrice: 999 }, users: {} };
+  },
+  save(data) {
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(data));
+  },
+  getCurrentUser() {
+    const id = localStorage.getItem(CONFIG.CURRENT_USER) || 'user_001';
+    if (!id || id === 'null') {
+      localStorage.setItem(CONFIG.CURRENT_USER, 'user_001');
+      return 'user_001';
+    }
+    return id;
+  },
+  isPremium() {
+    const users = JSON.parse(localStorage.getItem(CONFIG.USERS_KEY) || '{}');
+    const uid = this.getCurrentUser();
+    return users[uid]?.isPremium || false;
+  },
+  likeSong(songId) {
+    const users = JSON.parse(localStorage.getItem(CONFIG.USERS_KEY) || '{}');
+    const uid = this.getCurrentUser();
+    if (!users[uid]) users[uid] = { likes: [], queue: [], recentlyPlayed: [] };
+    if (!users[uid].likes.includes(songId)) {
+      users[uid].likes.push(songId);
+      localStorage.setItem(CONFIG.USERS_KEY, JSON.stringify(users));
+    }
+  },
+  isLiked(songId) {
+    const users = JSON.parse(localStorage.getItem(CONFIG.USERS_KEY) || '{}');
+    const uid = this.getCurrentUser();
+    return users[uid]?.likes?.includes(songId) || false;
+  }
+};
+
+/* ==================== UI ==================== */
+const UI = {
+  init() {
+    this.loadTheme();
+    this.renderBanners();
+    this.renderSongs();
+    setTimeout(() => document.getElementById('splash').classList.add('hidden'), 1500);
+
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', e => this.filterSongs(e.target.value));
+    document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
+    document.getElementById('mini-player').addEventListener('click', () => this.openPlayerSheet());
+    document.getElementById('goPremiumBtn').addEventListener('click', () => {
+      alert("Contact admin via UPI to upgrade!");
+    });
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('premiumModal').classList.remove('active');
+    });
+  },
+  loadTheme() {
+    const theme = localStorage.getItem('hexmusic_theme') || 'dark';
+    document.body.setAttribute('data-theme', theme);
+    document.getElementById('themeToggle').textContent = theme === 'light' ? '🌙' : '☀️';
+  },
+  toggleTheme() {
+    const current = document.body.getAttribute('data-theme');
+    const newTheme = current === 'light' ? 'dark' : 'light';
+    document.body.setAttribute('data-theme', newTheme);
+    localStorage.setItem('hexmusic_theme', newTheme);
+    document.getElementById('themeToggle').textContent = newTheme === 'light' ? '🌙' : '☀️';
+  },
+  renderBanners() {
+    const data = Storage.get();
+    const container = document.getElementById('carouselInner');
+    container.innerHTML = data.banners.map(b => `
+      <a href="${b.link}" target="_blank"><img class="banner" src="${b.image}" alt="Promo"></a>
+    `).join('');
+  },
+  renderSongs(filter = '') {
+    const data = Storage.get();
+    const filtered = data.songs.filter(s => 
+      s.title.toLowerCase().includes(filter.toLowerCase()) ||
+      s.artist.toLowerCase().includes(filter.toLowerCase())
+    );
+    const grid = document.getElementById('songGrid');
+    grid.innerHTML = filtered.map(song => `
+      <div class="card" data-id="${song.id}">
+        <img src="${song.cover}" alt="${song.title}">
+        <div class="card-info">
+          <div class="card-title">${song.title}</div>
+          <div class="card-artist">${song.artist}</div>
+        </div>
+      </div>
+    `).join('');
+    // Click to play
+    grid.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => Player.playSong(song));
+    });
+  },
+  filterSongs(term) {
+    this.renderSongs(term);
+  },
+  openPlayerSheet() {
+    document.getElementById('player-sheet').classList.add('active');
+  }
+};
+
+/* ==================== PLAYER ==================== */
+const Player = {
+  currentSong: null,
+  queue: [],
+  audio: document.getElementById('audio'),
+  isPlaying: false,
+
+  playSong(song) {
+    this.currentSong = song;
+    this.audio.src = song.src;
+    this.audio.play().catch(e => console.log("Play blocked until user gesture"));
+
+    // Update UI
+    document.getElementById('miniTitle').textContent = song.title;
+    document.getElementById('miniArtist').textContent = song.artist;
+    document.getElementById('miniArt').src = song.cover;
+    document.getElementById('playerTitle').textContent = song.title;
+    document.getElementById('playerArtist').textContent = song.artist;
+    document.getElementById('playerAlbumArt').src = song.cover;
+    document.getElementById('mini-player').classList.add('active');
+    document.getElementById('albumArtContainer').classList.add('playing');
+    document.getElementById('playPauseBtn').textContent = '⏸️';
+    document.getElementById('miniPlayPause').textContent = '⏸️';
+
+    this.isPlaying = true;
+
+    // Like button state
+    document.getElementById('likeBtn').classList.toggle('liked', Storage.isLiked(song.id));
+
+    // Recently played
+    let users = JSON.parse(localStorage.getItem(CONFIG.USERS_KEY) || '{}');
+    const uid = Storage.getCurrentUser();
+    if (!users[uid]) users[uid] = { recentlyPlayed: [] };
+    users[uid].recentlyPlayed = [users[uid].recentlyPlayed, song.id].slice(-10);
+    localStorage.setItem(CONFIG.USERS_KEY, JSON.stringify(users));
+  },
+
+  togglePlayPause() {
+    if (this.audio.paused) {
+      this.audio.play();
+      document.getElementById('playPauseBtn').textContent = '⏸️';
+      document.getElementById('miniPlayPause').textContent = '⏸️';
+      document.getElementById('albumArtContainer').classList.add('playing');
+    } else {
+      this.audio.pause();
+      document.getElementById('playPauseBtn').textContent = '▶️';
+      document.getElementById('miniPlayPause').textContent = '▶️';
+      document.getElementById('albumArtContainer').classList.remove('playing');
+    }
+  }
+};
+
+// Audio Event Listeners
+Player.audio.addEventListener('timeupdate', () => {
+  const { currentTime, duration } = Player.audio;
+  if (!duration) return;
+  const percent = (currentTime / duration) * 100;
+  document.getElementById('progressFill').style.width = percent + '%';
+  document.getElementById('currentTime').textContent = formatTime(currentTime);
+  document.getElementById('duration').textContent = formatTime(duration);
+});
+
+Player.audio.addEventListener('ended', () => {
+  document.getElementById('playPauseBtn').textContent = '▶️';
+  document.getElementById('albumArtContainer').classList.remove('playing');
+});
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+// Controls
+document.getElementById('playPauseBtn').addEventListener('click', () => Player.togglePlayPause());
+document.getElementById('miniPlayPause').addEventListener('click', e => { e.stopPropagation(); Player.togglePlayPause(); });
+
+document.getElementById('likeBtn').addEventListener('click', () => {
+  if (!Storage.isPremium()) {
+    document.getElementById('premiumModal').classList.add('active');
+    return;
+  }
+  Storage.likeSong(Player.currentSong.id);
+  document.getElementById('likeBtn').classList.add('liked');
+});
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  if (!Storage.isPremium()) {
+    document.getElementById('premiumModal').classList.add('active');
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = Player.currentSong.src;
+  a.download = `${Player.currentSong.title}.mp3`;
+  a.click();
+});
+
+// Progress bar seek
+document.getElementById('progressBar').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const percent = x / rect.width;
+  Player.audio.currentTime = percent * Player.audio.duration;
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); Player.togglePlayPause(); }
+  if (e.code === 'ArrowLeft') { Player.audio.currentTime -= 5; }
+  if (e.code === 'ArrowRight') { Player.audio.currentTime += 5; }
+});
+
+// 🔥 OPTIONAL FIREBASE INTEGRATION (uncomment to use)
+// import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+// import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+// const firebaseConfig = { ... }; // paste from prompt
+// const app = initializeApp(firebaseConfig);
+// const db = getFirestore(app);
+
+// Init
+UI.init();
+</script>
+</body>
+</html>
