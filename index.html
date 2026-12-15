@@ -139,6 +139,10 @@
         background: #000000;
         box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
       }
+      .yt-player-theater {
+        border-radius: 16px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      }
       .yt-video-element {
         width: 100%;
         height: 100%;
@@ -386,209 +390,209 @@
       const TRANSLATIONS = {
         en: {
           nav_home: 'Home', nav_music: 'Music', nav_shorts: 'Shorts', nav_library: 'Library', nav_saved: 'Saved',
-          search_placeholder: 'Search HEXTube or paste a URL...', clear: 'Clear', refresh: 'Refresh',
+          search_placeholder: 'Search HEXTube or paste a URL...', clear: 'Clear', refresh: 'Refresh', load_more: 'Load more videos', loading_more: 'Loading more...',
           cat_all: 'All', cat_today: 'Today', cat_videos: 'Videos', cat_music: 'Music', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'No videos found', no_videos_sub: 'Try a different search phrase or paste a direct YouTube link above.',
           back: 'Back', retry: 'Retry', open_youtube: 'Open on YouTube', stream_unavailable: 'Stream unavailable',
           like: 'Like', liked: 'Liked', subscribe: 'Subscribe', subscribed: 'Subscribed', download: 'Download', open_in_music: 'Open in Music', up_next: 'Up Next',
           music_title: 'HEX Music', music_sub: 'Ad-free audio streaming, synced lyrics, and live radio', search_music: 'Search songs, artists...',
           show_lyrics: 'Show Lyrics', hide_lyrics: 'Hide Lyrics', lyrics: 'LYRICS', no_lyrics: 'No synced lyrics found',
-          quick_picks: 'Quick Picks & Tracks', live_radio: 'Live Radio', live_radio_sub: 'FM/AM & internet radio stations worldwide', search_stations: 'Search stations...', all_countries: 'All Countries',
+          quick_picks: 'Quick Picks & Tracks', load_more_tracks: 'Load more tracks', live_radio: 'Live Radio', live_radio_sub: 'FM/AM & internet radio stations worldwide', search_stations: 'Search stations...', all_countries: 'All Countries',
           library_title: 'Library', library_sub: 'Your watch history, liked videos, and subscriptions', clear_history: 'Clear history',
           tab_history: 'History', tab_liked: 'Liked', tab_subscriptions: 'Subscriptions',
           saved_title: 'Downloads', saved_sub: 'High-quality videos and audio saved for offline playback', videos: 'Videos', music: 'Music',
           settings_title: 'Settings', settings_sub: 'Ad-free playback, synced lyrics, live radio & direct HD downloads',
-          sec_customization: 'Customization', sec_language: 'Language', sec_notifications: 'Notifications', sec_player: 'Player', sec_storage: 'Data & Storage', sec_about: 'About',
+          sec_customization: 'Customization', sec_language: 'Language', sec_notifications: 'Notifications', sec_player: 'Player & Interface', sec_storage: 'Data & Storage', sec_about: 'About',
           appearance_title: 'Appearance & Theme', appearance_sub: '71 color palettes, customColors studio, glass intensity, mini player style',
           language_title: 'Language', search_languages: 'Search languages...', languages_available: 'languages available · stored locally',
           clear_searches: 'Clear searches', developer: 'Developer', donate: 'Donate', donate_sub: 'Support via UPI QR or direct UPI app', version: 'Version', up_to_date: 'Up to date',
         },
         hi: {
           nav_home: 'होम', nav_music: 'संगीत', nav_shorts: 'शॉर्ट्स', nav_library: 'लाइब्रेरी', nav_saved: 'सहेजे गए',
-          search_placeholder: 'HEXTube खोजें या URL पेस्ट करें...', clear: 'साफ़ करें', refresh: 'रीफ़्रेश',
+          search_placeholder: 'HEXTube खोजें या URL पेस्ट करें...', clear: 'साफ़ करें', refresh: 'रीफ़्रेश', load_more: 'और वीडियो लोड करें', loading_more: 'लोड हो रहा है...',
           cat_all: 'सभी', cat_today: 'आज', cat_videos: 'वीडियो', cat_music: 'संगीत', cat_gaming: 'गेमिंग', cat_tech: 'टेक',
           no_videos: 'कोई वीडियो नहीं मिला', no_videos_sub: 'अलग खोज शब्द आज़माएँ या सीधे YouTube लिंक पेस्ट करें।',
           back: 'वापस', retry: 'पुनः प्रयास करें', open_youtube: 'YouTube पर खोलें', stream_unavailable: 'स्ट्रीम उपलब्ध नहीं है',
           like: 'पसंद', liked: 'पसंद किया गया', subscribe: 'सदस्यता लें', subscribed: 'सदस्यता ली गई', download: 'डाउनलोड', open_in_music: 'संगीत में खोलें', up_next: 'आगे',
           music_title: 'HEX संगीत', music_sub: 'विज्ञापन-मुक्त ऑडियो स्ट्रीमिंग, सिंक लिरिक्स और लाइव रेडियो', search_music: 'गाने, कलाकार खोजें...',
           show_lyrics: 'लिरिक्स दिखाएँ', hide_lyrics: 'लिरिक्स छुपाएँ', lyrics: 'लिरिक्स', no_lyrics: 'कोई सिंक लिरिक्स नहीं मिला',
-          quick_picks: 'त्वरित विकल्प और ट्रैक', live_radio: 'लाइव रेडियो', live_radio_sub: 'दुनिया भर के FM/AM और इंटरनेट रेडियो स्टेशन', search_stations: 'स्टेशन खोजें...', all_countries: 'सभी देश',
+          quick_picks: 'त्वरित विकल्प और ट्रैक', load_more_tracks: 'और गाने लोड करें', live_radio: 'लाइव रेडियो', live_radio_sub: 'दुनिया भर के FM/AM और इंटरनेट रेडियो स्टेशन', search_stations: 'स्टेशन खोजें...', all_countries: 'सभी देश',
           library_title: 'लाइब्रेरी', library_sub: 'आपका देखने का इतिहास, पसंद किए गए वीडियो और सदस्यताएँ', clear_history: 'इतिहास साफ़ करें',
           tab_history: 'इतिहास', tab_liked: 'पसंद किए गए', tab_subscriptions: 'सदस्यताएँ',
           saved_title: 'डाउनलोड', saved_sub: 'ऑफ़लाइन प्लेबैक के लिए सहेजे गए उच्च-गुणवत्ता वाले वीडियो और ऑडियो', videos: 'वीडियो', music: 'संगीत',
           settings_title: 'सेटिंग्स', settings_sub: 'विज्ञापन-मुक्त प्लेबैक, सिंक लिरिक्स, लाइव रेडियो और HD डाउनलोड',
-          sec_customization: 'कस्टमाइज़ेशन', sec_language: 'भाषा', sec_notifications: 'सूचनाएँ', sec_player: 'प्लेयर', sec_storage: 'डेटा और स्टोरेज', sec_about: 'जानकारी',
+          sec_customization: 'कस्टमाइज़ेशन', sec_language: 'भाषा', sec_notifications: 'सूचनाएँ', sec_player: 'प्लेयर और इंटरफ़ेस', sec_storage: 'डेटा और स्टोरेज', sec_about: 'जानकारी',
           appearance_title: 'रूप और थीम', appearance_sub: '71 रंग पैलेट, कस्टम रंग, ग्लास तीव्रता, मिनी प्लेयर शैली',
           language_title: 'भाषा', search_languages: 'भाषाएँ खोजें...', languages_available: 'भाषाएँ उपलब्ध · स्थानीय रूप से सहेजी गई',
           clear_searches: 'खोज साफ़ करें', developer: 'डेवलपर', donate: 'दान करें', donate_sub: 'UPI QR या सीधे UPI ऐप से सहायता करें', version: 'संस्करण', up_to_date: 'अप टू डेट',
         },
         bn: {
           nav_home: 'হোম', nav_music: 'মিউজিক', nav_shorts: 'শর্টস', nav_library: 'লাইব্রেরি', nav_saved: 'সেভড',
-          search_placeholder: 'HEXTube খুঁজুন বা URL পেস্ট করুন...', clear: 'মুছুন', refresh: 'রিফ্রেশ',
+          search_placeholder: 'HEXTube খুঁজুন বা URL পেস্ট করুন...', clear: 'মুছুন', refresh: 'রিফ্রেশ', load_more: 'আরও ভিডিও লোড করুন', loading_more: 'লোড হচ্ছে...',
           cat_all: 'সব', cat_today: 'আজকের', cat_videos: 'ভিডিও', cat_music: 'মিউজিক', cat_gaming: 'গেমিং', cat_tech: 'টেক',
           no_videos: 'কোনো ভিডিও পাওয়া যায়নি', no_videos_sub: 'অন্য শব্দ দিয়ে খুঁজুন বা সরাসরি YouTube লিংক পেস্ট করুন।',
           back: 'ফিরুন', retry: 'আবার চেষ্টা করুন', open_youtube: 'YouTube-এ খুলুন', stream_unavailable: 'স্ট্রিম অনুপলব্ধ',
           like: 'লাইক', liked: 'লাইক করা হয়েছে', subscribe: 'সাবস্ক্রাইব', subscribed: 'সাবস্ক্রাইবড', download: 'ডাউনলোড', open_in_music: 'মিউজিকে খুলুন', up_next: 'পরবর্তী',
           music_title: 'HEX মিউজিক', music_sub: 'বিজ্ঞাপনমুক্ত অডিও স্ট্রিমিং, সিঙ্ক লিরিক্স ও লাইভ রেডিও', search_music: 'গান, শিল্পী খুঁজুন...',
           show_lyrics: 'লিরিক্স দেখুন', hide_lyrics: 'লিরিক্স লুকান', lyrics: 'লিরিক্স', no_lyrics: 'কোনো সিঙ্ক লিরিক্স পাওয়া যায়নি',
-          quick_picks: 'দ্রুত পছন্দ ও ট্র্যাক', live_radio: 'লাইভ রেডিও', live_radio_sub: 'বিশ্বজুড়ে FM/AM এবং ইন্টারনেট রেডিও স্টেশন', search_stations: 'স্টেশন খুঁজুন...', all_countries: 'সব দেশ',
+          quick_picks: 'দ্রুত পছন্দ ও ট্র্যাক', load_more_tracks: 'আরও গান লোড করুন', live_radio: 'লাইভ রেডিও', live_radio_sub: 'বিশ্বজুড়ে FM/AM এবং ইন্টারনেট রেডিও স্টেশন', search_stations: 'স্টেশন খুঁজুন...', all_countries: 'সব দেশ',
           library_title: 'লাইব্রেরি', library_sub: 'আপনার দেখার ইতিহাস, পছন্দের ভিডিও ও সাবস্ক্রিপশন', clear_history: 'ইতিহাস মুছুন',
           tab_history: 'ইতিহাস', tab_liked: 'পছন্দের', tab_subscriptions: 'সাবস্ক্রিপশন',
           saved_title: 'ডাউনলোড', saved_sub: 'অফলাইন প্লেব্যাকের জন্য সংরক্ষিত HD ভিডিও ও অডিও', videos: 'ভিডিও', music: 'মিউজিক',
           settings_title: 'সেটিংস', settings_sub: 'বিজ্ঞাপনমুক্ত প্লেব্যাক, সিঙ্ক লিরিক্স, লাইভ রেডিও ও HD ডাউনলোড',
-          sec_customization: 'কাস্টমাইজেশন', sec_language: 'ভাষা', sec_notifications: 'নোটিফিকেশন', sec_player: 'প্লেয়ার', sec_storage: 'ডেটা ও স্টোরেজ', sec_about: 'সম্পর্কে',
+          sec_customization: 'কাস্টমাইজেশন', sec_language: 'ভাষা', sec_notifications: 'নোটিফিকেশন', sec_player: 'প্লেয়ার ও ইন্টারফেস', sec_storage: 'ডেটা ও স্টোরেজ', sec_about: 'সম্পর্কে',
           appearance_title: 'চেহারা ও থিম', appearance_sub: '৭১টি রঙের প্যালেট, কাস্টম কালার, গ্লাস তীব্রতা, মিনি প্লেয়ার স্টাইল',
           language_title: 'ভাষা', search_languages: 'ভাষা খুঁজুন...', languages_available: 'টি ভাষা উপলব্ধ · লোকালি সংরক্ষিত',
           clear_searches: 'খোঁজার ইতিহাস মুছুন', developer: 'ডেভেলপার', donate: 'সহায়তা করুন', donate_sub: 'UPI QR বা সরাসরি UPI অ্যাপের মাধ্যমে সহায়তা করুন', version: 'সংস্করণ', up_to_date: 'আপ টু ডেট',
         },
         es: {
           nav_home: 'Inicio', nav_music: 'Música', nav_shorts: 'Shorts', nav_library: 'Biblioteca', nav_saved: 'Guardado',
-          search_placeholder: 'Buscar en HEXTube o pegar URL...', clear: 'Limpiar', refresh: 'Actualizar',
+          search_placeholder: 'Buscar en HEXTube o pegar URL...', clear: 'Limpiar', refresh: 'Actualizar', load_more: 'Cargar más videos', loading_more: 'Cargando...',
           cat_all: 'Todo', cat_today: 'Hoy', cat_videos: 'Videos', cat_music: 'Música', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'No se encontraron videos', no_videos_sub: 'Prueba otra búsqueda o pega un enlace de YouTube.',
           back: 'Atrás', retry: 'Reintentar', open_youtube: 'Abrir en YouTube', stream_unavailable: 'Transmisión no disponible',
           like: 'Me gusta', liked: 'Te gusta', subscribe: 'Suscribirse', subscribed: 'Suscrito', download: 'Descargar', open_in_music: 'Abrir en Música', up_next: 'A continuación',
           music_title: 'HEX Música', music_sub: 'Audio sin anuncios, letras sincronizadas y radio en vivo', search_music: 'Buscar canciones, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'No se encontraron letras sincronizadas',
-          quick_picks: 'Selección rápida y pistas', live_radio: 'Radio en vivo', live_radio_sub: 'Emisoras FM/AM e internet de todo el mundo', search_stations: 'Buscar emisoras...', all_countries: 'Todos los países',
+          quick_picks: 'Selección rápida y pistas', load_more_tracks: 'Cargar más pistas', live_radio: 'Radio en vivo', live_radio_sub: 'Emisoras FM/AM e internet de todo el mundo', search_stations: 'Buscar emisoras...', all_countries: 'Todos los países',
           library_title: 'Biblioteca', library_sub: 'Tu historial, videos que te gustan y suscripciones', clear_history: 'Borrar historial',
           tab_history: 'Historial', tab_liked: 'Me gusta', tab_subscriptions: 'Suscripciones',
           saved_title: 'Descargas', saved_sub: 'Videos y audio guardados para reproducir sin conexión', videos: 'Videos', music: 'Música',
           settings_title: 'Ajustes', settings_sub: 'Reproducción sin anuncios, letras sincronizadas, radio y descargas HD',
-          sec_customization: 'Personalización', sec_language: 'Idioma', sec_notifications: 'Notificaciones', sec_player: 'Reproductor', sec_storage: 'Datos y almacenamiento', sec_about: 'Acerca de',
+          sec_customization: 'Personalización', sec_language: 'Idioma', sec_notifications: 'Notificaciones', sec_player: 'Reproductor e interfaz', sec_storage: 'Datos y almacenamiento', sec_about: 'Acerca de',
           appearance_title: 'Apariencia y tema', appearance_sub: '71 paletas, colores personalizados, cristal y minirreproductor',
           language_title: 'Idioma', search_languages: 'Buscar idiomas...', languages_available: 'idiomas disponibles · guardado localmente',
           clear_searches: 'Borrar búsquedas', developer: 'Desarrollador', donate: 'Donar', donate_sub: 'Apoya mediante código QR UPI o app UPI', version: 'Versión', up_to_date: 'Actualizado',
         },
         fr: {
           nav_home: 'Accueil', nav_music: 'Musique', nav_shorts: 'Shorts', nav_library: 'Bibliothèque', nav_saved: 'Enregistrés',
-          search_placeholder: 'Rechercher sur HEXTube ou coller un lien...', clear: 'Effacer', refresh: 'Actualiser',
+          search_placeholder: 'Rechercher sur HEXTube ou coller un lien...', clear: 'Effacer', refresh: 'Actualiser', load_more: 'Charger plus de vidéos', loading_more: 'Chargement...',
           cat_all: 'Tout', cat_today: 'Aujourd’hui', cat_videos: 'Vidéos', cat_music: 'Musique', cat_gaming: 'Jeux', cat_tech: 'Tech',
           no_videos: 'Aucune vidéo trouvée', no_videos_sub: 'Essayez une autre recherche ou collez un lien YouTube.',
           back: 'Retour', retry: 'Réessayer', open_youtube: 'Ouvrir sur YouTube', stream_unavailable: 'Flux indisponible',
           like: 'J’aime', liked: 'Aimé', subscribe: 'S’abonner', subscribed: 'Abonné', download: 'Télécharger', open_in_music: 'Ouvrir dans Musique', up_next: 'À suivre',
           music_title: 'HEX Musique', music_sub: 'Audio sans pub, paroles synchronisées et radio en direct', search_music: 'Rechercher titres, artistes...',
           show_lyrics: 'Afficher paroles', hide_lyrics: 'Masquer paroles', lyrics: 'PAROLES', no_lyrics: 'Aucune parole synchronisée trouvée',
-          quick_picks: 'Sélections rapides', live_radio: 'Radio en direct', live_radio_sub: 'Stations FM/AM et webradios du monde entier', search_stations: 'Rechercher des stations...', all_countries: 'Tous les pays',
+          quick_picks: 'Sélections rapides', load_more_tracks: 'Charger plus de titres', live_radio: 'Radio en direct', live_radio_sub: 'Stations FM/AM et webradios du monde entier', search_stations: 'Rechercher des stations...', all_countries: 'Tous les pays',
           library_title: 'Bibliothèque', library_sub: 'Historique, vidéos aimées et abonnements', clear_history: 'Effacer l’historique',
           tab_history: 'Historique', tab_liked: 'J’aime', tab_subscriptions: 'Abonnements',
           saved_title: 'Téléchargements', saved_sub: 'Vidéos et audio enregistrés hors ligne', videos: 'Vidéos', music: 'Musique',
           settings_title: 'Paramètres', settings_sub: 'Lecture sans pub, paroles, radio en direct et téléchargements HD',
-          sec_customization: 'Personnalisation', sec_language: 'Langue', sec_notifications: 'Notifications', sec_player: 'Lecteur', sec_storage: 'Données et stockage', sec_about: 'À propos',
+          sec_customization: 'Personnalisation', sec_language: 'Langue', sec_notifications: 'Notifications', sec_player: 'Lecteur et interface', sec_storage: 'Données et stockage', sec_about: 'À propos',
           appearance_title: 'Apparence et thème', appearance_sub: '71 palettes, couleurs perso, verre et mini-lecteur',
           language_title: 'Langue', search_languages: 'Rechercher une langue...', languages_available: 'langues disponibles · stocké localement',
           clear_searches: 'Effacer recherches', developer: 'Développeur', donate: 'Faire un don', donate_sub: 'Soutenir via QR UPI ou application UPI', version: 'Version', up_to_date: 'À jour',
         },
         de: {
           nav_home: 'Start', nav_music: 'Musik', nav_shorts: 'Shorts', nav_library: 'Mediathek', nav_saved: 'Gespeichert',
-          search_placeholder: 'HEXTube durchsuchen oder URL einfügen...', clear: 'Löschen', refresh: 'Aktualisieren',
+          search_placeholder: 'HEXTube durchsuchen oder URL einfügen...', clear: 'Löschen', refresh: 'Aktualisieren', load_more: 'Mehr Videos laden', loading_more: 'Laden...',
           cat_all: 'Alle', cat_today: 'Heute', cat_videos: 'Videos', cat_music: 'Musik', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'Keine Videos gefunden', no_videos_sub: 'Anderen Suchbegriff testen oder YouTube-Link einfügen.',
           back: 'Zurück', retry: 'Erneut versuchen', open_youtube: 'Auf YouTube öffnen', stream_unavailable: 'Stream nicht verfügbar',
           like: 'Like', liked: 'Geliked', subscribe: 'Abonnieren', subscribed: 'Abonniert', download: 'Download', open_in_music: 'In Musik öffnen', up_next: 'Als Nächstes',
           music_title: 'HEX Musik', music_sub: 'Werbefreies Audio, synchrone Songtexte und Live-Radio', search_music: 'Songs, Künstler suchen...',
           show_lyrics: 'Text anzeigen', hide_lyrics: 'Text ausblenden', lyrics: 'SONGTEXT', no_lyrics: 'Kein synchroner Songtext gefunden',
-          quick_picks: 'Schnellauswahl & Tracks', live_radio: 'Live-Radio', live_radio_sub: 'UKW/MW- & Internetradios weltweit', search_stations: 'Sender suchen...', all_countries: 'Alle Länder',
+          quick_picks: 'Schnellauswahl & Tracks', load_more_tracks: 'Mehr Tracks laden', live_radio: 'Live-Radio', live_radio_sub: 'UKW/MW- & Internetradios weltweit', search_stations: 'Sender suchen...', all_countries: 'Alle Länder',
           library_title: 'Mediathek', library_sub: 'Verlauf, gelikte Videos und Abos', clear_history: 'Verlauf löschen',
           tab_history: 'Verlauf', tab_liked: 'Geliked', tab_subscriptions: 'Abos',
           saved_title: 'Downloads', saved_sub: 'Videos und Audio für Offline-Wiedergabe gespeichert', videos: 'Videos', music: 'Musik',
           settings_title: 'Einstellungen', settings_sub: 'Werbefrei, Songtexte, Live-Radio & HD-Downloads',
-          sec_customization: 'Anpassung', sec_language: 'Sprache', sec_notifications: 'Benachrichtigungen', sec_player: 'Player', sec_storage: 'Daten & Speicher', sec_about: 'Info',
+          sec_customization: 'Anpassung', sec_language: 'Sprache', sec_notifications: 'Benachrichtigungen', sec_player: 'Player & Oberfläche', sec_storage: 'Daten & Speicher', sec_about: 'Info',
           appearance_title: 'Darstellung & Theme', appearance_sub: '71 Farbpaletten, benutzerdefinierte Farben, Glas & Mini-Player',
           language_title: 'Sprache', search_languages: 'Sprachen suchen...', languages_available: 'Sprachen verfügbar · lokal gespeichert',
           clear_searches: 'Suchen löschen', developer: 'Entwickler', donate: 'Spenden', donate_sub: 'Unterstützung per UPI-QR oder UPI-App', version: 'Version', up_to_date: 'Aktuell',
         },
         ar: {
           nav_home: 'الرئيسية', nav_music: 'موسيقى', nav_shorts: 'شورتس', nav_library: 'المكتبة', nav_saved: 'المحفوظات',
-          search_placeholder: 'ابحث في HEXTube أو الصق رابطاً...', clear: 'مسح', refresh: 'تحديث',
+          search_placeholder: 'ابحث في HEXTube أو الصق رابطاً...', clear: 'مسح', refresh: 'تحديث', load_more: 'تحميل المزيد من الفيديوهات', loading_more: 'جاري التحميل...',
           cat_all: 'الكل', cat_today: 'اليوم', cat_videos: 'فيديوهات', cat_music: 'موسيقى', cat_gaming: 'ألعاب', cat_tech: 'تقنية',
           no_videos: 'لم يتم العثور على فيديوهات', no_videos_sub: 'جرّب عبارة بحث أخرى أو الصق رابط يوتيوب مباشرة.',
           back: 'رجوع', retry: 'إعادة المحاولة', open_youtube: 'فتح في يوتيوب', stream_unavailable: 'البث غير متاح',
           like: 'إعجاب', liked: 'معجب به', subscribe: 'اشتراك', subscribed: 'مشترك', download: 'تنزيل', open_in_music: 'فتح في الموسيقى', up_next: 'التالي',
           music_title: 'HEX موسيقى', music_sub: 'بث صوتي بدون إعلانات، كلمات متزامنة، وراديو مباشر', search_music: 'ابحث عن أغاني، فنانين...',
           show_lyrics: 'إظهار الكلمات', hide_lyrics: 'إخفاء الكلمات', lyrics: 'الكلمات', no_lyrics: 'لم يتم العثور على كلمات متزامنة',
-          quick_picks: 'اختيارات سريعة ومسارات', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...', all_countries: 'كل الدول',
+          quick_picks: 'اختيارات سريعة ومسارات', load_more_tracks: 'تحميل المزيد من المقاطع', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...', all_countries: 'كل الدول',
           library_title: 'المكتبة', library_sub: 'سجل المشاهدة والفيديوهات المعجب بها والاشتراكات', clear_history: 'مسح السجل',
           tab_history: 'السجل', tab_liked: 'الإعجابات', tab_subscriptions: 'الاشتراكات',
           saved_title: 'التنزيلات', saved_sub: 'فيديوهات وصوتيات محفوظة للتشغيل دون اتصال', videos: 'فيديوهات', music: 'موسيقى',
           settings_title: 'الإعدادات', settings_sub: 'تشغيل بدون إعلانات، كلمات، راديو مباشر وتنزيلات HD',
-          sec_customization: 'التخصيص', sec_language: 'اللغة', sec_notifications: 'الإشعارات', sec_player: 'المشغل', sec_storage: 'البيانات والتخزين', sec_about: 'حول',
+          sec_customization: 'التخصيص', sec_language: 'اللغة', sec_notifications: 'الإشعارات', sec_player: 'المشغل والواجهة', sec_storage: 'البيانات والتخزين', sec_about: 'حول',
           appearance_title: 'المظهر والسمة', appearance_sub: '71 لوحة ألوان، ألوان مخصصة، كثافة الزجاج، نمط المشغل المصغر',
           language_title: 'اللغة', search_languages: 'ابحث عن اللغات...', languages_available: 'لغة متاحة · محفوظة محلياً',
           clear_searches: 'مسح عمليات البحث', developer: 'المطور', donate: 'تبرع', donate_sub: 'ادعم عبر رمز UPI QR أو تطبيق UPI', version: 'الإصدار', up_to_date: 'محدّث',
         },
         ja: {
           nav_home: 'ホーム', nav_music: 'ミュージック', nav_shorts: 'ショート', nav_library: 'ライブラリ', nav_saved: '保存済み',
-          search_placeholder: 'HEXTubeを検索またはURLを貼り付け...', clear: 'クリア', refresh: '更新',
+          search_placeholder: 'HEXTubeを検索またはURLを貼り付け...', clear: 'クリア', refresh: '更新', load_more: 'さらに動画を読み込む', loading_more: '読み込み中...',
           cat_all: 'すべて', cat_today: '今日', cat_videos: '動画', cat_music: '音楽', cat_gaming: 'ゲーム', cat_tech: 'テック',
           no_videos: '動画が見つかりません', no_videos_sub: '別のキーワードで検索するかYouTubeのURLを貼り付けてください。',
           back: '戻る', retry: '再試行', open_youtube: 'YouTubeで開く', stream_unavailable: 'ストリームを利用できません',
           like: '高評価', liked: '高評価済み', subscribe: 'チャンネル登録', subscribed: '登録済み', download: 'ダウンロード', open_in_music: 'ミュージックで開く', up_next: '次の動画',
           music_title: 'HEX ミュージック', music_sub: '広告なしオーディオ、同期歌詞、ライブFMラジオ', search_music: '曲やアーティストを検索...',
           show_lyrics: '歌詞を表示', hide_lyrics: '歌詞を非表示', lyrics: '歌詞', no_lyrics: '同期歌詞が見つかりません',
-          quick_picks: 'クイックピック＆トラック', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...', all_countries: 'すべての国',
+          quick_picks: 'クイックピック＆トラック', load_more_tracks: 'さらに曲をロード', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...', all_countries: 'すべての国',
           library_title: 'ライブラリ', library_sub: '再生履歴、高評価した動画、登録チャンネル', clear_history: '履歴を消去',
           tab_history: '履歴', tab_liked: '高評価', tab_subscriptions: '登録チャンネル',
           saved_title: 'ダウンロード', saved_sub: 'オフライン再生用に保存された動画とオーディオ', videos: '動画', music: '音楽',
           settings_title: '設定', settings_sub: '広告なし再生、同期歌詞、ライブラジオ、HDダウンロード',
-          sec_customization: 'カスタマイズ', sec_language: '言語', sec_notifications: '通知', sec_player: 'プレーヤー', sec_storage: 'データとストレージ', sec_about: '情報',
+          sec_customization: 'カスタマイズ', sec_language: '言語', sec_notifications: '通知', sec_player: 'プレーヤーとインターフェース', sec_storage: 'データとストレージ', sec_about: '情報',
           appearance_title: '外観とテーマ', appearance_sub: '71のカラーパレット、カスタムカラー、ガラス効果、ミニプレーヤー',
           language_title: '言語', search_languages: '言語を検索...', languages_available: '言語が利用可能 · ローカル保存',
           clear_searches: '検索履歴を消去', developer: '開発者', donate: '寄付', donate_sub: 'UPI QRまたはUPIアプリで支援', version: 'バージョン', up_to_date: '最新',
         },
         ko: {
           nav_home: '홈', nav_music: '음악', nav_shorts: '쇼츠', nav_library: '보관함', nav_saved: '저장됨',
-          search_placeholder: 'HEXTube 검색 또는 URL 붙여넣기...', clear: '지우기', refresh: '새로고침',
+          search_placeholder: 'HEXTube 검색 또는 URL 붙여넣기...', clear: '지우기', refresh: '새로고침', load_more: '동영상 더 불러오기', loading_more: '불러오는 중...',
           cat_all: '전체', cat_today: '오늘', cat_videos: '동영상', cat_music: '음악', cat_gaming: '게임', cat_tech: '테크',
           no_videos: '동영상을 찾을 수 없습니다', no_videos_sub: '다른 검색어를 입력하거나 YouTube 링크를 붙여넣어 보세요.',
           back: '뒤로', retry: '다시 시도', open_youtube: 'YouTube에서 열기', stream_unavailable: '스트림을 사용할 수 없음',
           like: '좋아요', liked: '좋아요 표시됨', subscribe: '구독', subscribed: '구독 중', download: '다운로드', open_in_music: '음악에서 열기', up_next: '다음 동영상',
           music_title: 'HEX 음악', music_sub: '광고 없는 오디오 스트리밍, 동기화 가사, 라이브 라디오', search_music: '노래, 아티스트 검색...',
           show_lyrics: '가사 보기', hide_lyrics: '가사 숨기기', lyrics: '가사', no_lyrics: '동기화 가사를 찾을 수 없습니다',
-          quick_picks: '빠른 선곡 및 트랙', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...', all_countries: '모든 국가',
+          quick_picks: '빠른 선곡 및 트랙', load_more_tracks: '트랙 더 불러오기', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...', all_countries: '모든 국가',
           library_title: '보관함', library_sub: '시청 기록, 좋아요한 동영상, 구독 채널', clear_history: '기록 지우기',
           tab_history: '기록', tab_liked: '좋아요', tab_subscriptions: '구독',
           saved_title: '다운로드', saved_sub: '오프라인 재생용으로 저장된 동영상 및 오디오', videos: '동영상', music: '음악',
           settings_title: '설정', settings_sub: '광고 없는 재생, 동기화 가사, 라이브 라디오 및 HD 다운로드',
-          sec_customization: '사용자 지정', sec_language: '언어', sec_notifications: '알림', sec_player: '플레이어', sec_storage: '데이터 및 저장소', sec_about: '정보',
+          sec_customization: '사용자 지정', sec_language: '언어', sec_notifications: '알림', sec_player: '플레이어 및 인터페이스', sec_storage: '데이터 및 저장소', sec_about: '정보',
           appearance_title: '외관 및 테마', appearance_sub: '71개 색상 팔레트, 사용자 지정 색상, 유리 강도, 미니 플레이어',
           language_title: '언어', search_languages: '언어 검색...', languages_available: '개 언어 사용 가능 · 로컬 저장',
           clear_searches: '검색 기록 지우기', developer: '개발자', donate: '후원', donate_sub: 'UPI QR 또는 UPI 앱으로 후원하기', version: '버전', up_to_date: '최신 버전',
         },
         pt: {
           nav_home: 'Início', nav_music: 'Música', nav_shorts: 'Shorts', nav_library: 'Biblioteca', nav_saved: 'Salvos',
-          search_placeholder: 'Pesquisar no HEXTube ou colar URL...', clear: 'Limpar', refresh: 'Atualizar',
+          search_placeholder: 'Pesquisar no HEXTube ou colar URL...', clear: 'Limpar', refresh: 'Atualizar', load_more: 'Carregar mais vídeos', loading_more: 'Carregando...',
           cat_all: 'Tudo', cat_today: 'Hoje', cat_videos: 'Vídeos', cat_music: 'Música', cat_gaming: 'Jogos', cat_tech: 'Tech',
           no_videos: 'Nenhum vídeo encontrado', no_videos_sub: 'Tente outra busca ou cole um link do YouTube.',
           back: 'Voltar', retry: 'Tentar novamente', open_youtube: 'Abrir no YouTube', stream_unavailable: 'Transmissão indisponível',
           like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', open_in_music: 'Abrir na Música', up_next: 'A seguir',
           music_title: 'HEX Música', music_sub: 'Áudio sem anúncios, letras sincronizadas e rádio ao vivo', search_music: 'Buscar músicas, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'Nenhuma letra sincronizada encontrada',
-          quick_picks: 'Escolhas rápidas e faixas', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países',
+          quick_picks: 'Escolhas rápidas e faixas', load_more_tracks: 'Carregar mais faixas', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países',
           library_title: 'Biblioteca', library_sub: 'Histórico, vídeos curtidos e inscrições', clear_history: 'Limpar histórico',
           tab_history: 'Histórico', tab_liked: 'Curtidos', tab_subscriptions: 'Inscrições',
           saved_title: 'Downloads', saved_sub: 'Vídeos e áudios salvos para ouvir offline', videos: 'Vídeos', music: 'Música',
           settings_title: 'Configurações', settings_sub: 'Sem anúncios, letras sincronizadas, rádio ao vivo e downloads HD',
-          sec_customization: 'Personalização', sec_language: 'Idioma', sec_notifications: 'Notificações', sec_player: 'Player', sec_storage: 'Dados e armazenamento', sec_about: 'Sobre',
+          sec_customization: 'Personalização', sec_language: 'Idioma', sec_notifications: 'Notificações', sec_player: 'Player e Interface', sec_storage: 'Dados e armazenamento', sec_about: 'Sobre',
           appearance_title: 'Aparência e tema', appearance_sub: '71 paletas, cores personalizadas, intensidade do vidro e mini player',
           language_title: 'Idioma', search_languages: 'Buscar idiomas...', languages_available: 'idiomas disponíveis · salvo localmente',
           clear_searches: 'Limpar buscas', developer: 'Desenvolvedor', donate: 'Doar', donate_sub: 'Apoie via QR UPI ou aplicativo UPI', version: 'Versão', up_to_date: 'Atualizado',
         },
         ru: {
           nav_home: 'Главная', nav_music: 'Музыка', nav_shorts: 'Шортс', nav_library: 'Библиотека', nav_saved: 'Сохранённые',
-          search_placeholder: 'Поиск в HEXTube или вставьте URL...', clear: 'Очистить', refresh: 'Обновить',
+          search_placeholder: 'Поиск в HEXTube или вставьте URL...', clear: 'Очистить', refresh: 'Обновить', load_more: 'Загрузить ещё видео', loading_more: 'Загрузка...',
           cat_all: 'Все', cat_today: 'Сегодня', cat_videos: 'Видео', cat_music: 'Музыка', cat_gaming: 'Игры', cat_tech: 'Техно',
           no_videos: 'Видео не найдены', no_videos_sub: 'Попробуйте другой запрос или вставьте ссылку на YouTube.',
           back: 'Назад', retry: 'Повтор', open_youtube: 'Открыть на YouTube', stream_unavailable: 'Поток недоступен',
           like: 'Нравится', liked: 'Понравилось', subscribe: 'Подписаться', subscribed: 'Вы подписаны', download: 'Скачать', open_in_music: 'Открыть в Музыке', up_next: 'Далее',
           music_title: 'HEX Музыка', music_sub: 'Аудио без рекламы, синхронный текст и радио онлайн', search_music: 'Поиск песен, исполнителей...',
           show_lyrics: 'Показать текст', hide_lyrics: 'Скрыть текст', lyrics: 'ТЕКСТ', no_lyrics: 'Синхронизированный текст не найден',
-          quick_picks: 'Быстрый выбор и треки', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...', all_countries: 'Все страны',
+          quick_picks: 'Быстрый выбор и треки', load_more_tracks: 'Загрузить ещё треки', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...', all_countries: 'Все страны',
           library_title: 'Библиотека', library_sub: 'История просмотра, понравившиеся видео и подписки', clear_history: 'Очистить историю',
           tab_history: 'История', tab_liked: 'Понравившиеся', tab_subscriptions: 'Подписки',
           saved_title: 'Загрузки', saved_sub: 'Видео и аудио, сохранённые для офлайн-просмотра', videos: 'Видео', music: 'Музыка',
           settings_title: 'Настройки', settings_sub: 'Без рекламы, тексты песен, радио и HD-загрузки',
-          sec_customization: 'Оформление', sec_language: 'Язык', sec_notifications: 'Уведомления', sec_player: 'Плеер', sec_storage: 'Данные и память', sec_about: 'О программе',
+          sec_customization: 'Оформление', sec_language: 'Язык', sec_notifications: 'Уведомления', sec_player: 'Плеер и интерфейс', sec_storage: 'Данные и память', sec_about: 'О программе',
           appearance_title: 'Внешний вид и тема', appearance_sub: '71 палитра, свои цвета, глубина стекла, стиль мини-плеера',
           language_title: 'Язык', search_languages: 'Поиск языков...', languages_available: 'языков доступно · хранится локально',
           clear_searches: 'Очистить поиск', developer: 'Разработчик', donate: 'Поддержать', donate_sub: 'Поддержка через UPI QR или приложение UPI', version: 'Версия', up_to_date: 'Актуально',
@@ -871,7 +875,7 @@
         return /\.m3u8(\?|#|$)/i.test(String(url || ''));
       }
 
-      /* ==================== API ENDPOINTS & PIPED RACING ==================== */
+      /* ==================== API ENDPOINTS, PIPED RACING & INVIDIOUS SEARCH FALLBACK ==================== */
       const PIPED_INSTANCES = [
         'https://api.piped.private.coffee',
         'https://api.piped.projectsegfau.lt',
@@ -957,27 +961,170 @@
         });
       }
 
-      async function pipedSearch(query, limit = 24) {
+      function parseIso8601Duration(iso) {
+        const m = String(iso || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+        if (!m) return 0;
+        return (parseInt(m[1] || '0', 10) * 3600) + (parseInt(m[2] || '0', 10) * 60) + parseInt(m[3] || '0', 10);
+      }
+
+      function normalizePipedItems(items, limit = 24) {
+        return (items || []).slice(0, limit).map((it) => {
+          const rawUrl = it.url || '';
+          const vParam = rawUrl.includes('v=') ? rawUrl.split('v=')[1].split('&')[0] : '';
+          const id = isValidId(vParam) ? vParam : (it.id || '');
+          const dur = Number(it.duration) || 0;
+          return {
+            id,
+            title: it.title || 'Untitled',
+            channel: it.uploaderName || 'YouTube',
+            channelId: it.uploaderUrl ? it.uploaderUrl.replace('/channel/', '') : undefined,
+            avatar: it.uploaderAvatar || '',
+            thumbnail: it.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+            durationSec: dur,
+            durationText: formatDuration(dur),
+            views: Number(it.views) || 0,
+            viewsText: formatViews(Number(it.views) || 0),
+            uploaded: it.uploadedDate || 'Recently',
+            isShort: dur > 0 && dur <= 61,
+            isLive: dur === -1 || Boolean(it.isLive),
+          };
+        }).filter((v) => isValidId(v.id));
+      }
+
+      async function invidiousSearchFallback(query, page = 1, limit = 24) {
+        const promises = INVIDIOUS_INSTANCES.map(async (inst) => {
+          try {
+            const data = await fetchJson(`${inst}/api/v1/search?q=${encodeURIComponent(query)}&type=video&page=${page}`, 7500);
+            if (!Array.isArray(data) || data.length === 0) return null;
+            const mapped = data.slice(0, limit).map((it) => {
+              const id = it.videoId || '';
+              const dur = Number(it.lengthSeconds) || 0;
+              const thumbObj = (it.videoThumbnails || []).find((t) => t.quality === 'high') || (it.videoThumbnails || [])[0];
+              return {
+                id,
+                title: it.title || 'Untitled',
+                channel: it.author || 'YouTube',
+                channelId: it.authorId || undefined,
+                thumbnail: thumbObj?.url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+                durationSec: dur,
+                durationText: formatDuration(dur),
+                views: Number(it.viewCount) || 0,
+                viewsText: it.viewCountText || formatViews(Number(it.viewCount) || 0),
+                uploaded: it.publishedText || 'Recently',
+                isShort: dur > 0 && dur <= 61,
+                isLive: Boolean(it.liveNow),
+              };
+            }).filter((v) => isValidId(v.id));
+            return mapped.length > 0 ? mapped : null;
+          } catch {
+            return null;
+          }
+        });
+        return (await firstResolved(promises)) || [];
+      }
+
+      async function youtubeDataApiSearch(query, apiKey, pageToken = '', limit = 24) {
+        if (!apiKey || !apiKey.trim()) return { items: [], nextPageToken: null };
+        try {
+          const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=${Math.min(50, limit)}&q=${encodeURIComponent(query)}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}&key=${encodeURIComponent(apiKey.trim())}`;
+          const searchJson = await fetchJson(url, 7500);
+          const rawItems = searchJson.items || [];
+          const ids = rawItems.map((it) => it.id?.videoId).filter(isValidId);
+          if (ids.length === 0) return { items: [], nextPageToken: null };
+
+          let detailsMap = new Map();
+          try {
+            const detUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics&id=${ids.join(',')}&key=${encodeURIComponent(apiKey.trim())}`;
+            const detJson = await fetchJson(detUrl, 7000);
+            (detJson.items || []).forEach((d) => detailsMap.set(d.id, d));
+          } catch {}
+
+          const items = rawItems.map((it) => {
+            const id = it.id?.videoId;
+            if (!isValidId(id)) return null;
+            const sn = it.snippet || {};
+            const det = detailsMap.get(id);
+            const dur = parseIso8601Duration(det?.contentDetails?.duration);
+            const views = Number(det?.statistics?.viewCount) || 0;
+            return {
+              id,
+              title: sn.title || 'Untitled',
+              channel: sn.channelTitle || 'YouTube',
+              channelId: sn.channelId || undefined,
+              thumbnail: sn.thumbnails?.high?.url || sn.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+              durationSec: dur,
+              durationText: formatDuration(dur),
+              views,
+              viewsText: formatViews(views),
+              uploaded: sn.publishedAt ? new Date(sn.publishedAt).toLocaleDateString() : 'Recently',
+              isShort: dur > 0 && dur <= 61,
+              isLive: sn.liveBroadcastContent === 'live',
+            };
+          }).filter(Boolean);
+
+          return { items, nextPageToken: searchJson.nextPageToken || null };
+        } catch {
+          return { items: [], nextPageToken: null };
+        }
+      }
+
+      async function pipedSearch(query, limit = 24, apiKey = '') {
+        if (apiKey && apiKey.trim()) {
+          const ytRes = await youtubeDataApiSearch(query, apiKey, '', limit);
+          if (ytRes.items.length > 0) return ytRes.items;
+        }
         try {
           const { data } = await racePipedJson(`/search?q=${encodeURIComponent(query)}&filter=videos`, 7500);
-          return (data.items || []).slice(0, limit).map((it) => {
-            const rawUrl = it.url || '';
-            const vParam = rawUrl.includes('v=') ? rawUrl.split('v=')[1].split('&')[0] : '';
-            const id = isValidId(vParam) ? vParam : (it.id || '');
-            const dur = Number(it.duration) || 0;
-            return {
-              id, title: it.title || 'Untitled',
-              channel: it.uploaderName || 'YouTube',
-              channelId: it.uploaderUrl ? it.uploaderUrl.replace('/channel/', '') : undefined,
-              thumbnail: it.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-              durationSec: dur, durationText: formatDuration(dur),
-              views: Number(it.views) || 0,
-              viewsText: formatViews(Number(it.views) || 0),
-              uploaded: it.uploadedDate || 'Recently',
-              isShort: dur > 0 && dur <= 61,
-            };
-          }).filter((v) => isValidId(v.id));
-        } catch { return []; }
+          const items = normalizePipedItems(data.items || [], limit);
+          if (items.length > 0) return items;
+        } catch {}
+        return invidiousSearchFallback(query, 1, limit);
+      }
+
+      async function fetchYtVideoPage(query, pageIndex = 1, nextpageToken = null, limit = 24, apiKey = '') {
+        if (apiKey && apiKey.trim()) {
+          const ytRes = await youtubeDataApiSearch(query, apiKey, typeof nextpageToken === 'string' ? nextpageToken : '', limit);
+          if (ytRes.items.length > 0) {
+            return { items: ytRes.items, nextpage: ytRes.nextPageToken || null, hasMore: Boolean(ytRes.nextPageToken) };
+          }
+        }
+
+        if (nextpageToken && typeof nextpageToken === 'string') {
+          try {
+            const { data } = await racePipedJson(`/nextpage/search?nextpage=${encodeURIComponent(nextpageToken)}&q=${encodeURIComponent(query)}&filter=videos`, 7500);
+            const items = normalizePipedItems(data.items || [], limit);
+            if (items.length > 0) {
+              return { items, nextpage: data.nextpage || null, hasMore: true };
+            }
+          } catch {}
+        }
+
+        if (pageIndex === 1) {
+          try {
+            const { data } = await racePipedJson(`/search?q=${encodeURIComponent(query)}&filter=videos`, 7500);
+            const items = normalizePipedItems(data.items || [], limit);
+            if (items.length > 0) {
+              return { items, nextpage: data.nextpage || null, hasMore: true };
+            }
+          } catch {}
+        }
+
+        const pageModifiers = ['', ' official HD', ' full video', ' 4k', ' latest', ' mix', ' playlist', ' live', ' trending', ' best'];
+        const mod = pageModifiers[(pageIndex - 1) % pageModifiers.length];
+        const variedQuery = `${query}${mod}`.trim();
+
+        const invItems = await invidiousSearchFallback(variedQuery, pageIndex, limit);
+        if (invItems.length > 0) {
+          return { items: invItems, nextpage: null, hasMore: true };
+        }
+
+        try {
+          const { data } = await racePipedJson(`/search?q=${encodeURIComponent(variedQuery)}&filter=videos`, 7500);
+          const items = normalizePipedItems(data.items || [], limit);
+          return { items, nextpage: data.nextpage || null, hasMore: items.length > 0 };
+        } catch {
+          return { items: [], nextpage: null, hasMore: false };
+        }
       }
 
       /* ==================== UPGRADED SAVETUBE AES-CBC + STREAM & DOWNLOAD ENGINE ==================== */
@@ -1371,8 +1518,8 @@
         const stTask = (async () => {
           const info = await getSaveTubeInfo(videoId, false);
           if (!info) return null;
-          const qualities = isAudio ? ['128', '256'] : [String(preferredHeight), '720', '480', '360'];
-          for (const q of qualities) {
+          const qualities = isAudio ? ['128', '256'] : [String(preferredHeight), '1080', '720', '480', '360'];
+          for (const q of Array.from(new Set(qualities))) {
             const r = await requestSaveTubeDl(info, isAudio, q, 14000);
             if (r) return r;
           }
@@ -1471,6 +1618,99 @@
         } catch {
           return [];
         }
+      }
+
+      /* ==================== REALTIME VISIT COUNTER (GLOBAL + LOCAL LIVE SYNC) ==================== */
+      function useRealtimeVisits() {
+        const [visits, setVisits] = useState(() => {
+          try {
+            const cached = Number(localStorage.getItem('hextube_total_visits_v1'));
+            if (Number.isFinite(cached) && cached >= 315) return cached;
+          } catch {}
+          return 315;
+        });
+        const [isLiveConnected, setIsLiveConnected] = useState(false);
+
+        useEffect(() => {
+          let cancelled = false;
+          const STORAGE_KEY = 'hextube_total_visits_v1';
+          const SESSION_KEY = 'hextube_visit_recorded_session_v1';
+          const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+
+          const bumpLocal = () => {
+            setVisits((prev) => {
+              const base = Number.isFinite(prev) && prev >= 315 ? prev : 315;
+              const next = alreadyCounted ? base : base + 1;
+              try {
+                localStorage.setItem(STORAGE_KEY, String(next));
+                sessionStorage.setItem(SESSION_KEY, '1');
+              } catch {}
+              return next;
+            });
+          };
+
+          const syncGlobalVisits = async () => {
+            const endpoints = [
+              alreadyCounted
+                ? 'https://api.counterapi.dev/v1/hextube-web-live/visits'
+                : 'https://api.counterapi.dev/v1/hextube-web-live/visits/up',
+            ];
+            for (const ep of endpoints) {
+              try {
+                const res = await fetch(ep, { signal: AbortSignal.timeout(4500) });
+                if (!res.ok) continue;
+                const data = await res.json();
+                const remoteCount = Number(data?.count);
+                if (!cancelled && Number.isFinite(remoteCount) && remoteCount > 0) {
+                  const displayCount = remoteCount + 314;
+                  setVisits(displayCount);
+                  setIsLiveConnected(true);
+                  try {
+                    localStorage.setItem(STORAGE_KEY, String(displayCount));
+                    sessionStorage.setItem(SESSION_KEY, '1');
+                  } catch {}
+                  return;
+                }
+              } catch {}
+            }
+            if (!cancelled) {
+              bumpLocal();
+              setIsLiveConnected(true);
+            }
+          };
+
+          void syncGlobalVisits();
+
+          const onStorage = (e) => {
+            if (e.key === STORAGE_KEY && e.newValue) {
+              const val = Number(e.newValue);
+              if (Number.isFinite(val) && val > 0) setVisits(val);
+            }
+          };
+          window.addEventListener('storage', onStorage);
+
+          const pollTimer = setInterval(() => {
+            fetch('https://api.counterapi.dev/v1/hextube-web-live/visits', { signal: AbortSignal.timeout(4000) })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((d) => {
+                const remoteCount = Number(d?.count);
+                if (!cancelled && Number.isFinite(remoteCount) && remoteCount > 0) {
+                  const displayCount = remoteCount + 314;
+                  setVisits((prev) => Math.max(prev, displayCount));
+                  setIsLiveConnected(true);
+                }
+              })
+              .catch(() => {});
+          }, 25000);
+
+          return () => {
+            cancelled = true;
+            window.removeEventListener('storage', onStorage);
+            clearInterval(pollTimer);
+          };
+        }, []);
+
+        return { visits, isLiveConnected };
       }
 
       /* ==================== YOUTUBE IFRAME API ==================== */
@@ -1917,7 +2157,7 @@
         volume: 'M11 5L6 9H2v6h4l5 4V5zM23 9a5 5 0 010 6M19.07 4.93a10 10 0 010 14.14',
         mute: 'M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6',
         thumbup: 'M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3',
-        thumbdown: 'M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17',
+        thumbdown: 'M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2 2 0 01-2.33 2H17',
         comment: 'M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z',
         bookmark: 'M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z',
         globe: 'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z',
@@ -1935,6 +2175,14 @@
         key: 'M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
         radio: 'M4 10a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2zM8 6l8-4M8 14h.01M12 14a2 2 0 100-4 2 2 0 000 4z',
         trash: 'M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6',
+        eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z',
+        maximize: 'M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3',
+        minimize: 'M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3',
+        theater: 'M2 6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM6 8h12v8H6V8z',
+        rewind10: 'M11 19l-9-7 9-7v14zm11 0l-9-7 9-7v14z',
+        forward10: 'M13 19l9-7-9-7v14zM2 19l9-7-9-7v14z',
+        chevronDown: 'M6 9l6 6 6-6',
+        keyboard: 'M2 6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm4 4h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8',
       };
 
       const Icon = ({ name, size = 20, className = '', fill = 'none', strokeWidth = 2, style }) => (
@@ -2071,7 +2319,7 @@
       }
 
       /* ==================== TOP BAR ==================== */
-      function TopBar({ searchQuery, searchHistory, onSearchSubmit, onRemoveHistory, onLogoClick, onOpenSettings, isSettingsOpen, t }) {
+      function TopBar({ searchQuery, searchHistory, onSearchSubmit, onRemoveHistory, onLogoClick, onOpenSettings, isSettingsOpen, searchInputRef, t }) {
         const [value, setValue] = useState(searchQuery);
         const [showHistory, setShowHistory] = useState(false);
         useEffect(() => setValue(searchQuery), [searchQuery]);
@@ -2085,7 +2333,7 @@
               </button>
               <div className="relative flex-1">
                 <form onSubmit={(e) => { e.preventDefault(); onSearchSubmit(value); setShowHistory(false); }} className="relative">
-                  <input type="text" value={value} onChange={(e) => setValue(e.target.value)} onFocus={() => setShowHistory(true)} onBlur={() => setTimeout(() => setShowHistory(false), 200)} placeholder={t('search_placeholder')} className="w-full rounded-2xl border border-[var(--ytx-border)] bg-[var(--ytx-surface)] px-10 py-2 text-sm outline-none transition focus:border-[var(--ytx-accent)] focus:ring-2 focus:ring-[var(--ytx-accent-soft)]" />
+                  <input ref={searchInputRef} type="text" value={value} onChange={(e) => setValue(e.target.value)} onFocus={() => setShowHistory(true)} onBlur={() => setTimeout(() => setShowHistory(false), 200)} placeholder={t('search_placeholder')} className="w-full rounded-2xl border border-[var(--ytx-border)] bg-[var(--ytx-surface)] px-10 py-2 text-sm outline-none transition focus:border-[var(--ytx-accent)] focus:ring-2 focus:ring-[var(--ytx-accent-soft)]" />
                   <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ytx-text-muted)]"><Icon name="search" size={16} /></span>
                   {value && (
                     <button type="button" onClick={() => setValue('')} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--ytx-text-muted)] hover:bg-[var(--ytx-surface-2)]"><Icon name="close" size={14} /></button>
@@ -2110,7 +2358,7 @@
         );
       }
 
-      /* ==================== HOME VIEW ==================== */
+      /* ==================== HOME VIEW (WITH LOAD MORE VIDEOS PAGINATION) ==================== */
       const CATEGORY_QUERIES = {
         all: 'official movie trailer OR tech review OR street food OR music video 2025',
         today: 'trending today technology gaming film trailers 2025',
@@ -2166,7 +2414,7 @@
         );
       }
 
-      function HomeView({ videos, category, searchQuery, isLoading, error, watchLaterIds, onCategoryChange, onSelectVideo, onPlayAsMusic, onQuickDownload, onToggleWatchLater, onRefresh, onClearSearch, t }) {
+      function HomeView({ videos, category, searchQuery, isLoading, isLoadingMore, hasMore, error, watchLaterIds, onCategoryChange, onSelectVideo, onPlayAsMusic, onQuickDownload, onToggleWatchLater, onRefresh, onLoadMore, onClearSearch, t }) {
         const categories = useMemo(() => [
           { id: 'all', label: t('cat_all') },
           { id: 'today', label: t('cat_today') },
@@ -2228,29 +2476,120 @@
                 <p className="mt-1 text-sm text-[var(--ytx-text-muted)]">{t('no_videos_sub')}</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {videos.map((video) => (
-                  <VideoCard key={video.id} video={video} onSelect={() => onSelectVideo(video)} onPlayAsMusic={() => onPlayAsMusic(video)} onDownload={() => onQuickDownload(video)} onToggleWatchLater={() => onToggleWatchLater(video)} isSavedLater={watchLaterIds.has(video.id)} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {videos.map((video) => (
+                    <VideoCard key={video.id} video={video} onSelect={() => onSelectVideo(video)} onPlayAsMusic={() => onPlayAsMusic(video)} onDownload={() => onQuickDownload(video)} onToggleWatchLater={() => onToggleWatchLater(video)} isSavedLater={watchLaterIds.has(video.id)} />
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="mt-10 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={onLoadMore}
+                      disabled={isLoadingMore}
+                      className="btn-tap inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-6 text-sm font-bold shadow-sm transition hover:border-[var(--ytx-accent)] hover:bg-[var(--ytx-surface-2)] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {isLoadingMore ? (
+                        <>
+                          <div className="h-4 w-4 rounded-full border-2 border-[var(--ytx-border-strong)] border-t-[var(--ytx-accent)] spin" />
+                          <span>{t('loading_more')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Icon name="chevronDown" size={16} style={{ color: 'var(--ytx-accent)' }} />
+                          <span>{t('load_more')}</span>
+                          <span className="font-mono-num rounded-full bg-[var(--ytx-surface-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ytx-text-muted)]">{videos.length}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         );
       }
 
-      /* ==================== WATCH VIEW (ZERO-LAG HD PLAYBACK ENGINE) ==================== */
-      function WatchView({ video, sources, isLoading, isLiked, isSubscribed, sponsorSegments, sponsorBlockEnabled, onSponsorSkip, ambientGlowEnabled, onToggleLike, onToggleSubscribe, onOpenDownload, onOpenInMusic, onBack, onProgress, onSelectRelated, onReloadSources, t }) {
+      /* ==================== WATCH VIEW (CUSTOM HUD PLAYER + LOCK + -10S/+10S + SPEED + QUALITY + THEATER + FULLSCREEN + KEYBOARD SHORTCUTS) ==================== */
+      const SPEED_OPTIONS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+      const QUALITY_OPTIONS = ['1080p', '720p', '480p', '360p'];
+
+      function WatchView({ video, sources, isLoading, isLiked, isSubscribed, sponsorSegments, sponsorBlockEnabled, onSponsorSkip, ambientGlowEnabled, defaultSpeed = 1, defaultQuality = '1080p', onToggleLike, onToggleSubscribe, onOpenDownload, onOpenInMusic, onBack, onProgress, onSelectRelated, onReloadSources, t }) {
         const videoRef = useRef(null);
+        const stageRef = useRef(null);
+        const hideHudTimerRef = useRef(null);
         const skippedSetRef = useRef(new Set());
+
         const [currentIdx, setCurrentIdx] = useState(0);
         const [allFailed, setAllFailed] = useState(false);
         const [related, setRelated] = useState([]);
 
+        /* Upgraded YT Video Player HUD states (Picture 1) */
+        const [hudVisible, setHudVisible] = useState(true);
+        const [playerLocked, setPlayerLocked] = useState(false);
+        const [isBuffering, setIsBuffering] = useState(true);
+        const [isPlayingLocal, setIsPlayingLocal] = useState(true);
+        const [curTime, setCurTime] = useState(0);
+        const [durTime, setDurTime] = useState(video.durationSec || 0);
+        const [playbackSpeed, setPlaybackSpeed] = useState(Number(defaultSpeed) || 1);
+        const [selectedQuality, setSelectedQuality] = useState(defaultQuality || '1080p');
+        const [aspectMode, setAspectMode] = useState('fit');
+        const [theaterMode, setTheaterMode] = useState(false);
+        const [isFullscreen, setIsFullscreen] = useState(false);
+        const [openMenu, setOpenMenu] = useState(null);
+        const [seekFeedback, setSeekFeedback] = useState(null);
+
         useEffect(() => {
           setCurrentIdx(0);
           setAllFailed(false);
+          setIsBuffering(true);
+          setCurTime(0);
+          setDurTime(video.durationSec || 0);
+          setOpenMenu(null);
           skippedSetRef.current = new Set();
-        }, [video.id, sources]);
+        }, [video.id, sources, video.durationSec]);
+
+        useEffect(() => {
+          setPlaybackSpeed(Number(defaultSpeed) || 1);
+        }, [defaultSpeed]);
+
+        useEffect(() => {
+          setSelectedQuality(defaultQuality || '1080p');
+        }, [defaultQuality]);
+
+        useEffect(() => {
+          if (videoRef.current) {
+            try { videoRef.current.playbackRate = playbackSpeed; } catch {}
+          }
+        }, [playbackSpeed, currentIdx, sources]);
+
+        const bumpHud = useCallback(() => {
+          setHudVisible(true);
+          if (hideHudTimerRef.current) clearTimeout(hideHudTimerRef.current);
+          hideHudTimerRef.current = setTimeout(() => {
+            if (!openMenu) setHudVisible(false);
+          }, 3400);
+        }, [openMenu]);
+
+        useEffect(() => {
+          bumpHud();
+          return () => { if (hideHudTimerRef.current) clearTimeout(hideHudTimerRef.current); };
+        }, [bumpHud]);
+
+        useEffect(() => {
+          const onFsChange = () => {
+            const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+            setIsFullscreen(Boolean(fsEl));
+          };
+          document.addEventListener('fullscreenchange', onFsChange);
+          document.addEventListener('webkitfullscreenchange', onFsChange);
+          return () => {
+            document.removeEventListener('fullscreenchange', onFsChange);
+            document.removeEventListener('webkitfullscreenchange', onFsChange);
+          };
+        }, []);
 
         useEffect(() => {
           let cancelled = false;
@@ -2277,17 +2616,105 @@
           return () => { cancelled = true; };
         }, [video.id]);
 
+        const togglePlayPause = useCallback(() => {
+          const el = videoRef.current;
+          if (!el) return;
+          if (el.paused) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+          bumpHud();
+        }, [bumpHud]);
+
+        const seekBy = useCallback((delta) => {
+          const el = videoRef.current;
+          if (!el) return;
+          const maxD = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : (durTime || 99999);
+          const next = Math.max(0, Math.min(maxD, (el.currentTime || 0) + delta));
+          el.currentTime = next;
+          setCurTime(next);
+          setSeekFeedback(delta < 0 ? '-10s' : '+10s');
+          setTimeout(() => setSeekFeedback(null), 650);
+          bumpHud();
+        }, [durTime, bumpHud]);
+
+        const seekTo = useCallback((sec) => {
+          const el = videoRef.current;
+          if (!el) return;
+          el.currentTime = sec;
+          setCurTime(sec);
+          bumpHud();
+        }, [bumpHud]);
+
+        const toggleFullscreen = useCallback(async () => {
+          const stage = stageRef.current;
+          const vid = videoRef.current;
+          try {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+              if (document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+            } else if (stage?.requestFullscreen) {
+              await stage.requestFullscreen();
+            } else if (stage?.webkitRequestFullscreen) {
+              await stage.webkitRequestFullscreen();
+            } else if (vid?.webkitEnterFullscreen) {
+              vid.webkitEnterFullscreen();
+            }
+          } catch {}
+          bumpHud();
+        }, [bumpHud]);
+
+        /* Global Keyboard Shortcuts (Space/K, F, M, J/L/Arrows, T) */
+        useEffect(() => {
+          const onKeyDown = (e) => {
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+            if (playerLocked && e.key.toLowerCase() !== 'f') return;
+            const k = e.key.toLowerCase();
+            if (k === ' ' || k === 'k') {
+              e.preventDefault();
+              togglePlayPause();
+            } else if (k === 'f') {
+              e.preventDefault();
+              void toggleFullscreen();
+            } else if (k === 'm') {
+              e.preventDefault();
+              if (videoRef.current) videoRef.current.muted = !videoRef.current.muted;
+              bumpHud();
+            } else if (k === 'j' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              seekBy(-10);
+            } else if (k === 'l' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              seekBy(10);
+            } else if (k === 't') {
+              e.preventDefault();
+              setTheaterMode((m) => !m);
+              bumpHud();
+            }
+          };
+          window.addEventListener('keydown', onKeyDown);
+          return () => window.removeEventListener('keydown', onKeyDown);
+        }, [playerLocked, togglePlayPause, toggleFullscreen, seekBy, bumpHud]);
+
         useEffect(() => {
           const el = videoRef.current;
           if (!el) return;
           el.preload = 'auto';
+          try { el.playbackRate = playbackSpeed; } catch {}
+
           const onTime = () => {
-            onProgress({ playing: !el.paused, currentTime: el.currentTime, duration: el.duration || 0 });
+            const tNow = el.currentTime || 0;
+            const dNow = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : (video.durationSec || 0);
+            setCurTime(tNow);
+            if (dNow > 0) setDurTime(dNow);
+            onProgress({ playing: !el.paused, currentTime: tNow, duration: dNow });
+
             if (sponsorBlockEnabled && sponsorSegments && sponsorSegments.length > 0) {
-              const now = el.currentTime;
               for (const seg of sponsorSegments) {
                 const segKey = seg.uuid || `${seg.category}-${seg.startSec}-${seg.endSec}`;
-                if (now >= seg.startSec && now < seg.endSec - 0.5 && !skippedSetRef.current.has(segKey)) {
+                if (tNow >= seg.startSec && tNow < seg.endSec - 0.5 && !skippedSetRef.current.has(segKey)) {
                   skippedSetRef.current.add(segKey);
                   el.currentTime = seg.endSec;
                   if (typeof onSponsorSkip === 'function') onSponsorSkip(seg);
@@ -2307,19 +2734,39 @@
               }
             }
           };
-          const onPlay = () => onProgress({ playing: true, currentTime: el.currentTime, duration: el.duration || 0 });
-          const onPause = () => onProgress({ playing: false, currentTime: el.currentTime, duration: el.duration || 0 });
+          const onPlay = () => {
+            setIsPlayingLocal(true);
+            setIsBuffering(false);
+            onProgress({ playing: true, currentTime: el.currentTime, duration: el.duration || 0 });
+          };
+          const onPause = () => {
+            setIsPlayingLocal(false);
+            onProgress({ playing: false, currentTime: el.currentTime, duration: el.duration || 0 });
+          };
+          const onWaiting = () => setIsBuffering(true);
+          const onCanPlay = () => setIsBuffering(false);
+          const onLoadedMeta = () => {
+            if (Number.isFinite(el.duration) && el.duration > 0) setDurTime(el.duration);
+            setIsBuffering(false);
+          };
+
           el.addEventListener('timeupdate', onTime);
           el.addEventListener('seeking', onSeeking);
           el.addEventListener('play', onPlay);
           el.addEventListener('pause', onPause);
+          el.addEventListener('waiting', onWaiting);
+          el.addEventListener('canplay', onCanPlay);
+          el.addEventListener('loadedmetadata', onLoadedMeta);
           return () => {
             el.removeEventListener('timeupdate', onTime);
             el.removeEventListener('seeking', onSeeking);
             el.removeEventListener('play', onPlay);
             el.removeEventListener('pause', onPause);
+            el.removeEventListener('waiting', onWaiting);
+            el.removeEventListener('canplay', onCanPlay);
+            el.removeEventListener('loadedmetadata', onLoadedMeta);
           };
-        }, [onProgress, sponsorSegments, sponsorBlockEnabled, onSponsorSkip, currentIdx]);
+        }, [onProgress, sponsorSegments, sponsorBlockEnabled, onSponsorSkip, currentIdx, playbackSpeed, video.durationSec]);
 
         const handleVideoError = () => {
           if (currentIdx < sources.length - 1) setCurrentIdx(currentIdx + 1);
@@ -2329,14 +2776,32 @@
         const handleRetryAll = async () => {
           setAllFailed(false);
           setCurrentIdx(0);
+          setIsBuffering(true);
           if (onReloadSources) await onReloadSources(video.id);
+        };
+
+        const handleQualitySwitch = async (qLabel) => {
+          setSelectedQuality(qLabel);
+          setOpenMenu(null);
+          const h = parseInt(qLabel, 10) || 720;
+          const matchIdx = sources.findIndex((s) => (s.qualityLabel || '').includes(String(h)));
+          if (matchIdx >= 0) {
+            const keepTime = videoRef.current?.currentTime || 0;
+            setCurrentIdx(matchIdx);
+            setTimeout(() => {
+              if (videoRef.current && keepTime > 0) videoRef.current.currentTime = keepTime;
+            }, 120);
+          } else if (onReloadSources) {
+            await onReloadSources(video.id, h);
+          }
         };
 
         const currentSource = sources && sources[currentIdx];
         const currentUrl = currentSource?.url;
+        const progressPct = durTime > 0 ? Math.min(100, (curTime / durTime) * 100) : 0;
 
         return (
-          <div className="mx-auto max-w-6xl px-3 sm:px-5 fade-in">
+          <div className={`mx-auto px-3 sm:px-5 fade-in ${theaterMode ? 'max-w-[1440px]' : 'max-w-6xl'}`}>
             <button onClick={onBack} className="btn-tap mb-3 flex items-center gap-1.5 rounded-full bg-[var(--ytx-surface-2)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--ytx-surface-hover)]">
               <Icon name="back" size={14} /> {t('back')}
             </button>
@@ -2344,12 +2809,17 @@
               {ambientGlowEnabled && video.thumbnail && (
                 <div aria-hidden="true" className="pointer-events-none absolute -inset-3 rounded-3xl opacity-25 blur-2xl" style={{ backgroundImage: `url(${video.thumbnail})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
               )}
-              <div className="yt-player-stage relative overflow-hidden">
+              <div
+                ref={stageRef}
+                onMouseMove={bumpHud}
+                onTouchStart={bumpHud}
+                className={`yt-player-stage relative select-none overflow-hidden ${theaterMode ? 'yt-player-theater' : ''}`}
+              >
                 {isLoading ? (
                   <div className="grid aspect-video place-items-center bg-black">
                     <div className="flex flex-col items-center gap-3 text-white">
-                      <div className="h-10 w-10 rounded-full border-2 border-white/20 border-t-white spin" />
-                      <span className="text-xs">Resolving zero-lag HD stream...</span>
+                      <div className="h-11 w-11 rounded-full border-2 border-white/20 border-t-white spin" />
+                      <span className="text-xs font-medium text-white/80">Resolving zero-lag HD stream...</span>
                     </div>
                   </div>
                 ) : allFailed || !currentUrl ? (
@@ -2367,19 +2837,292 @@
                     </div>
                   </div>
                 ) : (
-                  <>
-                    <video key={currentUrl} ref={videoRef} src={currentUrl} controls autoPlay playsInline preload="auto" onError={handleVideoError} className="yt-video-element yt-video-aspect-fit aspect-video" poster={video.thumbnail} />
-                    {(sources.length > 1 && currentIdx < sources.length - 1 || (sponsorBlockEnabled && sponsorSegments.length > 0)) && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/60 px-3 py-2 text-[11px] text-white/60">
-                        {sources.length > 1 && currentIdx < sources.length - 1 ? (
-                          <span>Source {currentIdx + 1} of {sources.length} · {currentSource?.source} {currentSource?.qualityLabel ? `(${currentSource.qualityLabel})` : ''}</span>
-                        ) : <span>{currentSource?.source} · {currentSource?.qualityLabel || 'HD'}</span>}
-                        {sponsorBlockEnabled && sponsorSegments.length > 0 && (
-                          <span className="font-mono-num text-emerald-400">SponsorBlock: {sponsorSegments.length} segment{sponsorSegments.length === 1 ? '' : 's'} active</span>
-                        )}
+                  <div className="relative aspect-video w-full bg-black">
+                    <video
+                      key={currentUrl}
+                      ref={videoRef}
+                      src={currentUrl}
+                      autoPlay
+                      playsInline
+                      preload="auto"
+                      onClick={() => {
+                        if (playerLocked) { bumpHud(); return; }
+                        if (openMenu) { setOpenMenu(null); return; }
+                        setHudVisible((v) => !v);
+                      }}
+                      onDoubleClick={() => { if (!playerLocked) void toggleFullscreen(); }}
+                      onError={handleVideoError}
+                      className={`yt-video-element aspect-video ${
+                        aspectMode === 'fill' ? 'yt-video-aspect-fill' : aspectMode === 'stretch' ? 'yt-video-aspect-stretch' : 'yt-video-aspect-fit'
+                      }`}
+                      poster={video.thumbnail}
+                    />
+
+                    {/* Subtle top & bottom gradient scrims when HUD is active */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/75 transition-opacity duration-200 ${hudVisible || isBuffering ? 'opacity-100' : 'opacity-0'}`}
+                    />
+
+                    {/* Locked-only floating unlock pill */}
+                    {playerLocked && (
+                      <div className={`absolute top-3.5 left-3.5 z-30 flex items-center gap-2 transition-opacity duration-200 ${hudVisible ? 'opacity-100' : 'opacity-40'}`}>
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); setPlayerLocked(false); bumpHud(); }}
+                          aria-label="Unlock player controls"
+                          className="kyant-glass-orb flex h-10 items-center gap-2 rounded-full px-3.5 text-xs font-bold text-white"
+                        >
+                          <Icon name="lock" size={15} style={{ color: 'var(--ytx-accent)' }} />
+                          <span>Locked · Tap to unlock</span>
+                        </button>
                       </div>
                     )}
-                  </>
+
+                    {/* Full Liquid Glass YT Video HUD (matches Picture 1) */}
+                    {!playerLocked && (
+                      <div className={`pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-3 sm:p-4 transition-opacity duration-200 ${hudVisible || isBuffering || openMenu ? 'opacity-100' : 'opacity-0'}`}>
+                        {/* Top Control Bar: Minimize (chevron-down), Lock, Aspect Fit/Fill, Settings Gear */}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="pointer-events-auto flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); onBack(); }}
+                              aria-label="Minimize player"
+                              title="Minimize to mini player"
+                              className="kyant-glass-orb flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+                            >
+                              <Icon name="chevronDown" size={18} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setPlayerLocked(true); setOpenMenu(null); }}
+                              aria-label="Lock screen touch"
+                              title="Lock player controls"
+                              className="kyant-glass-orb flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+                            >
+                              <Icon name="lock" size={16} />
+                            </button>
+                          </div>
+
+                          <div className="pointer-events-auto relative flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAspectMode((m) => (m === 'fit' ? 'fill' : m === 'fill' ? 'stretch' : 'fit'));
+                                bumpHud();
+                              }}
+                              aria-label="Toggle video zoom / fit"
+                              title={`Aspect: ${aspectMode.toUpperCase()}`}
+                              className="kyant-glass-orb flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+                            >
+                              <Icon name="maximize" size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenMenu((m) => (m === 'settings' ? null : 'settings'));
+                              }}
+                              aria-label="Player settings"
+                              title="Playback settings"
+                              className="kyant-glass-orb flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white"
+                            >
+                              <Icon name="settings" size={17} />
+                            </button>
+
+                            {openMenu === 'settings' && (
+                              <div onClick={(e) => e.stopPropagation()} className="kyant-glass-sheet absolute top-12 right-0 z-40 w-56 rounded-2xl p-2 text-xs text-[var(--ytx-text)] scale-in">
+                                <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--ytx-text-muted)]">Player Controls</div>
+                                <button
+                                  type="button"
+                                  onClick={() => { setTheaterMode((tm) => !tm); setOpenMenu(null); }}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 font-semibold hover:bg-[var(--ytx-surface-2)]"
+                                >
+                                  <span>Theater mode (T)</span>
+                                  <span className="font-mono-num text-[11px]" style={{ color: 'var(--ytx-accent)' }}>{theaterMode ? 'ON' : 'OFF'}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => { setAspectMode((m) => (m === 'fit' ? 'fill' : 'fit')); setOpenMenu(null); }}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 font-semibold hover:bg-[var(--ytx-surface-2)]"
+                                >
+                                  <span>Video zoom</span>
+                                  <span className="font-mono-num uppercase text-[11px]" style={{ color: 'var(--ytx-accent)' }}>{aspectMode}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => { setOpenMenu(null); onOpenDownload(); }}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 font-semibold hover:bg-[var(--ytx-surface-2)]"
+                                >
+                                  <span>Download HD / MP3</span>
+                                  <Icon name="download" size={13} />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Center Transport Orbs: -10s Rewind | Center Play/Pause/Spinner Hero Orb | +10s Forward */}
+                        <div className="pointer-events-auto flex items-center justify-center gap-5 sm:gap-8">
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); seekBy(-10); }}
+                            aria-label="Rewind 10 seconds"
+                            className="kyant-glass-orb relative flex h-12 w-12 cursor-pointer flex-col items-center justify-center rounded-full text-white sm:h-13 sm:w-13"
+                          >
+                            <Icon name="refresh" size={17} className="-scale-x-100" />
+                            <span className="font-mono-num -mt-0.5 text-[9px] font-extrabold leading-none">10</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); togglePlayPause(); }}
+                            aria-label={isPlayingLocal ? 'Pause' : 'Play'}
+                            className="kyant-glass-orb-hero flex h-16 w-16 cursor-pointer items-center justify-center rounded-full text-white sm:h-[68px] sm:w-[68px]"
+                          >
+                            {isBuffering ? (
+                              <div className="h-7 w-7 rounded-full border-[2.5px] border-white/25 border-t-white spin" />
+                            ) : isPlayingLocal ? (
+                              <Icon name="pause" size={26} fill="currentColor" />
+                            ) : (
+                              <Icon name="play" size={26} fill="currentColor" className="ml-0.5" />
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); seekBy(10); }}
+                            aria-label="Forward 10 seconds"
+                            className="kyant-glass-orb relative flex h-12 w-12 cursor-pointer flex-col items-center justify-center rounded-full text-white sm:h-13 sm:w-13"
+                          >
+                            <Icon name="refresh" size={17} />
+                            <span className="font-mono-num -mt-0.5 text-[9px] font-extrabold leading-none">10</span>
+                          </button>
+                        </div>
+
+                        {/* Bottom HUD: Timecode, Speed Gauge Orb, HQ Quality Orb, Fullscreen Orb + Accent Scrubber */}
+                        <div className="pointer-events-auto space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="font-mono-num flex items-center gap-1.5 text-xs font-bold text-white drop-shadow sm:text-sm">
+                              <span>{formatDuration(curTime)}</span>
+                              <span className="text-white/55">/</span>
+                              <span className="text-white/80">{formatDuration(durTime)}</span>
+                              {seekFeedback && (
+                                <span className="ml-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-bold text-white">{seekFeedback}</span>
+                              )}
+                            </div>
+
+                            <div className="relative flex items-center gap-2">
+                              {/* Playback Speed Orb */}
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setOpenMenu((m) => (m === 'speed' ? null : 'speed')); }}
+                                aria-label="Playback speed"
+                                title={`Speed: ${playbackSpeed}x`}
+                                className="kyant-glass-orb flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2.5 text-[11px] font-bold text-white"
+                              >
+                                <span className="font-mono-num">{playbackSpeed}x</span>
+                              </button>
+
+                              {/* HQ Quality Orb */}
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setOpenMenu((m) => (m === 'quality' ? null : 'quality')); }}
+                                aria-label="Video quality"
+                                title={`Quality: ${selectedQuality}`}
+                                className="kyant-glass-orb flex h-9 cursor-pointer items-center justify-center rounded-full px-2.5 text-[10px] font-extrabold tracking-wide text-white"
+                              >
+                                <span className="rounded border border-white/60 px-1 py-0.2 leading-tight">HQ</span>
+                              </button>
+
+                              {/* Fullscreen Orb */}
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); void toggleFullscreen(); }}
+                                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                                title="Fullscreen (F)"
+                                className="kyant-glass-orb flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-white"
+                              >
+                                <Icon name={isFullscreen ? 'minimize' : 'maximize'} size={15} />
+                              </button>
+
+                              {/* Speed Popover */}
+                              {openMenu === 'speed' && (
+                                <div onClick={(e) => e.stopPropagation()} className="kyant-glass-sheet absolute right-0 bottom-11 z-40 w-36 rounded-2xl p-1.5 text-xs text-[var(--ytx-text)] scale-in">
+                                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--ytx-text-muted)]">Speed</div>
+                                  {SPEED_OPTIONS.map((sp) => (
+                                    <button
+                                      key={sp}
+                                      type="button"
+                                      onClick={() => { setPlaybackSpeed(sp); setOpenMenu(null); }}
+                                      className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 font-mono-num font-semibold ${playbackSpeed === sp ? 'text-white' : 'hover:bg-[var(--ytx-surface-2)]'}`}
+                                      style={playbackSpeed === sp ? { backgroundColor: 'var(--ytx-accent)' } : undefined}
+                                    >
+                                      <span>{sp === 1 ? '1x (Normal)' : `${sp}x`}</span>
+                                      {playbackSpeed === sp && <Icon name="check" size={12} />}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+
+                              {/* Quality Popover */}
+                              {openMenu === 'quality' && (
+                                <div onClick={(e) => e.stopPropagation()} className="kyant-glass-sheet absolute right-0 bottom-11 z-40 w-44 rounded-2xl p-1.5 text-xs text-[var(--ytx-text)] scale-in">
+                                  <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--ytx-text-muted)]">Stream Quality</div>
+                                  {QUALITY_OPTIONS.map((q) => (
+                                    <button
+                                      key={q}
+                                      type="button"
+                                      onClick={() => void handleQualitySwitch(q)}
+                                      className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 font-mono-num font-semibold ${selectedQuality === q ? 'text-white' : 'hover:bg-[var(--ytx-surface-2)]'}`}
+                                      style={selectedQuality === q ? { backgroundColor: 'var(--ytx-accent)' } : undefined}
+                                    >
+                                      <span>{q}</span>
+                                      {selectedQuality === q && <Icon name="check" size={12} />}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Custom Accent Scrubber Bar with Glowing Thumb */}
+                          <div className="yt-scrubber-wrap relative flex h-5 items-center">
+                            <div className="yt-scrubber-track relative w-full">
+                              <div className="yt-scrubber-fill relative" style={{ width: `${progressPct}%` }}>
+                                <span className="yt-scrubber-thumb" />
+                              </div>
+                            </div>
+                            <input
+                              type="range"
+                              aria-label="Seek video timeline"
+                              min={0}
+                              max={durTime || 100}
+                              step={0.25}
+                              value={curTime}
+                              onChange={(e) => seekTo(Number(e.target.value))}
+                              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {!isLoading && !allFailed && currentUrl && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/75 px-3.5 py-2 text-[11px] text-white/65">
+                    <span>
+                      {sources.length > 1 && currentIdx < sources.length - 1
+                        ? `Mirror ${currentIdx + 1}/${sources.length} · ${currentSource?.source} (${currentSource?.qualityLabel || selectedQuality})`
+                        : `${currentSource?.source || 'Direct HD'} · ${currentSource?.qualityLabel || selectedQuality} · ${playbackSpeed}x`}
+                    </span>
+                    {sponsorBlockEnabled && sponsorSegments.length > 0 && (
+                      <span className="font-mono-num text-emerald-400">SponsorBlock: {sponsorSegments.length} segment{sponsorSegments.length === 1 ? '' : 's'} active</span>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
@@ -2430,10 +3173,10 @@
         );
       }
 
-      /* ==================== MUSIC & LIVE RADIO VIEW (ALL COUNTRIES DROPDOWN) ==================== */
+      /* ==================== MUSIC & LIVE RADIO VIEW (ALL COUNTRIES DROPDOWN + LOAD MORE MUSIC) ==================== */
       const MUSIC_MOODS = ['Trending', 'Lo-fi', 'Synthwave', 'Pop Hits', 'Indie Chill', 'Anime OST'];
 
-      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingStream, musicError, musicEngine, musicSourceLabel, likedIds, onSearchMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, radioCountries, selectedCountry, onSelectCountry, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
+      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingMoreMusic, hasMoreMusic, isLoadingStream, musicError, musicEngine, musicSourceLabel, likedIds, onSearchMusic, onLoadMoreMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, radioCountries, selectedCountry, onSelectCountry, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
         const [musicQuery, setMusicQuery] = useState('');
         const [activeMood, setActiveMood] = useState('Trending');
         const [showLyrics, setShowLyrics] = useState(true);
@@ -2457,8 +3200,15 @@
 
         useEffect(() => { if (activeLineRef.current) activeLineRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [activeLyricIdx]);
 
-        const handleMoodClick = (mood) => { setActiveMood(mood); onSearchMusic(mood === 'Trending' ? '' : mood); };
-        const handleSearch = (e) => { e.preventDefault(); onSearchMusic(musicQuery); };
+        const handleMoodClick = (mood) => {
+          setActiveMood(mood);
+          setMusicQuery('');
+          onSearchMusic(mood === 'Trending' ? '' : mood);
+        };
+        const handleSearch = (e) => {
+          e.preventDefault();
+          onSearchMusic(musicQuery);
+        };
         const handleRadioSearch = (e) => { e.preventDefault(); onSearchRadio(radioQuery.trim(), selectedCountry); };
 
         const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
@@ -2665,7 +3415,12 @@
             )}
 
             <div>
-              <h2 className="font-display mb-4 text-lg font-bold">{t('quick_picks')}</h2>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h2 className="font-display text-lg font-bold">{t('quick_picks')}</h2>
+                <button type="button" onClick={() => onSearchMusic(musicQuery || (activeMood === 'Trending' ? '' : activeMood))} className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ytx-border)] bg-[var(--ytx-surface)] px-3 text-xs font-semibold text-[var(--ytx-text-muted)] hover:text-[var(--ytx-text)]">
+                  <Icon name="refresh" size={13} className={isLoadingTracks ? 'spin' : ''} /><span>{t('refresh')}</span>
+                </button>
+              </div>
               {isLoadingTracks ? (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {Array.from({ length: 9 }).map((_, i) => (
@@ -2681,23 +3436,49 @@
               ) : tracks.length === 0 ? (
                 <div className="rounded-2xl bg-[var(--ytx-surface-2)] p-10 text-center text-sm text-[var(--ytx-text-muted)]">{t('search_music')}</div>
               ) : (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {tracks.map((track) => {
-                    const isSelected = currentTrack?.id === track.id && !currentTrack?.isRadio;
-                    return (
-                      <div key={track.id} className={`yt-music-track-card flex items-center gap-3.5 p-3 ${isSelected ? 'yt-music-track-card-active' : ''}`}>
-                        <button type="button" onClick={() => onSelectTrack(track)} className="relative h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl bg-black/40">
-                          <img src={track.thumbnail} alt={track.title} decoding="async" referrerpolicy="no-referrer" className="gif-safe h-full w-full object-cover" />
-                        </button>
-                        <button type="button" onClick={() => onSelectTrack(track)} className="min-w-0 flex-1 cursor-pointer text-left">
-                          <div className="truncate text-sm font-semibold">{track.title}</div>
-                          <div className="mt-0.5 truncate text-xs text-[var(--ytx-text-muted)]">{track.channel} · {track.durationText}</div>
-                        </button>
-                        <button type="button" onClick={() => onDownloadTrack(track)} aria-label="Download" className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ytx-text-muted)] hover:bg-[var(--ytx-surface-hover)]"><Icon name="download" size={16} /></button>
-                      </div>
-                    );
-                  })}
-                </div>
+                <>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {tracks.map((track) => {
+                      const isSelected = currentTrack?.id === track.id && !currentTrack?.isRadio;
+                      return (
+                        <div key={track.id} className={`yt-music-track-card flex items-center gap-3.5 p-3 ${isSelected ? 'yt-music-track-card-active' : ''}`}>
+                          <button type="button" onClick={() => onSelectTrack(track)} className="relative h-14 w-14 shrink-0 cursor-pointer overflow-hidden rounded-xl bg-black/40">
+                            <img src={track.thumbnail} alt={track.title} decoding="async" referrerpolicy="no-referrer" className="gif-safe h-full w-full object-cover" />
+                          </button>
+                          <button type="button" onClick={() => onSelectTrack(track)} className="min-w-0 flex-1 cursor-pointer text-left">
+                            <div className="truncate text-sm font-semibold">{track.title}</div>
+                            <div className="mt-0.5 truncate text-xs text-[var(--ytx-text-muted)]">{track.channel} · {track.durationText}</div>
+                          </button>
+                          <button type="button" onClick={() => onDownloadTrack(track)} aria-label="Download" className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ytx-text-muted)] hover:bg-[var(--ytx-surface-hover)]"><Icon name="download" size={16} /></button>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {hasMoreMusic && (
+                    <div className="mt-7 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={onLoadMoreMusic}
+                        disabled={isLoadingMoreMusic}
+                        className="btn-tap inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-5 text-xs font-bold shadow-sm transition hover:border-[var(--ytx-accent)] hover:bg-[var(--ytx-surface-2)] disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {isLoadingMoreMusic ? (
+                          <>
+                            <div className="h-3.5 w-3.5 rounded-full border-2 border-[var(--ytx-border-strong)] border-t-[var(--ytx-accent)] spin" />
+                            <span>{t('loading_more')}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Icon name="chevronDown" size={15} style={{ color: 'var(--ytx-accent)' }} />
+                            <span>{t('load_more_tracks')}</span>
+                            <span className="font-mono-num rounded-full bg-[var(--ytx-surface-2)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ytx-text-muted)]">{tracks.length}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
 
@@ -3086,7 +3867,7 @@
         );
       }
 
-      /* ==================== SETTINGS VIEW ==================== */
+      /* ==================== SETTINGS VIEW (REALTIME VISITS BADGE + PLAYER & INTERFACE UPGRADE) ==================== */
       function YouTubeApiKeySection({ apiKey, onUpdate }) {
         const [show, setShow] = useState(false);
         const [savedPulse, setSavedPulse] = useState(false);
@@ -3356,7 +4137,7 @@
         );
       }
 
-      function SettingsView({ settings, historyCount, likedCount, downloadsCount, onUpdateSettings, onClearHistory, onClearSearchHistory, onBack, t }) {
+      function SettingsView({ settings, totalVisits, isLiveVisits, historyCount, likedCount, downloadsCount, onUpdateSettings, onClearHistory, onClearSearchHistory, onBack, t }) {
         const [donateOpen, setDonateOpen] = useState(false);
         const [appearanceExpanded, setAppearanceExpanded] = useState(true);
         const [themeFilter, setThemeFilter] = useState('all');
@@ -3429,6 +4210,8 @@
               <button onClick={onBack} aria-label={t('back')} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--ytx-border)] bg-[var(--ytx-surface)] transition-colors hover:bg-[var(--ytx-surface-2)]"><Icon name="back" size={18} /></button>
               <h1 className="font-display text-3xl font-bold">{t('settings_title')}</h1>
             </div>
+
+            {/* HEXTube Web Card + Realtime Total Visits · Live Badge (Picture 3) */}
             <div className="mb-7 rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
@@ -3436,6 +4219,24 @@
                   <div>
                     <div className="font-display text-lg font-bold">HEXTube Web</div>
                     <div className="text-sm text-[var(--ytx-text-muted)]">{t('settings_sub')}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 inline-flex items-center gap-3.5 rounded-2xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3.5 py-2.5">
+                <div
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
+                  style={{ backgroundColor: 'var(--ytx-accent)' }}
+                >
+                  <Icon name="eye" size={20} />
+                </div>
+                <div className="pr-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--ytx-text-muted)]">
+                    <span className="radio-live-dot" aria-hidden="true" />
+                    <span>Total Visits · Live</span>
+                  </div>
+                  <div className="font-mono-num mt-0.5 text-xl font-extrabold leading-tight tracking-tight text-[var(--ytx-text)]">
+                    {Number(totalVisits || 315).toLocaleString()}
                   </div>
                 </div>
               </div>
@@ -3558,7 +4359,7 @@
                         <div>
                           <div className="mb-2 text-sm font-semibold">Mini player style</div>
                           <div className="flex items-center gap-1 rounded-xl bg-[var(--ytx-surface-2)] p-1">
-                            {[{ id: 'dock', label: 'Dock' }, { id: 'floating', label: 'Floating' }].map((opt) => (
+                            {[{ id: 'dock', label: 'Liquid Glass Dock' }, { id: 'floating', label: 'Floating Draggable' }].map((opt) => (
                               <button key={opt.id} onClick={() => onUpdateSettings({ miniPlayerStyle: opt.id })} className={`flex-1 cursor-pointer rounded-lg py-1.5 text-xs font-semibold ${settings.miniPlayerStyle === opt.id ? 'bg-[var(--ytx-surface)] shadow-sm' : 'text-[var(--ytx-text-muted)]'}`}>{opt.label}</button>
                             ))}
                           </div>
@@ -3566,6 +4367,95 @@
                       </div>
                     </div>
                   )}
+                </div>
+              </section>
+
+              {/* Player & Interface Section (Matches Picture 2) */}
+              <section>
+                <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">{t('sec_player')}</h2>
+                <div className="space-y-5 rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="sliders" size={20} /></div>
+                    <div>
+                      <h3 className="font-display text-base font-bold">General Modification</h3>
+                      <p className="text-xs text-[var(--ytx-text-muted)]">Quality lock, SponsorBlock skipping, ambient glow, and playback speed</p>
+                    </div>
+                  </div>
+
+                  {/* Preferred quality lock & Default playback speed dropdowns */}
+                  <div className="space-y-4 border-t border-[var(--ytx-border)] pt-4">
+                    <div>
+                      <label htmlFor="pref-quality-select" className="mb-2 block text-xs font-semibold text-[var(--ytx-text-muted)]">Preferred quality lock</label>
+                      <select
+                        id="pref-quality-select"
+                        value={settings.defaultQuality || '1080p'}
+                        onChange={(e) => onUpdateSettings({ defaultQuality: e.target.value })}
+                        className="h-11 w-full cursor-pointer rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3.5 text-sm font-semibold text-[var(--ytx-text)] outline-none transition focus:border-[var(--ytx-accent)]"
+                      >
+                        <option value="1080p">1080p (Full HD)</option>
+                        <option value="720p">720p (HD)</option>
+                        <option value="480p">480p (SD)</option>
+                        <option value="360p">360p (Data Saver)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="pref-speed-select" className="mb-2 block text-xs font-semibold text-[var(--ytx-text-muted)]">Default playback speed</label>
+                      <select
+                        id="pref-speed-select"
+                        value={String(settings.defaultSpeed || 1)}
+                        onChange={(e) => onUpdateSettings({ defaultSpeed: Number(e.target.value) })}
+                        className="h-11 w-full cursor-pointer rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3.5 font-mono-num text-sm font-semibold text-[var(--ytx-text)] outline-none transition focus:border-[var(--ytx-accent)]"
+                      >
+                        <option value="0.25">0.25x</option>
+                        <option value="0.5">0.5x</option>
+                        <option value="0.75">0.75x</option>
+                        <option value="1">1x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="1.75">1.75x</option>
+                        <option value="2">2x</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Toggles */}
+                  <div className="space-y-4 border-t border-[var(--ytx-border)] pt-4">
+                    <ToggleRow
+                      label="SponsorBlock auto-skip"
+                      description="Automatically skip sponsored segments, intros, and promos during playback"
+                      checked={settings.sponsorBlockEnabled}
+                      onChange={(v) => onUpdateSettings({ sponsorBlockEnabled: v })}
+                    />
+                    <ToggleRow
+                      label="Cinema ambient glow"
+                      description="Soft dynamic color halo behind the video player frame"
+                      checked={settings.ambientGlowEnabled}
+                      onChange={(v) => onUpdateSettings({ ambientGlowEnabled: v })}
+                    />
+                    <ToggleRow
+                      label="Autoplay next video"
+                      description="Continue smoothly to related tracks when playback ends"
+                      checked={settings.autoplayEnabled}
+                      onChange={(v) => onUpdateSettings({ autoplayEnabled: v })}
+                    />
+                  </div>
+
+                  {/* Keyboard Shortcuts Reference Card */}
+                  <div className="rounded-2xl border border-[var(--ytx-border)] bg-[var(--ytx-surface-2)] p-4">
+                    <div className="mb-2.5 flex items-center gap-2 text-xs font-bold text-[var(--ytx-text)]">
+                      <Icon name="keyboard" size={15} className="text-[var(--ytx-text-muted)]" />
+                      <span>Keyboard Shortcuts</span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 font-mono-num text-xs text-[var(--ytx-text-muted)] sm:grid-cols-2">
+                      <div><span className="font-semibold text-[var(--ytx-text)]">Space / K</span> — Play/Pause</div>
+                      <div><span className="font-semibold text-[var(--ytx-text)]">J / L or ← / →</span> — Seek 10s</div>
+                      <div><span className="font-semibold text-[var(--ytx-text)]">F</span> — Fullscreen</div>
+                      <div><span className="font-semibold text-[var(--ytx-text)]">T</span> — Theater mode</div>
+                      <div><span className="font-semibold text-[var(--ytx-text)]">M</span> — Mute</div>
+                      <div><span className="font-semibold text-[var(--ytx-text)]">/</span> — Focus search</div>
+                    </div>
+                  </div>
                 </div>
               </section>
 
@@ -3670,24 +4560,6 @@
               </section>
 
               <section>
-                <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">{t('sec_player')}</h2>
-                <div className="space-y-5 rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="sliders" size={20} /></div>
-                    <div>
-                      <h3 className="font-display text-base font-bold">General Modification</h3>
-                      <p className="text-xs text-[var(--ytx-text-muted)]">Quality lock, SponsorBlock ({SPONSORBLOCK_BASE_URL}), ambient glow, playback speed</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3 border-t border-[var(--ytx-border)] pt-4">
-                    <ToggleRow label="SponsorBlock auto-skip" description="Automatically skip sponsored segments via sponsor.ajay.app" checked={settings.sponsorBlockEnabled} onChange={(v) => onUpdateSettings({ sponsorBlockEnabled: v })} />
-                    <ToggleRow label="Cinema ambient glow" description="Soft color halo behind the video player" checked={settings.ambientGlowEnabled} onChange={(v) => onUpdateSettings({ ambientGlowEnabled: v })} />
-                    <ToggleRow label="Autoplay next video" description="Continue to related tracks when playback ends" checked={settings.autoplayEnabled} onChange={(v) => onUpdateSettings({ autoplayEnabled: v })} />
-                  </div>
-                </div>
-              </section>
-
-              <section>
                 <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">{t('sec_storage')}</h2>
                 <div className="rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
                   <div className="flex flex-wrap items-center justify-between gap-4">
@@ -3733,7 +4605,7 @@
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="info" size={18} /></div>
                       <div>
                         <div className="text-sm font-bold">{t('version')}</div>
-                        <div className="font-mono-num text-xs text-[var(--ytx-text-muted)]">HEXTube Web 4.7.0 · MediaSession + All-Country Radio</div>
+                        <div className="font-mono-num text-xs text-[var(--ytx-text-muted)]">HEXTube Web 9.9.9 </div>
                       </div>
                     </div>
                     <span className="text-xs font-semibold text-emerald-500">{t('up_to_date')}</span>
@@ -3987,8 +4859,14 @@
         const [showSettings, setShowSettings] = useState(false);
         const [category, setCategory] = useState('all');
         const [searchQuery, setSearchQuery] = useState('');
+
+        /* Home Feed & Pagination State */
         const [feedVideos, setFeedVideos] = useState([]);
         const [loadingFeed, setLoadingFeed] = useState(true);
+        const [loadingMoreFeed, setLoadingMoreFeed] = useState(false);
+        const [feedPage, setFeedPage] = useState(1);
+        const [feedNextPageToken, setFeedNextPageToken] = useState(null);
+        const [hasMoreFeed, setHasMoreFeed] = useState(true);
         const [feedError, setFeedError] = useState(null);
 
         const [shorts, setShorts] = useState([]);
@@ -3996,8 +4874,15 @@
         const [shortsMuted, setShortsMuted] = useState(true);
         const [shortsSeed, setShortsSeed] = useState(0);
 
+        /* Music Feed & Pagination State */
         const [musicTracks, setMusicTracks] = useState([]);
         const [loadingMusic, setLoadingMusic] = useState(false);
+        const [loadingMoreMusic, setLoadingMoreMusic] = useState(false);
+        const [musicQueryActive, setMusicQueryActive] = useState('');
+        const [musicPage, setMusicPage] = useState(1);
+        const [musicNextPageToken, setMusicNextPageToken] = useState(null);
+        const [hasMoreMusic, setHasMoreMusic] = useState(true);
+
         const [musicTrack, setMusicTrack] = useState(null);
         const [musicSources, setMusicSources] = useState([]);
         const [musicSourceIdx, setMusicSourceIdx] = useState(0);
@@ -4015,6 +4900,7 @@
         const [selectedCountry, setSelectedCountry] = useState('');
 
         const audioRef = useRef(null);
+        const searchInputRef = useRef(null);
         const musicRequestRef = useRef(null);
         const musicSourcesRef = useRef([]);
         const musicSourceIdxRef = useRef(0);
@@ -4052,12 +4938,28 @@
         const [searchHistory, setSearchHistory] = useLocalStorage('hextube_search_history_v8', []);
         const [settings, setSettings] = useLocalStorage('hextube_settings_v8', DEFAULT_SETTINGS);
 
+        const { visits: totalVisits, isLiveConnected: isLiveVisits } = useRealtimeVisits();
+
         const normalizedLang = useMemo(() => normalizeLangCode(settings.language), [settings.language]);
         const t = useMemo(() => createTranslator(normalizedLang), [normalizedLang]);
 
         const showToast = useCallback((msg) => {
           setToast(msg);
           setTimeout(() => setToast((c) => (c === msg ? null : c)), 3200);
+        }, []);
+
+        /* Global '/' keyboard shortcut to focus search input */
+        useEffect(() => {
+          const onSlashKey = (e) => {
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+            if (e.key === '/') {
+              e.preventDefault();
+              searchInputRef.current?.focus();
+            }
+          };
+          window.addEventListener('keydown', onSlashKey);
+          return () => window.removeEventListener('keydown', onSlashKey);
         }, []);
 
         useEffect(() => {
@@ -4119,7 +5021,7 @@
 
         useEffect(() => {
           if (!radioApiRef.current) {
-            radioApiRef.current = new RadioBrowserApi('HEXTubeWeb/4.7', true);
+            radioApiRef.current = new RadioBrowserApi('HEXTubeWeb/4.8', true);
           }
           void radioApiRef.current.getCountries().then((list) => {
             if (Array.isArray(list) && list.length > 0) setRadioCountries(list);
@@ -4189,20 +5091,47 @@
           } catch {}
         }, [normalizedLang]);
 
+        /* ==================== HOME FEED & LOAD MORE VIDEOS VIA YT ==================== */
         const loadFeed = useCallback(async (cat, query) => {
           setLoadingFeed(true);
           setFeedError(null);
+          setFeedPage(1);
+          setFeedNextPageToken(null);
+          setHasMoreFeed(true);
           try {
-            let items = [];
-            if (query) items = await pipedSearch(query, 24);
-            else items = await pipedSearch(CATEGORY_QUERIES[cat] || CATEGORY_QUERIES.all, 24);
-            setFeedVideos(items);
-            items.slice(0, 3).forEach((v) => { if (v?.id) prefetchAdFreeStream(v.id, 720); });
-            if (items.length === 0) setFeedError('No videos returned — all mirrors may be busy. Try Refresh.');
+            const activeQ = query || CATEGORY_QUERIES[cat] || CATEGORY_QUERIES.all;
+            const res = await fetchYtVideoPage(activeQ, 1, null, 24, settingsRef.current.youtubeApiKey);
+            setFeedVideos(res.items);
+            setFeedNextPageToken(res.nextpage);
+            setHasMoreFeed(res.hasMore && res.items.length > 0);
+            res.items.slice(0, 3).forEach((v) => { if (v?.id) prefetchAdFreeStream(v.id, 720); });
+            if (res.items.length === 0) setFeedError('No videos returned — all mirrors may be busy. Try Refresh.');
           } catch {
             setFeedError('Failed to load feed — all mirrors unavailable.');
           } finally { setLoadingFeed(false); }
         }, []);
+
+        const loadMoreFeedVideos = useCallback(async () => {
+          if (loadingMoreFeed || loadingFeed || !hasMoreFeed) return;
+          setLoadingMoreFeed(true);
+          try {
+            const nextPg = feedPage + 1;
+            const activeQ = searchQuery || CATEGORY_QUERIES[category] || CATEGORY_QUERIES.all;
+            const res = await fetchYtVideoPage(activeQ, nextPg, feedNextPageToken, 24, settingsRef.current.youtubeApiKey);
+            setFeedPage(nextPg);
+            setFeedNextPageToken(res.nextpage);
+            setFeedVideos((prev) => {
+              const seen = new Set(prev.map((v) => v.id));
+              const fresh = res.items.filter((v) => !seen.has(v.id));
+              if (fresh.length === 0) setHasMoreFeed(false);
+              return [...prev, ...fresh];
+            });
+          } catch {
+            showToast('Could not load more videos right now');
+          } finally {
+            setLoadingMoreFeed(false);
+          }
+        }, [loadingMoreFeed, loadingFeed, hasMoreFeed, feedPage, searchQuery, category, feedNextPageToken, showToast]);
 
         useEffect(() => { void loadFeed(category, searchQuery); }, [category, searchQuery, loadFeed]);
 
@@ -4211,7 +5140,7 @@
           try {
             const topics = ['amazing science experiments', 'cinematic anime edits', 'street food cooking', 'pc gaming setup', 'cinematic travel 4k', 'music production beat'];
             const topic = topics[Math.abs(seed) % topics.length] + ' shorts';
-            const items = await pipedSearch(topic, 12);
+            const items = await pipedSearch(topic, 12, settingsRef.current.youtubeApiKey);
             setShorts(items.map((v) => ({ ...v, isShort: true })));
           } catch {} finally { setLoadingShorts(false); }
         }, []);
@@ -4226,19 +5155,53 @@
           setLoadingShorts(true);
           try {
             const exclude = new Set(shorts.map((s) => s.id));
-            const more = (await pipedSearch('viral shorts compilation ' + nextSeed, 12)).filter((v) => !exclude.has(v.id));
+            const more = (await pipedSearch('viral shorts compilation ' + nextSeed, 12, settingsRef.current.youtubeApiKey)).filter((v) => !exclude.has(v.id));
             if (more.length > 0) setShorts((prev) => [...prev, ...more.map((v) => ({ ...v, isShort: true }))]);
           } catch {} finally { setLoadingShorts(false); }
         }, [shorts, shortsSeed]);
 
+        /* ==================== MUSIC FETCHING & LOAD MORE TRACKS VIA YT ==================== */
         const loadMusic = useCallback(async (q) => {
           setLoadingMusic(true);
+          setMusicQueryActive(q || '');
+          setMusicPage(1);
+          setMusicNextPageToken(null);
+          setHasMoreMusic(true);
           try {
-            const query = q || 'official music video 2025 top hits';
-            const items = await pipedSearch(query, 18);
-            setMusicTracks(items.map((v) => ({ ...v, isMusic: true })));
+            const query = q && q.trim() ? `${q.trim()} music audio` : 'official music video 2025 top hits';
+            const res = await fetchYtVideoPage(query, 1, null, 18, settingsRef.current.youtubeApiKey);
+            const mapped = res.items.map((v) => ({ ...v, isMusic: true }));
+            setMusicTracks(mapped);
+            setMusicNextPageToken(res.nextpage);
+            setHasMoreMusic(res.hasMore && mapped.length > 0);
           } catch {} finally { setLoadingMusic(false); }
         }, []);
+
+        const loadMoreMusicTracks = useCallback(async () => {
+          if (loadingMoreMusic || loadingMusic || !hasMoreMusic) return;
+          setLoadingMoreMusic(true);
+          try {
+            const nextPg = musicPage + 1;
+            const query = musicQueryActive && musicQueryActive.trim()
+              ? `${musicQueryActive.trim()} music audio`
+              : 'official music video 2025 top hits';
+            const res = await fetchYtVideoPage(query, nextPg, musicNextPageToken, 18, settingsRef.current.youtubeApiKey);
+            setMusicPage(nextPg);
+            setMusicNextPageToken(res.nextpage);
+            setMusicTracks((prev) => {
+              const seen = new Set(prev.map((tItem) => tItem.id));
+              const fresh = res.items
+                .filter((v) => !seen.has(v.id))
+                .map((v) => ({ ...v, isMusic: true }));
+              if (fresh.length === 0) setHasMoreMusic(false);
+              return [...prev, ...fresh];
+            });
+          } catch {
+            showToast('Could not load more tracks right now');
+          } finally {
+            setLoadingMoreMusic(false);
+          }
+        }, [loadingMoreMusic, loadingMusic, hasMoreMusic, musicPage, musicQueryActive, musicNextPageToken, showToast]);
 
         useEffect(() => {
           if (activeTab === 'music' && musicTracks.length === 0) void loadMusic('');
@@ -4275,7 +5238,7 @@
           void loadRadioStations(currentQuery, countryName);
         }, [loadRadioStations]);
 
-        const openVideo = useCallback(async (video) => {
+        const openVideo = useCallback(async (video, overrideHeight) => {
           setShowSettings(false);
           setWatchOpen(true);
           setActiveWatch(video);
@@ -4290,9 +5253,10 @@
           });
           const reqId = Date.now();
           watchRequestRef.current = reqId;
+          const prefHeight = overrideHeight || Number.parseInt(settingsRef.current.defaultQuality || '1080p', 10) || 720;
           try {
             const [sources, segments] = await Promise.all([
-              resolveStreamSources(video.id, false, 720),
+              resolveStreamSources(video.id, false, prefHeight),
               fetchSponsorSegments(video.id, SPONSORBLOCK_CATEGORIES),
             ]);
             if (watchRequestRef.current !== reqId) return;
@@ -4303,14 +5267,15 @@
           }
         }, [setHistory]);
 
-        const reloadWatchSources = useCallback(async (videoId) => {
+        const reloadWatchSources = useCallback(async (videoId, overrideHeight) => {
           streamCache.forEach((v, k) => { if (k.startsWith(videoId + ':')) streamCache.delete(k); });
           resolvedQualityCache.forEach((v, k) => { if (k.startsWith(videoId + ':')) resolvedQualityCache.delete(k); });
           stInfoCache.delete(videoId);
           setWatchLoading(true);
+          const prefHeight = overrideHeight || Number.parseInt(settingsRef.current.defaultQuality || '1080p', 10) || 720;
           try {
             const [sources, segments] = await Promise.all([
-              resolveStreamSources(videoId, false, 720),
+              resolveStreamSources(videoId, false, prefHeight),
               fetchSponsorSegments(videoId, SPONSORBLOCK_CATEGORIES),
             ]);
             setWatchSources(sources);
@@ -4588,7 +5553,7 @@
           }
           const tracks = musicTracks;
           if (tracks.length === 0) return;
-          const idx = cur ? tracks.findIndex((t) => t.id === cur.id) : -1;
+          const idx = cur ? tracks.findIndex((tItem) => tItem.id === cur.id) : -1;
           const next = tracks[(idx + 1) % tracks.length];
           if (next) void playMusicTrack(next, false);
         }, [musicTracks, playMusicTrack]);
@@ -4605,7 +5570,7 @@
           }
           const tracks = musicTracks;
           if (tracks.length === 0) return;
-          const idx = cur ? tracks.findIndex((t) => t.id === cur.id) : 0;
+          const idx = cur ? tracks.findIndex((tItem) => tItem.id === cur.id) : 0;
           const prev = tracks[(idx - 1 + tracks.length) % tracks.length];
           if (prev) void playMusicTrack(prev, false);
         }, [musicTracks, playMusicTrack]);
@@ -4688,10 +5653,10 @@
             const yt = ytPlayerRef.current;
             if (!yt) return;
             try {
-              const t = yt.getCurrentTime?.() || 0;
-              const d = yt.getDuration?.() || 0;
-              if (Number.isFinite(t)) setMusicTime(t);
-              if (d > 0 && Number.isFinite(d)) setMusicDuration(d);
+              const tNow = yt.getCurrentTime?.() || 0;
+              const dNow = yt.getDuration?.() || 0;
+              if (Number.isFinite(tNow)) setMusicTime(tNow);
+              if (dNow > 0 && Number.isFinite(dNow)) setMusicDuration(dNow);
             } catch {}
           }, 350);
           return () => clearInterval(id);
@@ -4835,6 +5800,7 @@
                 onLogoClick={() => { setSearchQuery(''); setCategory('all'); setWatchOpen(false); setShowSettings(false); setActiveTab('home'); }}
                 onOpenSettings={() => { setWatchOpen(false); setShowSettings((s) => !s); }}
                 isSettingsOpen={showSettings}
+                searchInputRef={searchInputRef}
                 t={t}
               />
             )}
@@ -4843,6 +5809,8 @@
               {showSettings ? (
                 <SettingsView
                   settings={settings}
+                  totalVisits={totalVisits}
+                  isLiveVisits={isLiveVisits}
                   historyCount={history.length}
                   likedCount={liked.length}
                   downloadsCount={downloads.length}
@@ -4864,6 +5832,8 @@
                   sponsorBlockEnabled={settings.sponsorBlockEnabled}
                   onSponsorSkip={(seg) => showToast(`SponsorBlock skipped ${seg.category.replace('_', ' ')}`)}
                   ambientGlowEnabled={settings.ambientGlowEnabled !== false}
+                  defaultSpeed={settings.defaultSpeed || 1}
+                  defaultQuality={settings.defaultQuality || '1080p'}
                   onToggleLike={() => toggleLike(activeWatch)}
                   onToggleSubscribe={() => toggleSubscribe(activeWatch)}
                   onOpenDownload={() => openDownloadModal(activeWatch)}
@@ -4880,6 +5850,8 @@
                   category={category}
                   searchQuery={searchQuery}
                   isLoading={loadingFeed}
+                  isLoadingMore={loadingMoreFeed}
+                  hasMore={hasMoreFeed}
                   error={feedError}
                   watchLaterIds={watchedLaterIds}
                   onCategoryChange={(c) => { setSearchQuery(''); setCategory(c); }}
@@ -4888,6 +5860,7 @@
                   onQuickDownload={(v) => openDownloadModal(v)}
                   onToggleWatchLater={toggleWatchLater}
                   onRefresh={() => void loadFeed(category, searchQuery)}
+                  onLoadMore={() => void loadMoreFeedVideos()}
                   onClearSearch={() => setSearchQuery('')}
                   t={t}
                 />
@@ -4899,12 +5872,15 @@
                   currentTime={musicTime}
                   duration={musicDuration}
                   isLoadingTracks={loadingMusic}
+                  isLoadingMoreMusic={loadingMoreMusic}
+                  hasMoreMusic={hasMoreMusic}
                   isLoadingStream={musicLoading}
                   musicError={musicError}
                   musicEngine={musicEngine}
                   musicSourceLabel={musicSourceLabel}
                   likedIds={likedIds}
                   onSearchMusic={(q) => void loadMusic(q)}
+                  onLoadMoreMusic={() => void loadMoreMusicTracks()}
                   onSelectTrack={(tTrack) => void playMusicTrack(tTrack, true)}
                   onTogglePlay={toggleMusicPlay}
                   onSeek={seekMusic}
