@@ -13,7 +13,7 @@
 <!-- Realtime GitHub & Live Status Badges -->
 <p align="center">
   <a href="https://github.com/HexSleuth/HEXTube/stargazers">
-    <img src="https://img.shields.io/github/stars/HexSleuth/HEXTube?style=for-the-badge&amp;logo=github&amp;color=38bdf8&amp;labelColor=0f172a" alt="GitHub Stars" />
+    <img src="https://img.shields.io/github/stars/HexSleuth/HEXTube?style=for-the-badge&amp;logo=github&amp;color=38bdf8&amp;labelColor=0f172a" alt="GitHub Stars" /
   </a>
   <a href="https://github.com/HexSleuth/HEXTube/network/members">
     <img src="https://img.shields.io/github/forks/HexSleuth/HEXTube?style=for-the-badge&amp;logo=git&amp;color=818cf8&amp;labelColor=0f172a" alt="GitHub Forks" />
@@ -215,25 +215,72 @@ Then visit `http://localhost:8080` in your browser.
 
 <div align="center">
 
-<!-- Realtime GitHub Activity Graph -->
-<a href="https://github.com/HexSleuth/HEXTube">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=HexSleuth&amp;repo=HEXTube&amp;bg_color=0f172a&amp;color=38bdf8&amp;line=06b6d4&amp;point=ffffff&amp;area=true&amp;hide_border=true" width="100%" alt="HEXTube Realtime Activity Graph" />
-</a>
+<!-- Animated Pulse Divider -->
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="Animated Telemetry Divider"/>
 
-<br/><br/>
+<br/>
+
+<!-- Live Realtime Repository Telemetry Matrix (100% Uptime Shields.io Endpoints) -->
+<p align="center">
+  <a href="https://github.com/HexSleuth/HEXTube/commits/main">
+    <img src="https://img.shields.io/github/commit-activity/m/HexSleuth/HEXTube?style=for-the-badge&amp;logo=git&amp;logoColor=white&amp;label=MONTHLY%20COMMITS&amp;color=38bdf8&amp;labelColor=0f172a" alt="Monthly Commit Activity" />
+  </a>
+  <a href="https://github.com/HexSleuth/HEXTube/commits/main">
+    <img src="https://img.shields.io/github/commit-activity/y/HexSleuth/HEXTube?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;label=YEARLY%20VELOCITY&amp;color=06b6d4&amp;labelColor=0f172a" alt="Yearly Commit Velocity" />
+  </a>
+  <a href="https://github.com/HexSleuth/HEXTube/graphs/contributors">
+    <img src="https://img.shields.io/github/contributors/HexSleuth/HEXTube?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=white&amp;label=CONTRIBUTORS&amp;color=818cf8&amp;labelColor=0f172a" alt="Contributors" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/HexSleuth/HEXTube">
+    <img src="https://img.shields.io/github/languages/top/HexSleuth/HEXTube?style=for-the-badge&amp;logo=html5&amp;logoColor=white&amp;color=f97316&amp;labelColor=0f172a" alt="Top Language" />
+  </a>
+  <a href="https://github.com/HexSleuth/HEXTube">
+    <img src="https://img.shields.io/github/languages/code-size/HexSleuth/HEXTube?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=white&amp;label=CODE%20SIZE&amp;color=14b8a6&amp;labelColor=0f172a" alt="Code Size" />
+  </a>
+  <a href="https://github.com/HexSleuth/HEXTube/pulls">
+    <img src="https://img.shields.io/github/issues-pr/HexSleuth/HEXTube?style=for-the-badge&amp;logo=git&amp;logoColor=white&amp;label=OPEN%20PRS&amp;color=a855f7&amp;labelColor=0f172a" alt="Pull Requests" />
+  </a>
+</p>
+
+<!-- Mobile-Friendly Live Activity & Contribution Card -->
+<table width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/HexSleuth/HEXTube/graphs/commit-activity">
+        <img src="https://img.shields.io/badge/View_Live_Commit_Pulse-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=38bdf8" alt="View Live Commit Pulse" />
+      </a>
+      <br/>
+      <sub>Inspect real-time commit frequency &amp; branch activity on GitHub Insights</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/HexSleuth/HEXTube/network">
+        <img src="https://img.shields.io/badge/Explore_Network_Graph-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=2dd4bf" alt="Explore Network Graph" />
+      </a>
+      <br/>
+      <sub>Interactive timeline of repository branches, forks &amp; releases</sub>
+    </td>
+  </tr>
+</table>
+
+<br/>
 
 <!-- Quick Community Action Buttons -->
-<a href="https://github.com/HexSleuth/HEXTube/stargazers">
-  <img src="https://img.shields.io/badge/Star_This_Repo-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=facc15" alt="Star Repo" />
-</a>
-&nbsp;
-<a href="https://github.com/HexSleuth/HEXTube/fork">
-  <img src="https://img.shields.io/badge/Fork_Project-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=38bdf8" alt="Fork Project" />
-</a>
-&nbsp;
-<a href="https://github.com/HexSleuth">
-  <img src="https://img.shields.io/badge/Follow_HexSleuth-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=a78bfa" alt="Follow HexSleuth" />
-</a>
+<p align="center">
+  <a href="https://github.com/HexSleuth/HEXTube/stargazers">
+    <img src="https://img.shields.io/badge/Star_This_Repo-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=facc15" alt="Star Repo" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/HexSleuth/HEXTube/fork">
+    <img src="https://img.shields.io/badge/Fork_Project-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=38bdf8" alt="Fork Project" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/HexSleuth">
+    <img src="https://img.shields.io/badge/Follow_HexSleuth-0f172a?style=for-the-badge&amp;logo=fontawesome&amp;logoColor=a78bfa" alt="Follow HexSleuth" />
+  </a>
+</p>
 
 <!-- Animated Wave Footer -->
 <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:06b6d4,50:3b82f6,100:0f172a&amp;height=120&amp;section=footer" width="100%" alt="HEXTube Animated Footer"/>
