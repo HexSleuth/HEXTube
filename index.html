@@ -11,6 +11,7 @@
     <link rel="dns-prefetch" href="https://media.savetube.vip" />
     <link rel="dns-prefetch" href="https://sponsor.ajay.app" />
     <link rel="dns-prefetch" href="https://cdn.gtranslate.net" />
+    <link rel="dns-prefetch" href="https://lrclib.net" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config = { darkMode: 'class' };</script>
@@ -30,15 +31,6 @@
       };
     </script>
     <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
-    <script src="https://raw.githubusercontent.com/HexSleuth/HEXTube/main/sw.js"></script>
-    <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="/icons/512x512.png">
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
-  }
-</script>
     <style>
       :root {
         --ytx-bg: #f4f5f8;
@@ -146,7 +138,6 @@
         border-radius: 20px;
         background: #000000;
         box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
-        ring: 1px solid var(--ytx-border-strong);
       }
       .yt-video-element {
         width: 100%;
@@ -192,7 +183,6 @@
         border-radius: 24px;
         background: rgba(0, 0, 0, 0.42);
         box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
-        ring: 1px solid rgba(255, 255, 255, 0.16);
       }
       .yt-music-lyrics-panel {
         border-radius: 24px;
@@ -307,6 +297,20 @@
         return out;
       };
 
+      /* ───── proxy pool (with r.jina.ai) ───── */
+      const PROXIES = [
+        { name: 'Direct',          direct: true, build: (u) => u },
+        { name: 'corsproxy.io',    build: (u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u) },
+        { name: 'AllOrigins-raw',  build: (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) },
+        { name: 'AllOrigins-JSON', build: (u) => 'https://api.allorigins.win/get?url=' + encodeURIComponent(u), wrap: 'allorigins' },
+        { name: 'CodeTabs',        build: (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) },
+        { name: 'cors.eu.org',     build: (u) => 'https://cors.eu.org/' + u },
+        { name: 'ThingProxy',      build: (u) => 'https://thingproxy.freeboard.io/fetch/' + u },
+        { name: 'yacdn',           build: (u) => 'https://yacdn.org/proxy/' + u },
+        { name: 'r.jina.ai',       build: (u) => 'https://r.jina.ai/' + u, jina: true },
+        { name: 'cors.isomorphic', build: (u) => 'https://cors.isomorphic-git.org/' + u },
+      ];
+
       /* ==================== LANGUAGE LIST (150+ languages) & I18N ==================== */
       const LANGUAGES = [
         ['af', 'Afrikaans'], ['sq', 'Albanian - (Shqip)'], ['am', 'Amharic - (አማርኛ)'],
@@ -389,7 +393,7 @@
           like: 'Like', liked: 'Liked', subscribe: 'Subscribe', subscribed: 'Subscribed', download: 'Download', open_in_music: 'Open in Music', up_next: 'Up Next',
           music_title: 'HEX Music', music_sub: 'Ad-free audio streaming, synced lyrics, and live radio', search_music: 'Search songs, artists...',
           show_lyrics: 'Show Lyrics', hide_lyrics: 'Hide Lyrics', lyrics: 'LYRICS', no_lyrics: 'No synced lyrics found',
-          quick_picks: 'Quick Picks & Tracks', live_radio: 'Live Radio', live_radio_sub: 'FM/AM & internet radio stations worldwide', search_stations: 'Search stations...',
+          quick_picks: 'Quick Picks & Tracks', live_radio: 'Live Radio', live_radio_sub: 'FM/AM & internet radio stations worldwide', search_stations: 'Search stations...', all_countries: 'All Countries',
           library_title: 'Library', library_sub: 'Your watch history, liked videos, and subscriptions', clear_history: 'Clear history',
           tab_history: 'History', tab_liked: 'Liked', tab_subscriptions: 'Subscriptions',
           saved_title: 'Downloads', saved_sub: 'High-quality videos and audio saved for offline playback', videos: 'Videos', music: 'Music',
@@ -408,7 +412,7 @@
           like: 'पसंद', liked: 'पसंद किया गया', subscribe: 'सदस्यता लें', subscribed: 'सदस्यता ली गई', download: 'डाउनलोड', open_in_music: 'संगीत में खोलें', up_next: 'आगे',
           music_title: 'HEX संगीत', music_sub: 'विज्ञापन-मुक्त ऑडियो स्ट्रीमिंग, सिंक लिरिक्स और लाइव रेडियो', search_music: 'गाने, कलाकार खोजें...',
           show_lyrics: 'लिरिक्स दिखाएँ', hide_lyrics: 'लिरिक्स छुपाएँ', lyrics: 'लिरिक्स', no_lyrics: 'कोई सिंक लिरिक्स नहीं मिला',
-          quick_picks: 'त्वरित विकल्प और ट्रैक', live_radio: 'लाइव रेडियो', live_radio_sub: 'दुनिया भर के FM/AM और इंटरनेट रेडियो स्टेशन', search_stations: 'स्टेशन खोजें...',
+          quick_picks: 'त्वरित विकल्प और ट्रैक', live_radio: 'लाइव रेडियो', live_radio_sub: 'दुनिया भर के FM/AM और इंटरनेट रेडियो स्टेशन', search_stations: 'स्टेशन खोजें...', all_countries: 'सभी देश',
           library_title: 'लाइब्रेरी', library_sub: 'आपका देखने का इतिहास, पसंद किए गए वीडियो और सदस्यताएँ', clear_history: 'इतिहास साफ़ करें',
           tab_history: 'इतिहास', tab_liked: 'पसंद किए गए', tab_subscriptions: 'सदस्यताएँ',
           saved_title: 'डाउनलोड', saved_sub: 'ऑफ़लाइन प्लेबैक के लिए सहेजे गए उच्च-गुणवत्ता वाले वीडियो और ऑडियो', videos: 'वीडियो', music: 'संगीत',
@@ -427,7 +431,7 @@
           like: 'লাইক', liked: 'লাইক করা হয়েছে', subscribe: 'সাবস্ক্রাইব', subscribed: 'সাবস্ক্রাইবড', download: 'ডাউনলোড', open_in_music: 'মিউজিকে খুলুন', up_next: 'পরবর্তী',
           music_title: 'HEX মিউজিক', music_sub: 'বিজ্ঞাপনমুক্ত অডিও স্ট্রিমিং, সিঙ্ক লিরিক্স ও লাইভ রেডিও', search_music: 'গান, শিল্পী খুঁজুন...',
           show_lyrics: 'লিরিক্স দেখুন', hide_lyrics: 'লিরিক্স লুকান', lyrics: 'লিরিক্স', no_lyrics: 'কোনো সিঙ্ক লিরিক্স পাওয়া যায়নি',
-          quick_picks: 'দ্রুত পছন্দ ও ট্র্যাক', live_radio: 'লাইভ রেডিও', live_radio_sub: 'বিশ্বজুড়ে FM/AM এবং ইন্টারনেট রেডিও স্টেশন', search_stations: 'স্টেশন খুঁজুন...',
+          quick_picks: 'দ্রুত পছন্দ ও ট্র্যাক', live_radio: 'লাইভ রেডিও', live_radio_sub: 'বিশ্বজুড়ে FM/AM এবং ইন্টারনেট রেডিও স্টেশন', search_stations: 'স্টেশন খুঁজুন...', all_countries: 'সব দেশ',
           library_title: 'লাইব্রেরি', library_sub: 'আপনার দেখার ইতিহাস, পছন্দের ভিডিও ও সাবস্ক্রিপশন', clear_history: 'ইতিহাস মুছুন',
           tab_history: 'ইতিহাস', tab_liked: 'পছন্দের', tab_subscriptions: 'সাবস্ক্রিপশন',
           saved_title: 'ডাউনলোড', saved_sub: 'অফলাইন প্লেব্যাকের জন্য সংরক্ষিত HD ভিডিও ও অডিও', videos: 'ভিডিও', music: 'মিউজিক',
@@ -446,7 +450,7 @@
           like: 'Me gusta', liked: 'Te gusta', subscribe: 'Suscribirse', subscribed: 'Suscrito', download: 'Descargar', open_in_music: 'Abrir en Música', up_next: 'A continuación',
           music_title: 'HEX Música', music_sub: 'Audio sin anuncios, letras sincronizadas y radio en vivo', search_music: 'Buscar canciones, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'No se encontraron letras sincronizadas',
-          quick_picks: 'Selección rápida y pistas', live_radio: 'Radio en vivo', live_radio_sub: 'Emisoras FM/AM e internet de todo el mundo', search_stations: 'Buscar emisoras...',
+          quick_picks: 'Selección rápida y pistas', live_radio: 'Radio en vivo', live_radio_sub: 'Emisoras FM/AM e internet de todo el mundo', search_stations: 'Buscar emisoras...', all_countries: 'Todos los países',
           library_title: 'Biblioteca', library_sub: 'Tu historial, videos que te gustan y suscripciones', clear_history: 'Borrar historial',
           tab_history: 'Historial', tab_liked: 'Me gusta', tab_subscriptions: 'Suscripciones',
           saved_title: 'Descargas', saved_sub: 'Videos y audio guardados para reproducir sin conexión', videos: 'Videos', music: 'Música',
@@ -465,7 +469,7 @@
           like: 'J’aime', liked: 'Aimé', subscribe: 'S’abonner', subscribed: 'Abonné', download: 'Télécharger', open_in_music: 'Ouvrir dans Musique', up_next: 'À suivre',
           music_title: 'HEX Musique', music_sub: 'Audio sans pub, paroles synchronisées et radio en direct', search_music: 'Rechercher titres, artistes...',
           show_lyrics: 'Afficher paroles', hide_lyrics: 'Masquer paroles', lyrics: 'PAROLES', no_lyrics: 'Aucune parole synchronisée trouvée',
-          quick_picks: 'Sélections rapides', live_radio: 'Radio en direct', live_radio_sub: 'Stations FM/AM et webradios du monde entier', search_stations: 'Rechercher des stations...',
+          quick_picks: 'Sélections rapides', live_radio: 'Radio en direct', live_radio_sub: 'Stations FM/AM et webradios du monde entier', search_stations: 'Rechercher des stations...', all_countries: 'Tous les pays',
           library_title: 'Bibliothèque', library_sub: 'Historique, vidéos aimées et abonnements', clear_history: 'Effacer l’historique',
           tab_history: 'Historique', tab_liked: 'J’aime', tab_subscriptions: 'Abonnements',
           saved_title: 'Téléchargements', saved_sub: 'Vidéos et audio enregistrés hors ligne', videos: 'Vidéos', music: 'Musique',
@@ -484,7 +488,7 @@
           like: 'Like', liked: 'Geliked', subscribe: 'Abonnieren', subscribed: 'Abonniert', download: 'Download', open_in_music: 'In Musik öffnen', up_next: 'Als Nächstes',
           music_title: 'HEX Musik', music_sub: 'Werbefreies Audio, synchrone Songtexte und Live-Radio', search_music: 'Songs, Künstler suchen...',
           show_lyrics: 'Text anzeigen', hide_lyrics: 'Text ausblenden', lyrics: 'SONGTEXT', no_lyrics: 'Kein synchroner Songtext gefunden',
-          quick_picks: 'Schnellauswahl & Tracks', live_radio: 'Live-Radio', live_radio_sub: 'UKW/MW- & Internetradios weltweit', search_stations: 'Sender suchen...',
+          quick_picks: 'Schnellauswahl & Tracks', live_radio: 'Live-Radio', live_radio_sub: 'UKW/MW- & Internetradios weltweit', search_stations: 'Sender suchen...', all_countries: 'Alle Länder',
           library_title: 'Mediathek', library_sub: 'Verlauf, gelikte Videos und Abos', clear_history: 'Verlauf löschen',
           tab_history: 'Verlauf', tab_liked: 'Geliked', tab_subscriptions: 'Abos',
           saved_title: 'Downloads', saved_sub: 'Videos und Audio für Offline-Wiedergabe gespeichert', videos: 'Videos', music: 'Musik',
@@ -503,7 +507,7 @@
           like: 'إعجاب', liked: 'معجب به', subscribe: 'اشتراك', subscribed: 'مشترك', download: 'تنزيل', open_in_music: 'فتح في الموسيقى', up_next: 'التالي',
           music_title: 'HEX موسيقى', music_sub: 'بث صوتي بدون إعلانات، كلمات متزامنة، وراديو مباشر', search_music: 'ابحث عن أغاني، فنانين...',
           show_lyrics: 'إظهار الكلمات', hide_lyrics: 'إخفاء الكلمات', lyrics: 'الكلمات', no_lyrics: 'لم يتم العثور على كلمات متزامنة',
-          quick_picks: 'اختيارات سريعة ومسارات', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...',
+          quick_picks: 'اختيارات سريعة ومسارات', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...', all_countries: 'كل الدول',
           library_title: 'المكتبة', library_sub: 'سجل المشاهدة والفيديوهات المعجب بها والاشتراكات', clear_history: 'مسح السجل',
           tab_history: 'السجل', tab_liked: 'الإعجابات', tab_subscriptions: 'الاشتراكات',
           saved_title: 'التنزيلات', saved_sub: 'فيديوهات وصوتيات محفوظة للتشغيل دون اتصال', videos: 'فيديوهات', music: 'موسيقى',
@@ -522,7 +526,7 @@
           like: '高評価', liked: '高評価済み', subscribe: 'チャンネル登録', subscribed: '登録済み', download: 'ダウンロード', open_in_music: 'ミュージックで開く', up_next: '次の動画',
           music_title: 'HEX ミュージック', music_sub: '広告なしオーディオ、同期歌詞、ライブFMラジオ', search_music: '曲やアーティストを検索...',
           show_lyrics: '歌詞を表示', hide_lyrics: '歌詞を非表示', lyrics: '歌詞', no_lyrics: '同期歌詞が見つかりません',
-          quick_picks: 'クイックピック＆トラック', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...',
+          quick_picks: 'クイックピック＆トラック', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...', all_countries: 'すべての国',
           library_title: 'ライブラリ', library_sub: '再生履歴、高評価した動画、登録チャンネル', clear_history: '履歴を消去',
           tab_history: '履歴', tab_liked: '高評価', tab_subscriptions: '登録チャンネル',
           saved_title: 'ダウンロード', saved_sub: 'オフライン再生用に保存された動画とオーディオ', videos: '動画', music: '音楽',
@@ -541,7 +545,7 @@
           like: '좋아요', liked: '좋아요 표시됨', subscribe: '구독', subscribed: '구독 중', download: '다운로드', open_in_music: '음악에서 열기', up_next: '다음 동영상',
           music_title: 'HEX 음악', music_sub: '광고 없는 오디오 스트리밍, 동기화 가사, 라이브 라디오', search_music: '노래, 아티스트 검색...',
           show_lyrics: '가사 보기', hide_lyrics: '가사 숨기기', lyrics: '가사', no_lyrics: '동기화 가사를 찾을 수 없습니다',
-          quick_picks: '빠른 선곡 및 트랙', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...',
+          quick_picks: '빠른 선곡 및 트랙', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...', all_countries: '모든 국가',
           library_title: '보관함', library_sub: '시청 기록, 좋아요한 동영상, 구독 채널', clear_history: '기록 지우기',
           tab_history: '기록', tab_liked: '좋아요', tab_subscriptions: '구독',
           saved_title: '다운로드', saved_sub: '오프라인 재생용으로 저장된 동영상 및 오디오', videos: '동영상', music: '음악',
@@ -560,7 +564,7 @@
           like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', open_in_music: 'Abrir na Música', up_next: 'A seguir',
           music_title: 'HEX Música', music_sub: 'Áudio sem anúncios, letras sincronizadas e rádio ao vivo', search_music: 'Buscar músicas, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'Nenhuma letra sincronizada encontrada',
-          quick_picks: 'Escolhas rápidas e faixas', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...',
+          quick_picks: 'Escolhas rápidas e faixas', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países',
           library_title: 'Biblioteca', library_sub: 'Histórico, vídeos curtidos e inscrições', clear_history: 'Limpar histórico',
           tab_history: 'Histórico', tab_liked: 'Curtidos', tab_subscriptions: 'Inscrições',
           saved_title: 'Downloads', saved_sub: 'Vídeos e áudios salvos para ouvir offline', videos: 'Vídeos', music: 'Música',
@@ -579,7 +583,7 @@
           like: 'Нравится', liked: 'Понравилось', subscribe: 'Подписаться', subscribed: 'Вы подписаны', download: 'Скачать', open_in_music: 'Открыть в Музыке', up_next: 'Далее',
           music_title: 'HEX Музыка', music_sub: 'Аудио без рекламы, синхронный текст и радио онлайн', search_music: 'Поиск песен, исполнителей...',
           show_lyrics: 'Показать текст', hide_lyrics: 'Скрыть текст', lyrics: 'ТЕКСТ', no_lyrics: 'Синхронизированный текст не найден',
-          quick_picks: 'Быстрый выбор и треки', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...',
+          quick_picks: 'Быстрый выбор и треки', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...', all_countries: 'Все страны',
           library_title: 'Библиотека', library_sub: 'История просмотра, понравившиеся видео и подписки', clear_history: 'Очистить историю',
           tab_history: 'История', tab_liked: 'Понравившиеся', tab_subscriptions: 'Подписки',
           saved_title: 'Загрузки', saved_sub: 'Видео и аудио, сохранённые для офлайн-просмотра', videos: 'Видео', music: 'Музыка',
@@ -796,7 +800,7 @@
         if (YT_ID_RE.test(s)) return s;
         try {
           const url = new URL(s.startsWith('http') ? s : `https://${s}`);
-          const host = url.hostname.replace(/^(www\.|m\.)/, '').toLowerCase();
+          const host = url.hostname.replace(/^(www\.|m\.|music\.)/, '').toLowerCase();
           if (host === 'youtu.be') {
             const id = url.pathname.slice(1).split('/')[0];
             return YT_ID_RE.test(id) ? id : null;
@@ -829,7 +833,18 @@
       }
 
       function sanitizeFilename(s) {
-        return String(s || 'video').replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim() || 'video';
+        return String(s || 'video').replace(/[<>:"/\\|?*\x00-\x1f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 90) || 'video';
+      }
+
+      function buildCleanDownloadFilename(title, ext = 'mp4') {
+        const cleanExt = String(ext || 'mp4').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'mp4';
+        const stripped = String(title || '')
+          .replace(/-?\d{3,4}p?-?ytshorts\.savetube\.(me|vip|su)(\.[a-z0-9]+)?$/i, '')
+          .replace(/ytshorts\.savetube\.(me|vip|su)/gi, '')
+          .replace(/savetube\.(me|vip|su)/gi, '')
+          .replace(/\.(mp4|mp3|m4a|webm)$/i, '');
+        const base = sanitizeFilename(stripped).replace(/\.+$/g, '').trim() || 'video';
+        return `${base}.${cleanExt}`;
       }
 
       function parseLrcLyrics(text) {
@@ -847,7 +862,7 @@
       function findActiveLyricIndex(lines, timeSec) {
         if (!lines || lines.length === 0) return -1;
         for (let i = lines.length - 1; i >= 0; i--) {
-          if (lines[i].timeSec <= timeSec) return i;
+          if (lines[i].timeSec <= timeSec + 0.25) return i;
         }
         return -1;
       }
@@ -856,28 +871,14 @@
         return /\.m3u8(\?|#|$)/i.test(String(url || ''));
       }
 
-      function escHtml(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      /* ==================== API ENDPOINTS ==================== */
+      /* ==================== API ENDPOINTS & PIPED RACING ==================== */
       const PIPED_INSTANCES = [
+        'https://api.piped.private.coffee',
+        'https://api.piped.projectsegfau.lt',
         'https://pipedapi.kavin.rocks',
         'https://pipedapi.adminforge.de',
-        'https://pipedapi.in.projectsegfau.lt',
-        'https://api.piped.private.coffee',
         'https://pipedapi.leptons.xyz',
-        'https://pipedapi.nosebs.ru',
         'https://pipedapi.drgns.space',
-        'https://pipedapi.ducks.party',
-        'https://piped-api.lunar.icu',
-        'https://pipedapi.orangenet.cc',
-        'https://pipedapi.r4fo.com',
-        'https://pipedapi.astartes.nl',
       ];
 
       const INVIDIOUS_INSTANCES = [
@@ -887,8 +888,9 @@
         'https://invidious.privacyredirect.com',
         'https://iv.melmac.space',
         'https://invidious.f5.si',
-        'https://invidious.reallyaweso.me',
       ];
+
+      let preferredPipedBase = PIPED_INSTANCES[0];
 
       async function fetchJson(url, timeoutMs = 8000, opts = {}) {
         const ctrl = new AbortController();
@@ -922,14 +924,42 @@
         });
       }
 
-      async function pipedSearch(query, limit = 24) {
-        const promises = PIPED_INSTANCES.map(async (inst) => {
-          try { return await fetchJson(`${inst}/search?q=${encodeURIComponent(query)}&filter=videos`, 7000); }
-          catch { return null; }
+      function racePipedJson(path, timeoutMs = 8500) {
+        const ordered = [preferredPipedBase, ...PIPED_INSTANCES.filter((b) => b !== preferredPipedBase)];
+        return new Promise((resolve, reject) => {
+          let remaining = ordered.length;
+          let finished = false;
+          const controllers = [];
+          ordered.forEach((base, i) => {
+            const controller = new AbortController();
+            controllers.push(controller);
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            fetch(`${base}${path}`, { signal: controller.signal })
+              .then(async (res) => {
+                if (!res.ok) throw new Error(`Piped request failed: ${res.status}`);
+                return await res.json();
+              })
+              .then((data) => {
+                clearTimeout(timer);
+                if (finished) return;
+                finished = true;
+                preferredPipedBase = base;
+                controllers.forEach((c, j) => { if (j !== i) c.abort(); });
+                resolve({ data, base });
+              })
+              .catch(() => {
+                clearTimeout(timer);
+                if (finished) return;
+                remaining -= 1;
+                if (remaining === 0) reject(new Error('All Piped instances unavailable'));
+              });
+          });
         });
-        const data = await firstResolved(promises);
-        if (!data) return [];
+      }
+
+      async function pipedSearch(query, limit = 24) {
         try {
+          const { data } = await racePipedJson(`/search?q=${encodeURIComponent(query)}&filter=videos`, 7500);
           return (data.items || []).slice(0, limit).map((it) => {
             const rawUrl = it.url || '';
             const vParam = rawUrl.includes('v=') ? rawUrl.split('v=')[1].split('&')[0] : '';
@@ -950,7 +980,7 @@
         } catch { return []; }
       }
 
-      /* ==================== STREAM RESOLUTION ==================== */
+      /* ==================== UPGRADED SAVETUBE AES-CBC + STREAM & DOWNLOAD ENGINE ==================== */
       function isUsableUrl(url) {
         if (!url || typeof url !== 'string' || !url.startsWith('https://')) return false;
         try {
@@ -962,6 +992,7 @@
 
       const SAVETUBE_KEY_HEX = 'C5D58EF67A7584E4A29F6C35BBC4EB12';
       let cachedCdn = null;
+      let cdnFetchPromise = null;
 
       function hexToBytes(hex) {
         const b = new Uint8Array(hex.length / 2);
@@ -969,32 +1000,61 @@
         return b;
       }
 
-      async function decryptSaveTube(b64) {
-        const bin = atob(b64.replace(/\s+/g, ''));
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      async function decryptSaveTubePayload(base64Payload) {
+        const clean = String(base64Payload || '').replace(/\s+/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         const iv = bytes.slice(0, 16);
-        const ct = bytes.slice(16);
-        const key = await crypto.subtle.importKey('raw', hexToBytes(SAVETUBE_KEY_HEX), { name: 'AES-CBC' }, false, ['decrypt']);
-        const pt = await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, key, ct);
-        return JSON.parse(new TextDecoder().decode(pt));
+        const cipherText = bytes.slice(16);
+        const keyBytes = hexToBytes(SAVETUBE_KEY_HEX);
+        const cryptoKey = await window.crypto.subtle.importKey(
+          'raw',
+          keyBytes.buffer,
+          { name: 'AES-CBC' },
+          false,
+          ['decrypt']
+        );
+        const decrypted = await window.crypto.subtle.decrypt(
+          { name: 'AES-CBC', iv: iv.buffer },
+          cryptoKey,
+          cipherText.buffer
+        );
+        const text = new TextDecoder().decode(decrypted);
+        return JSON.parse(text);
       }
 
       async function getCdnHost(forceFresh = false) {
         if (!forceFresh && cachedCdn && cachedCdn.expires > Date.now()) return cachedCdn.host;
-        try {
-          const res = await fetch('https://media.savetube.vip/api/random-cdn', { signal: AbortSignal.timeout(5000) });
-          const json = await res.json();
-          if (json.cdn && /savetube\.(vip|su|me)$/i.test(json.cdn)) {
-            cachedCdn = { host: json.cdn, expires: Date.now() + 15 * 60 * 1000 };
-            return json.cdn;
-          }
-        } catch {}
-        return null;
+        if (!forceFresh && cdnFetchPromise) return cdnFetchPromise;
+        const task = (async () => {
+          try {
+            const res = await fetch('https://media.savetube.vip/api/random-cdn', {
+              signal: AbortSignal.timeout(5500),
+            });
+            if (!res.ok) return null;
+            const json = await res.json();
+            const cdn = json.cdn;
+            if (cdn && /^[a-z0-9.-]+\.savetube\.(vip|su|me)$/i.test(cdn)) {
+              cachedCdn = { host: cdn, expires: Date.now() + 15 * 60 * 1000 };
+              return cdn;
+            }
+          } catch {}
+          return null;
+        })();
+        if (!forceFresh) {
+          cdnFetchPromise = task;
+          task.finally(() => { cdnFetchPromise = null; });
+        }
+        return task;
       }
 
       const stInfoCache = new Map();
       const inflightInfo = new Map();
+      const resolvedQualityCache = new Map();
+      const inflightDownloadResolves = new Map();
+      let activePrefetches = 0;
+      const MAX_CONCURRENT_PREFETCHES = 3;
 
       async function getSaveTubeInfo(videoId, forceFresh = false) {
         if (!forceFresh) {
@@ -1004,23 +1064,33 @@
           if (inflight) return inflight;
         }
         const task = (async () => {
+          const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
           for (let attempt = 0; attempt < 2; attempt++) {
             const cdn = await getCdnHost(forceFresh || attempt > 0);
             if (!cdn) continue;
             try {
               const res = await fetch(`https://${cdn}/v2/info`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: `https://www.youtube.com/watch?v=${videoId}` }),
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: ytUrl }),
                 signal: AbortSignal.timeout(8500),
               });
               if (!res.ok) continue;
-              const json = await res.json();
-              if (!json.status || !json.data) continue;
-              const data = typeof json.data === 'string' ? await decryptSaveTube(json.data) : json.data;
-              if (!data.key) continue;
-              const result = { cdn, key: data.key, title: data.title, expires: Date.now() + 20 * 60 * 1000 };
-              stInfoCache.set(videoId, result);
-              return result;
+              const infoJson = await res.json();
+              if (!infoJson.status || !infoJson.data) continue;
+              const parsed = typeof infoJson.data === 'string'
+                ? await decryptSaveTubePayload(infoJson.data)
+                : infoJson.data;
+              const mediaKey = typeof parsed.key === 'string' ? parsed.key : '';
+              if (!mediaKey) continue;
+              const entry = {
+                cdn,
+                key: mediaKey,
+                title: typeof parsed.title === 'string' ? parsed.title : undefined,
+                expires: Date.now() + 20 * 60 * 1000,
+              };
+              stInfoCache.set(videoId, entry);
+              return entry;
             } catch {}
           }
           return null;
@@ -1032,60 +1102,87 @@
         return task;
       }
 
-      async function requestSaveTubeDl(info, isAudio, quality) {
+      async function requestSaveTubeDl(info, isAudio, quality, timeoutMs = 15000) {
         try {
           const res = await fetch(`https://${info.cdn}/download`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ downloadType: isAudio ? 'audio' : 'video', quality, key: info.key }),
-            signal: AbortSignal.timeout(15000),
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              downloadType: isAudio ? 'audio' : 'video',
+              quality,
+              key: info.key,
+            }),
+            signal: AbortSignal.timeout(timeoutMs),
           });
           if (!res.ok) return null;
-          const json = await res.json();
-          const url = json.data?.downloadUrl;
-          if (json.status && isUsableUrl(url)) {
+          const dlJson = await res.json();
+          const url = dlJson.data?.downloadUrl;
+          if (dlJson.status && isUsableUrl(url)) {
             return {
-              url, qualityLabel: isAudio ? 'Audio HQ' : `${quality}p`,
-              container: isAudio ? 'MP3' : 'MP4', title: info.title, source: 'SaveTube',
+              url,
+              qualityLabel: isAudio ? 'Audio HQ' : `${quality}p`,
+              container: isAudio ? 'MP3' : 'MP4',
+              title: info.title,
+              source: 'Direct HD CDN',
             };
           }
         } catch {}
         return null;
       }
 
-      async function trySaveTube(videoId, isAudio, preferredHeight) {
-        const info = await getSaveTubeInfo(videoId);
-        if (!info) return null;
-        const qualities = isAudio ? ['128', '256'] : [String(preferredHeight), '720', '480', '360'];
-        for (const q of qualities) {
-          const res = await requestSaveTubeDl(info, isAudio, q);
-          if (res) return res;
-        }
+      async function tryPipedProxyStream(videoId, isAudio) {
+        try {
+          const { data } = await racePipedJson(`/streams/${encodeURIComponent(videoId)}`, 5500);
+          if (isAudio) {
+            const audio = (data.audioStreams || []).find(
+              (s) => s.url && s.url.includes('proxy.piped') && isUsableUrl(s.url)
+            );
+            if (audio?.url) {
+              return {
+                url: audio.url,
+                qualityLabel: audio.quality || 'Audio HQ',
+                container: audio.mimeType?.includes('mp4') ? 'M4A' : 'WEBM',
+                source: 'Piped Proxy',
+                title: data.title,
+              };
+            }
+          } else {
+            const prog = (data.videoStreams || []).find(
+              (s) => !s.videoOnly && s.url && s.url.includes('proxy.piped') && isUsableUrl(s.url)
+            );
+            if (prog?.url) {
+              return {
+                url: prog.url,
+                qualityLabel: prog.quality || '360p',
+                container: 'MP4',
+                source: 'Piped Proxy',
+                title: data.title,
+              };
+            }
+          }
+        } catch {}
         return null;
       }
 
       async function tryPiped(videoId, isAudio, preferredHeight) {
+        const proxied = await tryPipedProxyStream(videoId, isAudio);
+        if (proxied) return proxied;
         const promises = PIPED_INSTANCES.map(async (inst) => {
           try {
-            const data = await fetchJson(`${inst}/streams/${encodeURIComponent(videoId)}`, 9000);
+            const data = await fetchJson(`${inst}/streams/${encodeURIComponent(videoId)}`, 8500);
             if (!data) return null;
             if (isAudio) {
               const audio = (data.audioStreams || []).filter((s) => isUsableUrl(s.url));
-              const proxied = audio.find((s) => s.url.includes('proxy.piped'));
-              const pick = proxied || audio[0];
-              if (pick) return { url: pick.url, qualityLabel: pick.quality || 'Audio HQ', container: 'M4A', source: proxied ? 'Piped Proxy' : 'Piped' };
+              const pick = audio[0];
+              if (pick) return { url: pick.url, qualityLabel: pick.quality || 'Audio HQ', container: 'M4A', source: 'Piped', title: data.title };
             } else {
               const prefQ = `${preferredHeight}p`;
               const videos = (data.videoStreams || []).filter((s) => isUsableUrl(s.url));
-              const proxied = videos.filter((s) => s.url.includes('proxy.piped'));
-              let pick = proxied.find((s) => !s.videoOnly && s.quality === prefQ)
-                || proxied.find((s) => !s.videoOnly)
-                || proxied.find((s) => s.quality === prefQ)
-                || proxied[0]
-                || videos.find((s) => !s.videoOnly && s.quality === prefQ)
+              const pick = videos.find((s) => !s.videoOnly && s.quality === prefQ)
                 || videos.find((s) => !s.videoOnly)
                 || videos.find((s) => s.quality === prefQ)
                 || videos[0];
-              if (pick) return { url: pick.url, qualityLabel: pick.quality || '360p', container: 'MP4', source: proxied.includes(pick) ? 'Piped Proxy' : 'Piped' };
+              if (pick) return { url: pick.url, qualityLabel: pick.quality || '360p', container: 'MP4', source: 'Piped', title: data.title };
             }
             return null;
           } catch { return null; }
@@ -1096,7 +1193,7 @@
       async function tryInvidious(videoId, isAudio, preferredHeight) {
         const promises = INVIDIOUS_INSTANCES.map(async (inst) => {
           try {
-            const data = await fetchJson(`${inst}/api/v1/videos/${encodeURIComponent(videoId)}`, 9000);
+            const data = await fetchJson(`${inst}/api/v1/videos/${encodeURIComponent(videoId)}`, 8500);
             if (!data) return null;
             const allFormats = [...(data.formatStreams || []), ...(data.adaptiveFormats || [])];
             const usable = allFormats.filter((f) => isUsableUrl(f.url));
@@ -1104,19 +1201,17 @@
               const audioCandidates = usable.filter((f) => f.type && f.type.startsWith('audio/'));
               const preferred = audioCandidates.find((f) => f.itag === '140')
                 || audioCandidates.find((f) => f.itag === '251')
-                || audioCandidates.find((f) => f.itag === '139')
                 || audioCandidates[0];
-              if (preferred) return { url: preferred.url, qualityLabel: preferred.qualityLabel || 'Audio HQ', container: 'M4A', source: 'Invidious' };
+              if (preferred) return { url: preferred.url, qualityLabel: preferred.qualityLabel || 'Audio HQ', container: 'M4A', source: 'Invidious', title: data.title };
             } else {
               const prefQ = `${preferredHeight}p`;
               const videos = usable.filter((f) => f.type && f.type.startsWith('video/'));
               const muxed = videos.filter((f) => !f.adaptive || f.audioQuality);
-              let pick = muxed.find((f) => f.qualityLabel === prefQ)
-                || videos.find((f) => f.qualityLabel === prefQ && f.audioQuality)
+              const pick = muxed.find((f) => f.qualityLabel === prefQ)
                 || videos.find((f) => f.qualityLabel === prefQ)
                 || videos.find((f) => f.audioQuality)
                 || videos[0];
-              if (pick) return { url: pick.url, qualityLabel: pick.qualityLabel || '360p', container: 'MP4', source: 'Invidious' };
+              if (pick) return { url: pick.url, qualityLabel: pick.qualityLabel || '360p', container: 'MP4', source: 'Invidious', title: data.title };
             }
             return null;
           } catch { return null; }
@@ -1128,8 +1223,15 @@
         for (const inst of ['https://api.cobalt.tools', 'https://co.wuk.sh']) {
           try {
             const res = await fetch(`${inst}/`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ url: `https://youtube.com/watch?v=${videoId}`, isAudioOnly: isAudio, aFormat: 'mp3', vQuality: '720', filenamePattern: 'basic' }),
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                url: `https://youtube.com/watch?v=${videoId}`,
+                isAudioOnly: isAudio,
+                aFormat: 'mp3',
+                vQuality: '720',
+                filenamePattern: 'basic',
+              }),
               signal: AbortSignal.timeout(10000),
             });
             if (!res.ok) continue;
@@ -1140,6 +1242,114 @@
           } catch {}
         }
         return null;
+      }
+
+      async function tryBackupMirror(videoId, isAudio, requestedHeight) {
+        try {
+          const ytUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+          const ep = isAudio
+            ? `https://apis.davidcyriltech.my.id/download/ytmp3?url=${encodeURIComponent(ytUrl)}`
+            : `https://apis.davidcyriltech.my.id/download/ytmp4?url=${encodeURIComponent(ytUrl)}&quality=${encodeURIComponent(String(requestedHeight))}`;
+          const res = await fetch(ep, { signal: AbortSignal.timeout(10000) });
+          if (!res.ok) return null;
+          const json = await res.json();
+          if (json.success && isUsableUrl(json.result?.download_url)) {
+            return {
+              url: json.result.download_url,
+              qualityLabel: isAudio ? 'Audio HQ' : `${requestedHeight}p`,
+              container: isAudio ? 'MP3' : 'MP4',
+              source: 'Direct CDN Mirror',
+              title: json.result?.title,
+            };
+          }
+        } catch {}
+        return null;
+      }
+
+      function prefetchAdFreeStream(videoId, height = 360) {
+        if (!videoId || !isValidId(videoId) || activePrefetches >= MAX_CONCURRENT_PREFETCHES) return;
+        const cacheKey = `${videoId}:${height}`;
+        const existing = resolvedQualityCache.get(cacheKey);
+        if (existing && existing.expires > Date.now()) return;
+        if (inflightDownloadResolves.has(cacheKey)) return;
+
+        activePrefetches += 1;
+        const task = (async () => {
+          try {
+            const info = await getSaveTubeInfo(videoId, false);
+            if (!info) return null;
+            const res = await requestSaveTubeDl(info, false, String(height), 10000);
+            if (res) {
+              resolvedQualityCache.set(cacheKey, { result: res, expires: Date.now() + 25 * 60 * 1000 });
+            }
+            return res;
+          } catch {
+            return null;
+          } finally {
+            activePrefetches = Math.max(0, activePrefetches - 1);
+            inflightDownloadResolves.delete(cacheKey);
+          }
+        })();
+        inflightDownloadResolves.set(cacheKey, task);
+      }
+
+      async function resolveClientDownloadUrl(videoId, isAudio, height, onStatus) {
+        const requestedHeight = isAudio ? 128 : Math.min(1080, Math.max(360, height || 720));
+        const cacheKey = `${videoId}:${isAudio ? 'audio' : requestedHeight}`;
+        const cached = resolvedQualityCache.get(cacheKey);
+        if (cached && cached.expires > Date.now()) {
+          onStatus?.('Loaded from fast cache', 96);
+          return cached.result;
+        }
+
+        const inflight = inflightDownloadResolves.get(cacheKey);
+        if (inflight) {
+          const res = await inflight;
+          if (res) {
+            onStatus?.('Ready', 96);
+            return res;
+          }
+        }
+
+        const qualityOrder = isAudio
+          ? ['128', '256']
+          : Array.from(new Set([String(requestedHeight), '720', '480', '360']));
+
+        onStatus?.('Connecting to fast media CDN...', 24);
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const info = await getSaveTubeInfo(videoId, attempt > 0);
+          if (!info) continue;
+          for (const q of qualityOrder) {
+            onStatus?.(isAudio ? 'Preparing HQ MP3 audio...' : `Preparing ${q}p MP4...`, 65);
+            const res = await requestSaveTubeDl(info, isAudio, q, 16000);
+            if (res) {
+              resolvedQualityCache.set(cacheKey, { result: res, expires: Date.now() + 25 * 60 * 1000 });
+              return res;
+            }
+          }
+        }
+
+        onStatus?.('Checking alternate proxy mirror...', 80);
+        const pipedResult = await tryPiped(videoId, isAudio, requestedHeight);
+        if (pipedResult) {
+          resolvedQualityCache.set(cacheKey, { result: pipedResult, expires: Date.now() + 25 * 60 * 1000 });
+          return pipedResult;
+        }
+
+        onStatus?.('Checking backup CDN mirror...', 88);
+        const backupResult = await tryBackupMirror(videoId, isAudio, requestedHeight);
+        if (backupResult) {
+          resolvedQualityCache.set(cacheKey, { result: backupResult, expires: Date.now() + 25 * 60 * 1000 });
+          return backupResult;
+        }
+
+        const cobaltResult = await tryCobalt(videoId, isAudio);
+        if (cobaltResult) {
+          resolvedQualityCache.set(cacheKey, { result: cobaltResult, expires: Date.now() + 25 * 60 * 1000 });
+          return cobaltResult;
+        }
+
+        throw new Error('Media CDN is temporarily busy for this video. Please tap Retry in a few seconds.');
       }
 
       const streamCache = new Map();
@@ -1158,8 +1368,19 @@
           results.push(res);
         };
 
+        const stTask = (async () => {
+          const info = await getSaveTubeInfo(videoId, false);
+          if (!info) return null;
+          const qualities = isAudio ? ['128', '256'] : [String(preferredHeight), '720', '480', '360'];
+          for (const q of qualities) {
+            const r = await requestSaveTubeDl(info, isAudio, q, 14000);
+            if (r) return r;
+          }
+          return null;
+        })();
+
         const [stRes, pipedRes, invRes] = await Promise.allSettled([
-          trySaveTube(videoId, isAudio, preferredHeight).catch(() => null),
+          stTask.catch(() => null),
           tryPiped(videoId, isAudio, preferredHeight).catch(() => null),
           tryInvidious(videoId, isAudio, preferredHeight).catch(() => null),
         ]);
@@ -1167,6 +1388,11 @@
         if (stRes.status === 'fulfilled') addResult(stRes.value);
         if (pipedRes.status === 'fulfilled') addResult(pipedRes.value);
         if (invRes.status === 'fulfilled') addResult(invRes.value);
+
+        if (results.length === 0) {
+          const backupRes = await tryBackupMirror(videoId, isAudio, preferredHeight).catch(() => null);
+          addResult(backupRes);
+        }
 
         if (results.length === 0) {
           const cobaltRes = await tryCobalt(videoId, isAudio).catch(() => null);
@@ -1187,7 +1413,7 @@
           try {
             const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, {
               headers: { 'User-Agent': 'HEXTubeWeb/1.0' },
-              signal: AbortSignal.timeout(5000),
+              signal: AbortSignal.timeout(5500),
             });
             if (!res.ok) continue;
             const items = await res.json();
@@ -1226,8 +1452,7 @@
             headers: { Accept: 'application/json' },
             signal: AbortSignal.timeout(4500),
           });
-          if (res.status === 404) return [];
-          if (!res.ok) return [];
+          if (res.status === 404 || !res.ok) return [];
           const json = await res.json();
           if (!Array.isArray(json)) return [];
           return json
@@ -1270,20 +1495,23 @@
         return ytApiPromise;
       }
 
-      /* ==================== CORS BYPASS ENGINE ==================== */
-      const PROXY_LIST = [
-        { name: 'corsproxy.io', build: (u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u), stream: true },
-        { name: 'cors.lol', build: (u) => 'https://api.cors.lol/?url=' + encodeURIComponent(u), stream: true },
-        { name: 'codetabs', build: (u) => 'https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(u), stream: true },
-        { name: 'allorigins', build: (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u), stream: false },
-        { name: 'thingproxy', build: (u) => 'https://thingproxy.freeboard.io/fetch/' + u, stream: true },
-      ];
-
+      /* ==================== CORS BYPASS ENGINE (10-PROXY POOL + r.jina.ai) ==================== */
       async function fetchWithTimeout(url, opts, ms) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => { try { ctrl.abort(); } catch {} }, ms || 12000);
         const o = Object.assign({}, opts || {}, { signal: ctrl.signal });
         try { return await fetch(url, o); } finally { clearTimeout(timer); }
+      }
+
+      function parseProxiedResponseText(txt, proxy) {
+        if (!txt) return '';
+        if (proxy?.wrap === 'allorigins') {
+          try {
+            const parsed = JSON.parse(txt);
+            return typeof parsed?.contents === 'string' ? parsed.contents : txt;
+          } catch { return txt; }
+        }
+        return txt;
       }
 
       const CorsBypass = (function () {
@@ -1334,7 +1562,7 @@
             return res;
           }
 
-          const streamProxies = PROXY_LIST.filter((p) => p.stream);
+          const streamProxies = PROXIES.filter((p) => !p.direct && !p.jina && !p.wrap);
           const candidates = streamProxies.map((p) => p.build(url));
           const idx = await raceProbes(candidates);
           let res;
@@ -1347,32 +1575,23 @@
           return res;
         }
 
-        function proxyUrl(url, preferredIndex) {
-          if (!url) return url;
-          if (/^data:|^blob:/i.test(url)) return url;
-          if (preferredIndex != null && PROXY_LIST[preferredIndex]) return PROXY_LIST[preferredIndex].build(url);
-          return PROXY_LIST[0].build(url);
-        }
-
-        return { resolveStream, probe, proxyUrl, PROXIES: PROXY_LIST, cache };
+        return { resolveStream, cache };
       })();
 
-      /* ==================== RADIO BROWSER API ==================== */
+      /* ==================== RADIO BROWSER API + ALL COUNTRIES ==================== */
       async function apiFetchJson(url, timeout = 12000) {
-        try {
-          const r = await fetchWithTimeout(url, {
-            method: 'GET', headers: { Accept: 'application/json' },
-            mode: 'cors', cache: 'default',
-          }, timeout || 10000);
-          if (r.ok) return await r.json();
-        } catch {}
-        for (const p of PROXY_LIST) {
+        for (const p of PROXIES) {
           try {
-            const r = await fetchWithTimeout(p.build(url), {
-              method: 'GET', headers: { Accept: '*/*' },
-            }, timeout || 12000);
+            const targetUrl = p.build(url);
+            const r = await fetchWithTimeout(targetUrl, {
+              method: 'GET',
+              headers: { Accept: p.jina ? 'text/plain,*/*' : 'application/json,*/*' },
+              mode: 'cors',
+              cache: 'default',
+            }, timeout || 10000);
             if (!r.ok) continue;
-            const txt = await r.text();
+            const rawTxt = await r.text();
+            const txt = parseProxiedResponseText(rawTxt, p);
             if (!txt || txt.length < 2) continue;
             try { return JSON.parse(txt); } catch {
               const start = txt.search(/[\[{]/);
@@ -1417,6 +1636,18 @@
 
         async getStationsByClicks(limit) {
           return this.resolveGetStations('topclick', limit);
+        }
+
+        async getCountries() {
+          const rows = await this.runRequest('countries?hidebroken=true&order=stationcount&reverse=true');
+          if (!Array.isArray(rows)) return [];
+          return rows
+            .map((r) => ({
+              name: String(r?.name || '').trim(),
+              code: String(r?.iso_3166_1 || '').trim().toUpperCase(),
+              stationCount: Number(r?.stationcount) || 0,
+            }))
+            .filter((c) => c.name.length > 0 && c.stationCount > 0);
         }
 
         async searchStations(query, removeDuplicates) {
@@ -1502,13 +1733,10 @@
           let result = '';
           if (params) {
             for (const [key, value] of Object.entries(params)) {
-              if (value === undefined || value === null) continue;
+              if (value === undefined || value === null || value === '') continue;
               let finalKey = key.toLowerCase();
-              switch (finalKey) {
-                case 'hasgeoinfo': finalKey = 'has_geo_info'; break;
-                case 'hidebroken': finalKey = 'hidebroken'; break;
-                case 'taglist': finalKey = 'tagList'; break;
-              }
+              if (finalKey === 'hasgeoinfo') finalKey = 'has_geo_info';
+              else if (finalKey === 'taglist') finalKey = 'tagList';
               if (Array.isArray(value)) {
                 for (const v of value) result += '&' + finalKey + '=' + encodeURIComponent(v);
               } else {
@@ -1521,11 +1749,12 @@
       }
 
       function radioStationToTrack(station) {
+        const tagText = Array.isArray(station.tags) ? station.tags.join(', ') : (station.tags || '');
         return {
           id: 'radio_' + station.id,
           radioStationId: station.id,
-          title: station.name || 'Radio Station',
-          name: station.name || 'Radio Station',
+          title: station.name || 'HEX RADIO',
+          name: station.name || 'HEX RADIO',
           channel: station.country || station.countryCode || 'Live Radio',
           favicon: station.favicon || '',
           thumbnail: station.favicon || gifFor({ favicon: station.favicon }),
@@ -1543,35 +1772,55 @@
           codec: station.codec,
           country: station.country,
           countryCode: station.countryCode,
-          tags: station.tags || [],
+          tags: Array.isArray(station.tags) ? station.tags : tagText.split(',').filter(Boolean),
+          tagsText: tagText,
         };
       }
 
-      /* ───── card renderer (GIF-safe images) ───── */
-      function renderStations(grid, list, opts = {}) {
-        if (!grid) return;
-        if (!list || !list.length) {
-          grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-ico"><i class="fa-solid fa-satellite-dish"></i></div><div class="empty-title">No stations found</div><div class="empty-sub">Try another search, tag or country.</div></div>`;
-          return;
-        }
-        grid.innerHTML = '';
-        list.forEach((st) => {
-          const card = document.createElement('div');
-          card.className = 'card';
-          const icon = st.favicon || '';
-          const liveBadge = (s) => s && s.lastCheckOk ? '<span class="live-badge">LIVE</span>' : '';
-          card.innerHTML = `
-            <div class="card-art">
-              ${liveBadge(st)}
-              ${icon ? `<img src="${escHtml(icon)}" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" class="gif-safe" onerror="this.onerror=null;this.src='${ART}';">` : `<img src="${ART}" loading="lazy" decoding="async" alt="" class="gif-safe">`}
-              <button class="card-play" aria-label="Play"><i class="fa-solid fa-play"></i></button>
-            </div>
-            <div class="card-title" title="${escHtml(st.name)}">${escHtml(st.name)}</div>
-            <div class="card-sub">${escHtml(st.country || 'Worldwide')} · ${escHtml((Array.isArray(st.tags) ? st.tags[0] : String(st.tags || '').split(',')[0]) || 'Radio')}</div>`;
-          card.querySelector('.card-play').onclick = (e) => { e.stopPropagation(); if (typeof opts.onPlay === 'function') opts.onPlay(st); };
-          card.onclick = () => { if (typeof opts.onOpen === 'function') opts.onOpen(st); else if (typeof opts.onPlay === 'function') opts.onPlay(st); };
-          grid.appendChild(card);
-        });
+      /* ───── media session & notifications (integrated for YT Video, Music & Radio) ───── */
+      let mediaSessionReady = false;
+      const mediaHandlersRef = {
+        togglePlay: () => {},
+        stopPlayback: () => {},
+        prevItem: () => {},
+        nextItem: () => {},
+        isPlaying: false,
+      };
+
+      function initMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        if (mediaSessionReady) return;
+        mediaSessionReady = true;
+        try {
+          navigator.mediaSession.setActionHandler('play', () => mediaHandlersRef.togglePlay());
+          navigator.mediaSession.setActionHandler('pause', () => mediaHandlersRef.togglePlay());
+          navigator.mediaSession.setActionHandler('stop', () => mediaHandlersRef.stopPlayback());
+          navigator.mediaSession.setActionHandler('previoustrack', () => mediaHandlersRef.prevItem());
+          navigator.mediaSession.setActionHandler('nexttrack', () => mediaHandlersRef.nextItem());
+        } catch {}
+      }
+
+      function updateMediaSession(track) {
+        if (!('mediaSession' in navigator) || !track) return;
+        try {
+          initMediaSession();
+          const artwork = buildArtworkList(track);
+          const title = track.name || track.title || 'HEX RADIO';
+          const tagLabel = Array.isArray(track.tags)
+            ? (track.tags[0] || '')
+            : String(track.tagsText || track.tags || '').split(',')[0].trim();
+          const album = tagLabel || (track.isRadio ? 'Live Radio' : track.isMusic ? 'HEX Music' : 'HEX Video');
+          const artist = track.country
+            ? `${track.country} · HEX RADIO`
+            : (track.channel || 'HEX RADIO');
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title,
+            artist,
+            album,
+            artwork: artwork.length ? artwork : [{ src: NOTIF_ICON_DATA_URL, sizes: '512x512', type: 'image/png' }],
+          });
+          navigator.mediaSession.playbackState = mediaHandlersRef.isPlaying ? 'playing' : 'paused';
+        } catch (e) { console.warn('MediaSession error:', e); }
       }
 
       function showMusicNotification(track) {
@@ -1580,7 +1829,9 @@
           if (Notification.permission === 'granted') {
             const title = (track && (track.name || track.title)) || 'Now Playing';
             const gifArt = gifFor(track);
-            const tagStr = Array.isArray(track && track.tags) ? track.tags.slice(0, 2).join(', ') : ((track && track.tags) || 'Live');
+            const tagStr = Array.isArray(track && track.tags)
+              ? track.tags.slice(0, 3).join(', ')
+              : (track && (track.tagsText || track.tags)) || (track && track.channel) || 'Live';
             const options = {
               body: `🎵 ${(track && (track.country || track.channel)) || 'Worldwide'} · ${tagStr}`,
               icon: gifArt || NOTIF_ICON,
@@ -1589,11 +1840,25 @@
               renotify: true,
               silent: true,
             };
-            const n = new Notification(title, options);
-            n.onclick = () => { try { window.focus(); } catch {} try { n.close(); } catch {} };
-            setTimeout(() => { try { n.close(); } catch {} }, 5000);
+            const notification = new Notification(title, options);
+            notification.onclick = function () {
+              try { window.focus(); notification.close(); } catch {}
+            };
+            setTimeout(() => { try { notification.close(); } catch {} }, 6000);
+          } else if (Notification.permission === 'default') {
+            Notification.requestPermission();
           }
-        } catch {}
+        } catch (e) { console.warn('Notification error:', e); }
+      }
+
+      function publishNowPlaying(track, settings) {
+        if (!track) return;
+        updateMediaSession(track);
+        if (!settings || settings.notificationsEnabled !== false) {
+          showMusicNotification(track);
+        }
+        const label = track.name || track.title || 'HEXTube';
+        try { document.title = '▶ ' + label + ' — HEXTube'; } catch {}
       }
 
       /* ───── wake lock (integrated) ───── */
@@ -1605,100 +1870,11 @@
           wakeLock = await navigator.wakeLock.request('screen');
           wakeLockActive = true;
           wakeLock.addEventListener('release', () => { wakeLockActive = false; wakeLock = null; });
-        } catch (e) {}
+        } catch {}
       }
       function releaseWakeLock() {
-        if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+        if (wakeLock) { try { wakeLock.release(); } catch {} wakeLock = null; }
         wakeLockActive = false;
-      }
-
-      /* ==================== MEDIA SESSION + NOTIFICATIONS ==================== */
-      function updateMediaSessionForTrack(track) {
-        if (!('mediaSession' in navigator)) return;
-        try {
-          const artwork = buildArtworkList(track);
-          navigator.mediaSession.metadata = new MediaMetadata({
-            title: track.title || track.name || 'HEXTube',
-            artist: track.channel || 'HEXTube',
-            album: track.isRadio ? 'Live Radio' : 'HEX Music',
-            artwork: artwork.length ? artwork : [{ src: NOTIF_ICON_DATA_URL, sizes: '512x512', type: 'image/png' }],
-          });
-        } catch {}
-      }
-
-      function updateMediaSessionForRadio(station) {
-        if (!('mediaSession' in navigator)) return;
-        try {
-          const artList = buildArtworkList(station);
-          const albumBits = [];
-          if (station.codec) albumBits.push(station.codec.toUpperCase());
-          if (station.bitrate) albumBits.push(station.bitrate + ' kbps');
-          navigator.mediaSession.metadata = new MediaMetadata({
-            title: station.name || station.title || 'HEX Radio',
-            artist: (station.country ? station.country + ' · ' : '') + 'HEX Radio',
-            album: albumBits.length ? albumBits.join(' · ') : 'Live Stream',
-            artwork: artList.length ? artList : [
-              { src: NOTIF_ICON, sizes: '96x96', type: 'image/png' },
-              { src: ART, sizes: '512x512', type: 'image/gif' },
-            ],
-          });
-        } catch {}
-      }
-
-      function setMediaSessionPlaybackState(state) {
-        if (!('mediaSession' in navigator)) return;
-        try { navigator.mediaSession.playbackState = state; } catch {}
-      }
-
-      let notifPermissionAsked = false;
-      function showNotificationForTrack(track, settings) {
-        try {
-          if (!('Notification' in window)) return;
-          if (settings && settings.notificationsEnabled === false) return;
-          if (Notification.permission === 'denied') return;
-
-          const show = () => {
-            try {
-              const title = track.title || track.name || 'Now Playing';
-              const isRadio = Boolean(track.isRadio);
-              const bodyBits = [];
-              if (track.channel) bodyBits.push(track.channel);
-              if (isRadio) {
-                bodyBits.push('Live Radio');
-                if (track.codec) bodyBits.push(track.codec.toUpperCase());
-                if (track.bitrate) bodyBits.push(track.bitrate + ' kbps');
-              } else {
-                bodyBits.push('HEX Music');
-              }
-              const iconArt = isRadio ? gifFor(track) : (track.thumbnail || gifFor(track) || NOTIF_ICON_DATA_URL);
-              const options = {
-                body: bodyBits.join(' · '),
-                icon: iconArt,
-                badge: NOTIF_ICON_DATA_URL,
-                tag: 'hextube-now-playing',
-                renotify: true,
-                silent: false,
-                requireInteraction: false,
-                data: { trackId: track.id, isRadio },
-              };
-              const n = new Notification(title, options);
-              n.onclick = () => {
-                try { window.focus(); } catch {}
-                try { n.close(); } catch {}
-              };
-              setTimeout(() => { try { n.close(); } catch {} }, 5000);
-            } catch {}
-          };
-
-          if (Notification.permission === 'granted') {
-            show();
-          } else if (Notification.permission === 'default' && !notifPermissionAsked) {
-            notifPermissionAsked = true;
-            Notification.requestPermission().then((perm) => {
-              if (perm === 'granted') show();
-            }).catch(() => {});
-          }
-        } catch {}
       }
 
       /* ==================== STORAGE ==================== */
@@ -1950,7 +2126,13 @@
         return (
           <article className="group flex flex-col fade-in">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[var(--ytx-surface-2)]">
-              <button type="button" onClick={onSelect} className="block h-full w-full cursor-pointer text-left">
+              <button
+                type="button"
+                onPointerEnter={() => prefetchAdFreeStream(video.id, 720)}
+                onTouchStart={() => prefetchAdFreeStream(video.id, 720)}
+                onClick={onSelect}
+                className="block h-full w-full cursor-pointer text-left"
+              >
                 {failed || !video.thumbnail ? (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#23232A] to-[#141418] p-4 text-center">
                     <Icon name="play" size={28} className="mb-2 text-white/40" />
@@ -2056,7 +2238,7 @@
         );
       }
 
-      /* ==================== WATCH VIEW ==================== */
+      /* ==================== WATCH VIEW (ZERO-LAG HD PLAYBACK ENGINE) ==================== */
       function WatchView({ video, sources, isLoading, isLiked, isSubscribed, sponsorSegments, sponsorBlockEnabled, onSponsorSkip, ambientGlowEnabled, onToggleLike, onToggleSubscribe, onOpenDownload, onOpenInMusic, onBack, onProgress, onSelectRelated, onReloadSources, t }) {
         const videoRef = useRef(null);
         const skippedSetRef = useRef(new Set());
@@ -2073,26 +2255,24 @@
         useEffect(() => {
           let cancelled = false;
           (async () => {
-            for (const inst of PIPED_INSTANCES.slice(0, 4)) {
-              try {
-                const data = await fetchJson(`${inst}/streams/${encodeURIComponent(video.id)}`, 7000);
-                if (!data || cancelled) continue;
-                const rel = (data.relatedStreams || []).map((r) => {
-                  const rawUrl = r.url || '';
-                  const vParam = rawUrl.includes('v=') ? rawUrl.split('v=')[1].split('&')[0] : '';
-                  const id = isValidId(vParam) ? vParam : '';
-                  if (!isValidId(id)) return null;
-                  return {
-                    id, title: r.title || 'Untitled', channel: r.uploaderName || 'YouTube',
-                    thumbnail: r.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-                    durationSec: Number(r.duration) || 0, durationText: formatDuration(Number(r.duration) || 0),
-                    views: Number(r.views) || 0, viewsText: formatViews(Number(r.views) || 0),
-                    uploaded: r.uploadedDate || 'Recently',
-                  };
-                }).filter(Boolean);
-                if (!cancelled && rel.length > 0) { setRelated(rel.slice(0, 12)); return; }
-              } catch {}
-            }
+            try {
+              const { data } = await racePipedJson(`/streams/${encodeURIComponent(video.id)}`, 7000);
+              if (!data || cancelled) return;
+              const rel = (data.relatedStreams || []).map((r) => {
+                const rawUrl = r.url || '';
+                const vParam = rawUrl.includes('v=') ? rawUrl.split('v=')[1].split('&')[0] : '';
+                const id = isValidId(vParam) ? vParam : '';
+                if (!isValidId(id)) return null;
+                return {
+                  id, title: r.title || 'Untitled', channel: r.uploaderName || 'YouTube',
+                  thumbnail: r.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+                  durationSec: Number(r.duration) || 0, durationText: formatDuration(Number(r.duration) || 0),
+                  views: Number(r.views) || 0, viewsText: formatViews(Number(r.views) || 0),
+                  uploaded: r.uploadedDate || 'Recently',
+                };
+              }).filter(Boolean);
+              if (!cancelled && rel.length > 0) setRelated(rel.slice(0, 12));
+            } catch {}
           })();
           return () => { cancelled = true; };
         }, [video.id]);
@@ -2100,6 +2280,7 @@
         useEffect(() => {
           const el = videoRef.current;
           if (!el) return;
+          el.preload = 'auto';
           const onTime = () => {
             onProgress({ playing: !el.paused, currentTime: el.currentTime, duration: el.duration || 0 });
             if (sponsorBlockEnabled && sponsorSegments && sponsorSegments.length > 0) {
@@ -2168,7 +2349,7 @@
                   <div className="grid aspect-video place-items-center bg-black">
                     <div className="flex flex-col items-center gap-3 text-white">
                       <div className="h-10 w-10 rounded-full border-2 border-white/20 border-t-white spin" />
-                      <span className="text-xs">Resolving ad-free stream...</span>
+                      <span className="text-xs">Resolving zero-lag HD stream...</span>
                     </div>
                   </div>
                 ) : allFailed || !currentUrl ? (
@@ -2187,12 +2368,12 @@
                   </div>
                 ) : (
                   <>
-                    <video key={currentUrl} ref={videoRef} src={currentUrl} controls autoPlay playsInline onError={handleVideoError} className="yt-video-element yt-video-aspect-fit aspect-video" poster={video.thumbnail} />
+                    <video key={currentUrl} ref={videoRef} src={currentUrl} controls autoPlay playsInline preload="auto" onError={handleVideoError} className="yt-video-element yt-video-aspect-fit aspect-video" poster={video.thumbnail} />
                     {(sources.length > 1 && currentIdx < sources.length - 1 || (sponsorBlockEnabled && sponsorSegments.length > 0)) && (
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/60 px-3 py-2 text-[11px] text-white/60">
                         {sources.length > 1 && currentIdx < sources.length - 1 ? (
-                          <span>Source {currentIdx + 1} of {sources.length} · {currentSource?.source}</span>
-                        ) : <span />}
+                          <span>Source {currentIdx + 1} of {sources.length} · {currentSource?.source} {currentSource?.qualityLabel ? `(${currentSource.qualityLabel})` : ''}</span>
+                        ) : <span>{currentSource?.source} · {currentSource?.qualityLabel || 'HD'}</span>}
                         {sponsorBlockEnabled && sponsorSegments.length > 0 && (
                           <span className="font-mono-num text-emerald-400">SponsorBlock: {sponsorSegments.length} segment{sponsorSegments.length === 1 ? '' : 's'} active</span>
                         )}
@@ -2249,10 +2430,10 @@
         );
       }
 
-      /* ==================== MUSIC VIEW ==================== */
+      /* ==================== MUSIC & LIVE RADIO VIEW (ALL COUNTRIES DROPDOWN) ==================== */
       const MUSIC_MOODS = ['Trending', 'Lo-fi', 'Synthwave', 'Pop Hits', 'Indie Chill', 'Anime OST'];
 
-      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingStream, musicError, musicEngine, musicSourceLabel, likedIds, onSearchMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
+      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingStream, musicError, musicEngine, musicSourceLabel, likedIds, onSearchMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, radioCountries, selectedCountry, onSelectCountry, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
         const [musicQuery, setMusicQuery] = useState('');
         const [activeMood, setActiveMood] = useState('Trending');
         const [showLyrics, setShowLyrics] = useState(true);
@@ -2278,7 +2459,7 @@
 
         const handleMoodClick = (mood) => { setActiveMood(mood); onSearchMusic(mood === 'Trending' ? '' : mood); };
         const handleSearch = (e) => { e.preventDefault(); onSearchMusic(musicQuery); };
-        const handleRadioSearch = (e) => { e.preventDefault(); onSearchRadio(radioQuery.trim()); };
+        const handleRadioSearch = (e) => { e.preventDefault(); onSearchRadio(radioQuery.trim(), selectedCountry); };
 
         const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
         const activeTrack = currentTrack || tracks[0] || null;
@@ -2528,7 +2709,21 @@
                   </h2>
                   <p className="text-xs text-[var(--ytx-text-muted)]">{t('live_radio_sub')}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Filter radio stations by country"
+                    value={selectedCountry}
+                    onChange={(e) => onSelectCountry(e.target.value, radioQuery.trim())}
+                    className="h-9 max-w-[210px] cursor-pointer rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-3.5 text-xs font-semibold text-[var(--ytx-text)] focus:border-[var(--ytx-accent)] focus:outline-none"
+                  >
+                    <option value="">{t('all_countries')} ({radioCountries.length || '150+'})</option>
+                    {radioCountries.map((c) => (
+                      <option key={`${c.name}-${c.code}`} value={c.name}>
+                        {c.name} ({c.stationCount})
+                      </option>
+                    ))}
+                  </select>
+
                   <form onSubmit={handleRadioSearch} className="relative">
                     <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ytx-text-muted)]"><Icon name="search" size={13} /></span>
                     <input
@@ -2536,10 +2731,10 @@
                       value={radioQuery}
                       onChange={(e) => setRadioQuery(e.target.value)}
                       placeholder={t('search_stations')}
-                      className="h-9 w-56 rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] pl-8 pr-3 text-xs focus:border-[var(--ytx-accent)] focus:outline-none"
+                      className="h-9 w-48 rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] pl-8 pr-3 text-xs focus:border-[var(--ytx-accent)] focus:outline-none sm:w-56"
                     />
                   </form>
-                  <button onClick={onRefreshRadio} aria-label="Refresh radio" className="h-9 cursor-pointer rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-3 text-xs font-semibold hover:bg-[var(--ytx-surface-2)]">
+                  <button onClick={() => onRefreshRadio(selectedCountry, radioQuery.trim())} aria-label="Refresh radio" className="h-9 cursor-pointer rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-3 text-xs font-semibold hover:bg-[var(--ytx-surface-2)]">
                     <Icon name="refresh" size={14} className={loadingRadio ? 'spin' : ''} />
                   </button>
                 </div>
@@ -2553,7 +2748,7 @@
                 </div>
               ) : radioStations.length === 0 ? (
                 <div className="rounded-2xl bg-[var(--ytx-surface-2)] p-10 text-center text-sm text-[var(--ytx-text-muted)]">
-                  No stations found. Try a different search or tap Refresh.
+                  No stations found. Try another country, search term, or tap Refresh.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -2590,7 +2785,7 @@
       }
 
       /* ==================== SHORTS VIEW ==================== */
-      function ShortsView({ shorts, isLoading, likedIds, muted, setMuted, onToggleLike, onToggleSubscribe, onDownloadShort, onRefresh, onLoadMore, t }) {
+      function ShortsView({ shorts, isLoading, likedIds, muted, setMuted, onToggleLike, onDownloadShort, onRefresh, onLoadMore, t }) {
         const scrollerRef = useRef(null);
         const itemRefs = useRef([]);
         const videoRefs = useRef({});
@@ -2685,7 +2880,7 @@
                       <video
                         key={streamUrl}
                         ref={(el) => (videoRefs.current[s.id] = el)}
-                        src={streamUrl} poster={s.thumbnail} loop playsInline muted={muted}
+                        src={streamUrl} poster={s.thumbnail} loop playsInline preload="auto" muted={muted}
                         onError={() => handleVideoError(s.id)}
                         onClick={() => { const v = videoRefs.current[s.id]; if (v) v.paused ? v.play().catch(() => {}) : v.pause(); }}
                         className="h-full w-full object-contain"
@@ -2872,7 +3067,7 @@
                       </button>
                       <div className="min-w-0 flex-1">
                         <div className="line-clamp-2 text-sm font-bold">{job.title}</div>
-                        <div className="font-mono-num mt-1 text-xs text-[var(--ytx-text-muted)]">{job.channel} · {job.qualityLabel} · {job.container} · {job.status}</div>
+                        <div className="font-mono-num mt-1 text-xs text-[var(--ytx-text-muted)]">{job.channel} · {job.qualityLabel} · {job.container} · {job.statusDetail || job.status}</div>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
@@ -3072,7 +3267,6 @@
               )}
             </div>
 
-            {/* Live Live-Swatch Preview Strip */}
             <div className="mb-4 overflow-hidden rounded-2xl border border-[var(--ytx-border-strong)] shadow-sm">
               <div className="flex h-10 w-full">
                 {CUSTOM_COLOR_SLOTS.map((slot) => (
@@ -3096,7 +3290,6 @@
               </div>
             </div>
 
-            {/* 8-Token Color Picker Grid */}
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {CUSTOM_COLOR_SLOTS.map((slot) => {
                 const isCustom = Boolean(customColors && customColors[slot.key]);
@@ -3163,7 +3356,7 @@
         );
       }
 
-      function SettingsView({ settings, historyCount, likedCount, downloadsCount, onUpdateSettings, onClearHistory, onClearSearchHistory, onClearDownloads, onBack, t }) {
+      function SettingsView({ settings, historyCount, likedCount, downloadsCount, onUpdateSettings, onClearHistory, onClearSearchHistory, onBack, t }) {
         const [donateOpen, setDonateOpen] = useState(false);
         const [appearanceExpanded, setAppearanceExpanded] = useState(true);
         const [themeFilter, setThemeFilter] = useState('all');
@@ -3445,7 +3638,7 @@
                     <div className="min-w-0 flex-1">
                       <div className="font-display text-base font-bold">Now Playing Notifications</div>
                       <div className="text-xs text-[var(--ytx-text-muted)]">
-                        Shows desktop notifications and controls media keys via MediaSession when music or radio plays
+                        Shows desktop notifications and controls media keys via MediaSession when YT video, music or radio plays
                       </div>
                     </div>
                     <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${notifPerm === 'granted' ? 'bg-emerald-500/15 text-emerald-500' : notifPerm === 'denied' ? 'bg-red-500/15 text-red-400' : 'bg-[var(--ytx-surface-2)] text-[var(--ytx-text-muted)]'}`}>
@@ -3455,7 +3648,7 @@
                   <div className="mt-4 border-t border-[var(--ytx-border)] pt-4">
                     <ToggleRow
                       label="Enable notifications"
-                      description="Show notifications when a new song or radio station starts playing"
+                      description="Show notifications when a new video, song or radio station starts playing"
                       checked={settings.notificationsEnabled !== false}
                       onChange={(v) => onUpdateSettings({ notificationsEnabled: v })}
                     />
@@ -3540,7 +3733,7 @@
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="info" size={18} /></div>
                       <div>
                         <div className="text-sm font-bold">{t('version')}</div>
-                        <div className="font-mono-num text-xs text-[var(--ytx-text-muted)]">HEXTube Web 4.5.0 · YTX CSS + GTranslate</div>
+                        <div className="font-mono-num text-xs text-[var(--ytx-text-muted)]">HEXTube Web 4.7.0 · MediaSession + All-Country Radio</div>
                       </div>
                     </div>
                     <span className="text-xs font-semibold text-emerald-500">{t('up_to_date')}</span>
@@ -3751,7 +3944,7 @@
               <div className="flex items-center gap-3">
                 <button type="button" onClick={onExpand} aria-label={`Open ${video.title}`} className={`relative shrink-0 cursor-pointer overflow-hidden rounded-xl bg-black ${isMusicMode || isRadio ? 'h-11 w-11' : 'h-11 w-[74px]'}`}>
                   {!isMusicMode && !isRadio && streamUrl ? (
-                    <video ref={miniVideoRef} src={streamUrl} poster={video.thumbnail} playsInline autoPlay={isPlaying} muted onTimeUpdate={(e) => { const el = e.currentTarget; onVideoStateSync?.({ playing: !el.paused, currentTime: el.currentTime, duration: el.duration || 0 }); }} onEnded={onNext} className="h-full w-full object-cover" />
+                    <video ref={miniVideoRef} src={streamUrl} poster={video.thumbnail} playsInline preload="auto" autoPlay={isPlaying} muted onTimeUpdate={(e) => { const el = e.currentTarget; onVideoStateSync?.({ playing: !el.paused, currentTime: el.currentTime, duration: el.duration || 0 }); }} onEnded={onNext} className="h-full w-full object-cover" />
                   ) : thumbSrc ? (
                     <img src={thumbSrc} alt={video.title} decoding="async" referrerpolicy="no-referrer" className="gif-safe h-full w-full object-cover" onError={(e) => { if (e.currentTarget.src !== ART) e.currentTarget.src = ART; }} />
                   ) : (
@@ -3815,9 +4008,11 @@
         const [musicError, setMusicError] = useState(null);
         const [musicEngine, setMusicEngine] = useState('audio');
 
-        /* Radio state */
+        /* Radio & All-Countries state */
         const [radioStations, setRadioStations] = useState([]);
         const [loadingRadio, setLoadingRadio] = useState(false);
+        const [radioCountries, setRadioCountries] = useState([]);
+        const [selectedCountry, setSelectedCountry] = useState('');
 
         const audioRef = useRef(null);
         const musicRequestRef = useRef(null);
@@ -3865,7 +4060,6 @@
           setTimeout(() => setToast((c) => (c === msg ? null : c)), 3200);
         }, []);
 
-        /* Normalize settings */
         useEffect(() => {
           let needsMerge = false;
           const merged = { ...DEFAULT_SETTINGS, ...settings };
@@ -3884,6 +4078,10 @@
           if (needsMerge) setSettings(merged);
         }, []); // eslint-disable-line
 
+        useEffect(() => {
+          void getCdnHost(false);
+        }, []);
+
         useEffect(() => { musicSourcesRef.current = musicSources; }, [musicSources]);
         useEffect(() => { musicSourceIdxRef.current = musicSourceIdx; }, [musicSourceIdx]);
         useEffect(() => { musicEngineRef.current = musicEngine; }, [musicEngine]);
@@ -3900,9 +4098,12 @@
           };
         }, []);
 
-        /* ---- Wake lock sync with playback & visibility ---- */
         useEffect(() => {
           const anyPlaying = Boolean(musicPlaying || (watchOpen && watchProgress.playing));
+          mediaHandlersRef.isPlaying = anyPlaying;
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = anyPlaying ? 'playing' : 'paused'; } catch {}
+          }
           if (anyPlaying) void requestWakeLock();
           else releaseWakeLock();
         }, [musicPlaying, watchOpen, watchProgress.playing]);
@@ -3916,14 +4117,15 @@
           return () => document.removeEventListener('visibilitychange', onVis);
         }, [musicPlaying, watchOpen, watchProgress.playing]);
 
-        /* ---- Init radio API ---- */
         useEffect(() => {
           if (!radioApiRef.current) {
-            radioApiRef.current = new RadioBrowserApi('HEXTubeWeb/4.3', true);
+            radioApiRef.current = new RadioBrowserApi('HEXTubeWeb/4.7', true);
           }
+          void radioApiRef.current.getCountries().then((list) => {
+            if (Array.isArray(list) && list.length > 0) setRadioCountries(list);
+          }).catch(() => {});
         }, []);
 
-        /* ---- THEME + CUSTOM COLORS EFFECT ---- */
         useEffect(() => {
           const root = document.documentElement;
           const name = settings.themeName || 'corporate';
@@ -3980,7 +4182,6 @@
           if (meta) meta.setAttribute('content', primary);
         }, [settings.themeName, settings.customColors, settings.glassIntensity]);
 
-        /* ---- LANGUAGE EFFECT ---- */
         useEffect(() => {
           try {
             document.documentElement.setAttribute('lang', normalizedLang);
@@ -3988,7 +4189,6 @@
           } catch {}
         }, [normalizedLang]);
 
-        /* ---- Load feed ---- */
         const loadFeed = useCallback(async (cat, query) => {
           setLoadingFeed(true);
           setFeedError(null);
@@ -3997,15 +4197,15 @@
             if (query) items = await pipedSearch(query, 24);
             else items = await pipedSearch(CATEGORY_QUERIES[cat] || CATEGORY_QUERIES.all, 24);
             setFeedVideos(items);
+            items.slice(0, 3).forEach((v) => { if (v?.id) prefetchAdFreeStream(v.id, 720); });
             if (items.length === 0) setFeedError('No videos returned — all mirrors may be busy. Try Refresh.');
-          } catch (err) {
+          } catch {
             setFeedError('Failed to load feed — all mirrors unavailable.');
           } finally { setLoadingFeed(false); }
         }, []);
 
         useEffect(() => { void loadFeed(category, searchQuery); }, [category, searchQuery, loadFeed]);
 
-        /* ---- Load shorts ---- */
         const loadShorts = useCallback(async (seed) => {
           setLoadingShorts(true);
           try {
@@ -4020,7 +4220,7 @@
           if (activeTab === 'shorts' && shorts.length === 0) void loadShorts(shortsSeed);
         }, [activeTab, shorts.length, shortsSeed, loadShorts]);
 
-        const handleMoreShorts = useCallback(async (currentShort) => {
+        const handleMoreShorts = useCallback(async () => {
           const nextSeed = shortsSeed + 1;
           setShortsSeed(nextSeed);
           setLoadingShorts(true);
@@ -4031,7 +4231,6 @@
           } catch {} finally { setLoadingShorts(false); }
         }, [shorts, shortsSeed]);
 
-        /* ---- Load music ---- */
         const loadMusic = useCallback(async (q) => {
           setLoadingMusic(true);
           try {
@@ -4045,14 +4244,17 @@
           if (activeTab === 'music' && musicTracks.length === 0) void loadMusic('');
         }, [activeTab, musicTracks.length, loadMusic]);
 
-        /* ---- Load radio stations ---- */
-        const loadRadioStations = useCallback(async (query) => {
+        const loadRadioStations = useCallback(async (query, countryOverride) => {
           if (!radioApiRef.current) return;
           setLoadingRadio(true);
+          const countryFilter = countryOverride !== undefined ? countryOverride : selectedCountry;
           try {
             let stations;
-            if (query && query.trim()) {
-              stations = await radioApiRef.current.searchStations({ name: query.trim(), limit: 30, hideBroken: true }, true);
+            if ((query && query.trim()) || countryFilter) {
+              const params = { limit: 40, hideBroken: true };
+              if (query && query.trim()) params.name = query.trim();
+              if (countryFilter) params.country = countryFilter;
+              stations = await radioApiRef.current.searchStations(params, true);
             } else {
               stations = await radioApiRef.current.getStationsByClicks(30);
             }
@@ -4060,15 +4262,19 @@
           } catch {
             setRadioStations([]);
           } finally { setLoadingRadio(false); }
-        }, []);
+        }, [selectedCountry]);
 
         useEffect(() => {
           if (activeTab === 'music' && radioStations.length === 0 && !loadingRadio) {
-            void loadRadioStations('');
+            void loadRadioStations('', selectedCountry);
           }
-        }, [activeTab, radioStations.length, loadingRadio, loadRadioStations]);
+        }, [activeTab, radioStations.length, loadingRadio, loadRadioStations, selectedCountry]);
 
-        /* ---- Watch flow (with SponsorBlock https://sponsor.ajay.app) ---- */
+        const handleSelectCountry = useCallback((countryName, currentQuery = '') => {
+          setSelectedCountry(countryName);
+          void loadRadioStations(currentQuery, countryName);
+        }, [loadRadioStations]);
+
         const openVideo = useCallback(async (video) => {
           setShowSettings(false);
           setWatchOpen(true);
@@ -4076,6 +4282,8 @@
           setWatchSources([]);
           setWatchLoading(true);
           setWatchSponsorSegments([]);
+          mediaHandlersRef.isPlaying = true;
+          publishNowPlaying({ ...video, name: video.title, tags: video.channel }, settingsRef.current);
           setHistory((prev) => {
             const filtered = prev.filter((v) => v.id !== video.id);
             return [video, ...filtered].slice(0, 100);
@@ -4097,6 +4305,8 @@
 
         const reloadWatchSources = useCallback(async (videoId) => {
           streamCache.forEach((v, k) => { if (k.startsWith(videoId + ':')) streamCache.delete(k); });
+          resolvedQualityCache.forEach((v, k) => { if (k.startsWith(videoId + ':')) resolvedQualityCache.delete(k); });
+          stInfoCache.delete(videoId);
           setWatchLoading(true);
           try {
             const [sources, segments] = await Promise.all([
@@ -4110,7 +4320,6 @@
           }
         }, []);
 
-        /* ---- Music engine: YouTube iframe fallback ---- */
         const startYtAudioFallback = useCallback(async (videoId) => {
           try {
             const YT = await loadYouTubeIframeApi();
@@ -4165,12 +4374,10 @@
           }
         }, []);
 
-        /* ---- Music flow (with radio + MediaSession + Notifications) ---- */
         const playMusicTrack = useCallback(async (track, switchTab = true) => {
           if (!track) return;
           if (switchTab) { setActiveTab('music'); setWatchOpen(false); }
 
-          /* Stop all existing playback */
           try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
           if (hlsRef.current) { try { hlsRef.current.destroy(); } catch {} hlsRef.current = null; }
           if (audioRef.current) {
@@ -4195,14 +4402,11 @@
 
           try {
             if (track.isRadio) {
-              /* ---------- RADIO PATH ---------- */
               const url = track.urlResolved || track.url;
               if (!url) throw new Error('No stream URL');
 
-              updateMediaSessionForRadio(track);
-              showNotificationForTrack(track, settingsRef.current);
-              showMusicNotification(track);
-              setMediaSessionPlaybackState('playing');
+              mediaHandlersRef.isPlaying = true;
+              publishNowPlaying(track, settingsRef.current);
 
               const resolved = await CorsBypass.resolveStream(url);
               if (musicRequestRef.current !== reqId) return;
@@ -4249,15 +4453,13 @@
                 }
               }
             } else {
-              /* ---------- MUSIC TRACK PATH ---------- */
               const sources = await resolveStreamSources(track.id, true, 128);
               if (musicRequestRef.current !== reqId) return;
 
               if (sources.length === 0) {
                 setMusicLoading(false);
-                updateMediaSessionForTrack(track);
-                showNotificationForTrack(track, settingsRef.current);
-                showMusicNotification(track);
+                mediaHandlersRef.isPlaying = true;
+                publishNowPlaying({ ...track, name: track.title, tags: track.channel }, settingsRef.current);
                 void startYtAudioFallback(track.id);
                 return;
               }
@@ -4265,10 +4467,8 @@
               setMusicSources(sources);
               setMusicSourceIdx(0);
 
-              updateMediaSessionForTrack(track);
-              showNotificationForTrack(track, settingsRef.current);
-              showMusicNotification(track);
-              setMediaSessionPlaybackState('playing');
+              mediaHandlersRef.isPlaying = true;
+              publishNowPlaying({ ...track, name: track.title, tags: track.channel }, settingsRef.current);
 
               if (audioRef.current) {
                 audioRef.current.removeAttribute('crossorigin');
@@ -4282,7 +4482,7 @@
                 }
               }
             }
-          } catch (e) {
+          } catch {
             setMusicError(track.isRadio ? 'Radio stream failed' : 'Could not load audio');
           } finally {
             if (musicRequestRef.current === reqId) setMusicLoading(false);
@@ -4318,6 +4518,8 @@
           if (!track) return;
           if (!track.isRadio) {
             streamCache.forEach((v, k) => { if (k.startsWith(track.id + ':')) streamCache.delete(k); });
+            resolvedQualityCache.forEach((v, k) => { if (k.startsWith(track.id + ':')) resolvedQualityCache.delete(k); });
+            stInfoCache.delete(track.id);
           }
           setMusicError(null);
           void playMusicTrack(track, false);
@@ -4333,8 +4535,15 @@
             }
             try {
               const state = yt.getPlayerState?.();
-              if (state === 1) { yt.pauseVideo(); setMusicPlaying(false); setMediaSessionPlaybackState('paused'); }
-              else { yt.playVideo(); setMusicPlaying(true); setMediaSessionPlaybackState('playing'); }
+              if (state === 1) {
+                yt.pauseVideo();
+                setMusicPlaying(false);
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+              } else {
+                yt.playVideo();
+                setMusicPlaying(true);
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+              }
             } catch {}
             return;
           }
@@ -4345,8 +4554,16 @@
             if (track) void playMusicTrack(track, false);
             return;
           }
-          if (el.paused) el.play().then(() => { setMusicPlaying(true); setMediaSessionPlaybackState('playing'); }).catch(() => handleAudioError());
-          else { el.pause(); setMusicPlaying(false); setMediaSessionPlaybackState('paused'); }
+          if (el.paused) {
+            el.play().then(() => {
+              setMusicPlaying(true);
+              if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+            }).catch(() => handleAudioError());
+          } else {
+            el.pause();
+            setMusicPlaying(false);
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+          }
         }, [playMusicTrack, handleAudioError, startYtAudioFallback]);
 
         const seekMusic = useCallback((sec) => {
@@ -4396,74 +4613,33 @@
         useEffect(() => { nextMusicRef.current = nextMusic; }, [nextMusic]);
         useEffect(() => { prevMusicRef.current = prevMusic; }, [prevMusic]);
 
-        /* ---- MediaSession action handlers ---- */
         useEffect(() => {
-          if (!('mediaSession' in navigator)) return;
-          try {
-            navigator.mediaSession.setActionHandler('play', () => {
-              if (musicEngineRef.current === 'yt') {
-                try { ytPlayerRef.current?.playVideo?.(); } catch {}
-              } else if (audioRef.current) {
-                audioRef.current.play().catch(() => {});
+          mediaHandlersRef.togglePlay = () => {
+            if (musicTrackRef.current) {
+              toggleMusicPlay();
+            } else {
+              const vidEl = document.querySelector('video');
+              if (vidEl) {
+                if (vidEl.paused) vidEl.play().catch(() => {});
+                else vidEl.pause();
               }
-            });
-            navigator.mediaSession.setActionHandler('pause', () => {
-              if (musicEngineRef.current === 'yt') {
-                try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
-              } else if (audioRef.current) {
-                audioRef.current.pause();
-              }
-            });
-            navigator.mediaSession.setActionHandler('stop', () => {
-              if (musicEngineRef.current === 'yt') {
-                try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
-              } else if (audioRef.current) {
-                audioRef.current.pause();
-              }
-              setMediaSessionPlaybackState('none');
-            });
-            navigator.mediaSession.setActionHandler('previoustrack', () => prevMusicRef.current?.());
-            navigator.mediaSession.setActionHandler('nexttrack', () => nextMusicRef.current?.());
-            navigator.mediaSession.setActionHandler('seekbackward', (d) => {
-              if (musicTrackRef.current?.isRadio) return;
-              const offset = (d && d.seekOffset) || 10;
-              if (musicEngineRef.current === 'yt') {
-                try {
-                  const cur = ytPlayerRef.current?.getCurrentTime?.() || 0;
-                  ytPlayerRef.current?.seekTo?.(Math.max(0, cur - offset), true);
-                } catch {}
-              } else if (audioRef.current) {
-                audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - offset);
-              }
-            });
-            navigator.mediaSession.setActionHandler('seekforward', (d) => {
-              if (musicTrackRef.current?.isRadio) return;
-              const offset = (d && d.seekOffset) || 10;
-              if (musicEngineRef.current === 'yt') {
-                try {
-                  const cur = ytPlayerRef.current?.getCurrentTime?.() || 0;
-                  const dur = ytPlayerRef.current?.getDuration?.() || 0;
-                  ytPlayerRef.current?.seekTo?.(Math.min(dur, cur + offset), true);
-                } catch {}
-              } else if (audioRef.current) {
-                const dur = audioRef.current.duration || 0;
-                audioRef.current.currentTime = Math.min(dur, audioRef.current.currentTime + offset);
-              }
-            });
-            navigator.mediaSession.setActionHandler('seekto', (d) => {
-              if (musicTrackRef.current?.isRadio) return;
-              if (d && d.seekTime != null) {
-                if (musicEngineRef.current === 'yt') {
-                  try { ytPlayerRef.current?.seekTo?.(d.seekTime, true); } catch {}
-                } else if (audioRef.current) {
-                  audioRef.current.currentTime = d.seekTime;
-                }
-              }
-            });
-          } catch {}
-        }, []);
+            }
+          };
+          mediaHandlersRef.stopPlayback = () => {
+            if (audioRef.current) { try { audioRef.current.pause(); } catch {} }
+            try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
+            const vidEl = document.querySelector('video');
+            if (vidEl) { try { vidEl.pause(); } catch {} }
+            setMusicPlaying(false);
+            if ('mediaSession' in navigator) {
+              try { navigator.mediaSession.playbackState = 'none'; } catch {}
+            }
+          };
+          mediaHandlersRef.prevItem = () => prevMusicRef.current?.();
+          mediaHandlersRef.nextItem = () => nextMusicRef.current?.();
+          initMediaSession();
+        }, [toggleMusicPlay]);
 
-        /* ---- Audio element events ---- */
         useEffect(() => {
           const el = audioRef.current;
           if (!el) return;
@@ -4479,11 +4655,15 @@
           };
           const onPlay = () => {
             if (musicEngineRef.current === 'audio') setMusicPlaying(true);
-            setMediaSessionPlaybackState('playing');
+            if ('mediaSession' in navigator) {
+              try { navigator.mediaSession.playbackState = 'playing'; } catch {}
+            }
           };
           const onPause = () => {
             if (musicEngineRef.current === 'audio') setMusicPlaying(false);
-            setMediaSessionPlaybackState('paused');
+            if ('mediaSession' in navigator) {
+              try { navigator.mediaSession.playbackState = 'paused'; } catch {}
+            }
           };
           const onError = () => {
             if (musicEngineRef.current === 'audio') handleAudioError();
@@ -4502,7 +4682,6 @@
           };
         }, [handleAudioError]);
 
-        /* ---- Poll YT time ---- */
         useEffect(() => {
           if (musicEngine !== 'yt' || !musicTrack) return;
           const id = setInterval(() => {
@@ -4518,7 +4697,6 @@
           return () => clearInterval(id);
         }, [musicEngine, musicTrack]);
 
-        /* ---- Download flow ---- */
         const openDownloadModal = useCallback(async (video) => {
           setDownloadModalVideo(video);
           setDownloadFormats([]);
@@ -4536,33 +4714,58 @@
 
         const handleStartDownload = useCallback(async (video, format) => {
           const jobId = `dl_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-          const fileName = `${sanitizeFilename(video.title)}.${format.container.toLowerCase()}`;
+          const isAudio = format.type === 'audio';
+          const reqHeight = Number.parseInt(format.quality, 10) || 720;
+          const fileName = buildCleanDownloadFilename(video.title || video.id, isAudio ? 'mp3' : format.container.toLowerCase());
           const newJob = {
-            id: jobId, videoId: video.id, title: video.title, channel: video.channel,
-            thumbnail: video.thumbnail, qualityLabel: format.label, container: format.container,
-            mediaType: format.type, status: 'fetching', fileName, createdAt: Date.now(),
+            id: jobId,
+            videoId: video.id,
+            title: video.title,
+            channel: video.channel,
+            thumbnail: video.thumbnail,
+            qualityLabel: format.label,
+            container: isAudio ? 'MP3' : format.container,
+            mediaType: format.type,
+            status: 'fetching',
+            statusDetail: 'Connecting to media CDN...',
+            fileName,
+            createdAt: Date.now(),
           };
           setDownloads((prev) => [newJob, ...prev].slice(0, 50));
           showToast(`Preparing ${format.label} download...`);
           try {
-            const info = await getSaveTubeInfo(video.id);
-            if (!info) throw new Error('Could not resolve media info');
-            const result = await requestSaveTubeDl(info, format.type === 'audio', format.quality);
-            if (!result) throw new Error('CDN refused download');
-            const finalName = `${sanitizeFilename(result.title || video.title)}.${result.container.toLowerCase()}`;
-            setDownloads((prev) => prev.map((j) => j.id === jobId ? { ...j, status: 'completed', fileName: finalName, directUrl: result.url } : j));
+            const result = await resolveClientDownloadUrl(video.id, isAudio, reqHeight, (detail) => {
+              setDownloads((prev) => prev.map((j) => j.id === jobId ? { ...j, statusDetail: detail } : j));
+            });
+            if (!result || !result.url) throw new Error('CDN refused download');
+            const resolvedTitle = video.title && video.title !== 'Untitled' ? video.title : (result.title || video.id);
+            const finalName = buildCleanDownloadFilename(resolvedTitle, result.container.toLowerCase());
+            setDownloads((prev) => prev.map((j) => j.id === jobId ? {
+              ...j,
+              title: resolvedTitle,
+              qualityLabel: result.qualityLabel || format.label,
+              container: result.container,
+              status: 'completed',
+              statusDetail: `Ready (${result.source})`,
+              fileName: finalName,
+              directUrl: result.url,
+            } : j));
             const a = document.createElement('a');
-            a.href = result.url; a.download = finalName; a.rel = 'noopener noreferrer'; a.target = '_blank';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            a.href = result.url;
+            a.download = finalName;
+            a.rel = 'noopener noreferrer';
+            a.target = '_blank';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             showToast(`Download ready · ${finalName}`);
           } catch (err) {
             const msg = err instanceof Error ? err.message : 'Download failed';
-            setDownloads((prev) => prev.map((j) => (j.id === jobId ? { ...j, status: 'error', error: msg } : j)));
-            showToast('Download failed — try another quality');
+            setDownloads((prev) => prev.map((j) => (j.id === jobId ? { ...j, status: 'error', statusDetail: msg, error: msg } : j)));
+            showToast('Download mirror busy — try another quality');
           }
         }, [setDownloads, showToast]);
 
-        /* ---- Search submit ---- */
         const handleSearchSubmit = useCallback((q) => {
           const directId = extractYouTubeId(q);
           if (directId) {
@@ -4712,9 +4915,12 @@
                   onRetryTrack={retryMusicTrack}
                   radioStations={radioStations}
                   loadingRadio={loadingRadio}
-                  onSearchRadio={(q) => void loadRadioStations(q)}
+                  radioCountries={radioCountries}
+                  selectedCountry={selectedCountry}
+                  onSelectCountry={handleSelectCountry}
+                  onSearchRadio={(q, c) => void loadRadioStations(q, c)}
                   onSelectRadio={(station) => void playMusicTrack(radioStationToTrack(station), false)}
-                  onRefreshRadio={() => void loadRadioStations('')}
+                  onRefreshRadio={(c, q) => void loadRadioStations(q || '', c !== undefined ? c : selectedCountry)}
                   t={t}
                 />
               ) : activeTab === 'shorts' ? (
@@ -4725,7 +4931,6 @@
                   muted={shortsMuted}
                   setMuted={setShortsMuted}
                   onToggleLike={toggleLike}
-                  onToggleSubscribe={toggleSubscribe}
                   onDownloadShort={(v) => openDownloadModal(v)}
                   onRefresh={() => { const nextSeed = shortsSeed + 1; setShorts([]); setShortsSeed(nextSeed); void loadShorts(nextSeed); }}
                   onLoadMore={handleMoreShorts}
@@ -4778,7 +4983,9 @@
                       try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
                       if (hlsRef.current) { try { hlsRef.current.destroy(); } catch {} hlsRef.current = null; }
                       setMusicPlaying(false); setMusicTrack(null); setMusicSources([]);
-                      setMediaSessionPlaybackState('none');
+                      if ('mediaSession' in navigator) {
+                        try { navigator.mediaSession.playbackState = 'none'; } catch {}
+                      }
                       releaseWakeLock();
                     } else {
                       setActiveWatch(null); setWatchSources([]); setWatchOpen(false);
@@ -4847,7 +5054,6 @@
         </ErrorBoundary>
       );
     </script>
-
 
 <script>
 // Disable right-click
