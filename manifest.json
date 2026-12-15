@@ -1,0 +1,38 @@
+{
+  "name": "HEXTUBE",
+  "short_name": "HEXTube ",
+  "description": "Installable PWA storefront built with HEX Store.",
+  "start_url": "https://hexsleuth.github.io/HEXTube/",
+  "scope": "https://hexsleuth.github.io/",
+  "id": "https://hexsleuth.github.io/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "auto",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": [
+    "shopping",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
