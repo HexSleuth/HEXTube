@@ -1,6 +1,6 @@
 {
   "name": "HEXTUBE",
-  "short_name": "HEXTube ",
+  "short_name": "HEXStore ",
   "description": "Installable PWA storefront built with HEX Store.",
   "start_url": "https://hexsleuth.github.io/HEXTube/",
   "scope": "https://hexsleuth.github.io/",
