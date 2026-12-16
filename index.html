@@ -5,6 +5,238 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HEXTube — Liquid Glass YouTube & Music</title>
   <meta name="description" content="HEXTube — Liquid Glass YouTube & YouTube Music web player with ad-free playback, scrollable Shorts, synced lyrics, live radio, SponsorBlock, and HD video & audio downloads." />
+  <script>
+    /* ==================== EARLY DOCUMENT-START: VIDEO BACKGROUND PLAY FIX & ADBLOCK PLUS ==================== */
+    (function () {
+      'use strict';
+      var savedSettings = {};
+      try {
+        var raw = localStorage.getItem('hextube_settings_v8');
+        if (raw) savedSettings = JSON.parse(raw) || {};
+      } catch (e) {}
+
+      var bgFixEnabled = savedSettings.videoBackgroundPlayFix !== false;
+      var adblockEnabled = savedSettings.adblockPlusEnabled !== false;
+
+      window.__HEX_BG_FIX_ACTIVE__ = bgFixEnabled;
+      window.__HEX_ADBLOCK_ACTIVE__ = adblockEnabled;
+
+      /* 1. Video Background Play Fix (Couchy cross-browser Page Visibility + Activity Keep-Alive) */
+      try {
+        Object.defineProperties(document, {
+          hidden: {
+            configurable: true,
+            get: function () { return window.__HEX_BG_FIX_ACTIVE__ ? false : Boolean(document.webkitHidden); }
+          },
+          visibilityState: {
+            configurable: true,
+            get: function () { return window.__HEX_BG_FIX_ACTIVE__ ? 'visible' : (document.webkitVisibilityState || 'visible'); }
+          }
+        });
+      } catch (e) {}
+
+      window.addEventListener('visibilitychange', function (evt) {
+        if (window.__HEX_BG_FIX_ACTIVE__) {
+          evt.stopImmediatePropagation();
+        }
+      }, true);
+
+      document.addEventListener('visibilitychange', function (evt) {
+        if (window.__HEX_BG_FIX_ACTIVE__) {
+          evt.stopImmediatePropagation();
+        }
+      }, true);
+
+      window.addEventListener('fullscreenchange', function (evt) {
+        if (window.__HEX_BG_FIX_ACTIVE__ && /(?:^|.+\.)vimeo\.com/.test(window.location.hostname)) {
+          evt.stopImmediatePropagation();
+        }
+      }, true);
+
+      function sendKeyEvent(aEvent, aKey) {
+        try {
+          document.dispatchEvent(new KeyboardEvent(aEvent, {
+            bubbles: true,
+            cancelable: true,
+            keyCode: aKey,
+            which: aKey
+          }));
+        } catch (e) {}
+      }
+
+      function pressKey() {
+        if (!window.__HEX_BG_FIX_ACTIVE__) return;
+        sendKeyEvent('keydown', 18);
+        sendKeyEvent('keyup', 18);
+      }
+
+      function getRandomInt(aMin, aMax) {
+        var min = Math.ceil(aMin);
+        var max = Math.floor(aMax);
+        return Math.floor(Math.random() * (max - min)) + min;
+      }
+
+      (function activityLoop(aCallback, aDelay, aJitter) {
+        var jitter = getRandomInt(-aJitter / 2, aJitter / 2);
+        var delay = Math.max(aDelay + jitter, 0);
+        window.setTimeout(function () {
+          aCallback();
+          activityLoop(aCallback, aDelay, aJitter);
+        }, delay);
+      })(pressKey, 60 * 1000, 10 * 1000);
+
+      /* 2. Adblock Plus + Autoplay Preview Thumbnail & Channel Trailer Blocker */
+      var ADBLOCK_CSS = [
+        'ytd-ad-slot-renderer, ytd-banner-promo-renderer, ytd-in-feed-ad-layout-renderer,',
+        'ytd-statement-banner-renderer, ytd-display-ad-renderer, ytd-promoted-sparkles-web-renderer,',
+        'ytd-companion-slot-renderer, .video-ads, .ytp-ad-module, .ytp-ad-overlay-slot,',
+        '.ytp-ad-player-overlay, [id^="google_ads_"], [data-ad-slot], ins.adsbygoogle,',
+        'body:not([page-type="watch"]) ytd-moving-thumbnail-renderer,',
+        'body:not([page-type="watch"]) .ytd-moving-thumbnail-renderer,',
+        'ytd-thumbnail-overlay-loading-preview-renderer,',
+        '.ytd-thumbnail-overlay-loading-preview-renderer,',
+        'ytd-channel-video-player-renderer, #c4-player, ytd-player[context*="CHANNEL_TRAILER"],',
+        'div.ytThumbnailOverlayProgressBarHostProgressBar, ytd-thumbnail-overlay-progress-bar-view-model,',
+        'ytd-badge-supported-renderer[is-thumbnail-badge], ytd-thumbnail-overlay-now-playing-renderer {',
+        '  display: none !important; visibility: hidden !important; height: 0 !important; width: 0 !important; overflow: hidden !important; pointer-events: none !important;',
+        '}'
+      ].join('\n');
+
+      function syncAdblockStyle(enabled) {
+        var el = document.getElementById('hex-adblock-plus-styles');
+        if (enabled) {
+          if (!el) {
+            el = document.createElement('style');
+            el.id = 'hex-adblock-plus-styles';
+            el.textContent = ADBLOCK_CSS;
+            (document.head || document.documentElement).appendChild(el);
+          }
+        } else if (el && el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      }
+
+      syncAdblockStyle(adblockEnabled);
+
+      var processedImgs = new WeakSet();
+      var fsPause = false;
+      var fsTimer = null;
+
+      function pauseBlocking() {
+        fsPause = true;
+        if (fsTimer) clearTimeout(fsTimer);
+        fsTimer = setTimeout(function () { fsPause = false; }, 700);
+      }
+
+      document.addEventListener('fullscreenchange', pauseBlocking, true);
+      document.addEventListener('transitionstart', pauseBlocking, true);
+      document.addEventListener('transitionrun', pauseBlocking, true);
+
+      function isHexProtectedMedia(el) {
+        if (!el) return true;
+        if (el.closest('#root') && (el.classList.contains('yt-video-element') || el.closest('.yt-player-stage') || el.closest('.shorts-snap') || el.closest('aside[aria-label="Mini player"]') || el.closest('[role="dialog"]'))) {
+          return true;
+        }
+        return !!el.closest('ytd-reel-item-renderer, ytd-reel-player, [is-shorts], ytd-shorts-player');
+      }
+
+      function killUnwantedVideo(video) {
+        if (!video || video._killed || isHexProtectedMedia(video)) return;
+        try {
+          if (video.src && video.src.indexOf('blob:') === 0) URL.revokeObjectURL(video.src);
+          video.pause();
+          video.muted = true;
+          video.volume = 0;
+          video.currentTime = 0;
+          video.src = '';
+          video.removeAttribute('src');
+          video.load();
+        } catch (e) {}
+        video._killed = true;
+      }
+
+      function freezeGifElement(img) {
+        if (!img || processedImgs.has(img) || img.classList.contains('gif-safe')) return;
+        var src = img.src || '';
+        if (!/(\.gif|\/gif\/)/i.test(src)) return;
+        var rect = img.getBoundingClientRect();
+        if ((rect.width > 0 && rect.width <= 50 && rect.height <= 50) || rect.width >= 1000) return;
+        var draw = function () {
+          if (processedImgs.has(img)) return;
+          var w = img.naturalWidth || 0;
+          var h = img.naturalHeight || 0;
+          if (!w || !h) return;
+          try {
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+            canvas.width = w;
+            canvas.height = h;
+            ctx.drawImage(img, 0, 0, w, h);
+            var cs = getComputedStyle(img);
+            canvas.style.cssText = img.style.cssText;
+            canvas.style.width = cs.width;
+            canvas.style.height = cs.height;
+            canvas.style.objectFit = 'cover';
+            canvas.style.display = 'block';
+            canvas.style.borderRadius = cs.borderRadius;
+            canvas.className = img.className + ' ytf-processed';
+            canvas.alt = img.alt || '';
+            if (img.parentNode) {
+              img.parentNode.replaceChild(canvas, img);
+              processedImgs.add(img);
+            }
+          } catch (e) {}
+        };
+        if (!img.complete || img.naturalWidth === 0) {
+          img.addEventListener('load', draw, { once: true });
+        } else {
+          draw();
+        }
+      }
+
+      window.blockAll = function () {
+        if (!window.__HEX_ADBLOCK_ACTIVE__ || fsPause) return;
+        syncAdblockStyle(true);
+        document.querySelectorAll('img[src*="an_webp"], video[src*="an_webp"], img[src*="avif"], video[src*="avif"], img[src*="video-preview"], video[src*="video-preview"]').forEach(function (el) {
+          if (isHexProtectedMedia(el)) return;
+          if (el.tagName === 'IMG') {
+            el.src = el.src.replace(/an_webp\/[^&]*&/g, '').replace(/avif\/[^&]*&/g, '').replace(/video-preview\/[^&]*&/g, '');
+            el.srcset = '';
+          } else if (el.tagName === 'VIDEO') {
+            el.src = el.src.replace(/an_webp\/[^&]*&/g, '').replace(/avif\/[^&]*&/g, '').replace(/video-preview\/[^&]*&/g, '');
+            el.pause();
+            el.currentTime = 0;
+            el.removeAttribute('autoplay');
+          }
+        });
+        document.querySelectorAll('ytd-ad-slot-renderer, ytd-banner-promo-renderer, ytd-in-feed-ad-layout-renderer, ytd-display-ad-renderer, ytd-promoted-sparkles-web-renderer, ytd-channel-video-player-renderer, #c4-player, [id^="google_ads_"], ins.adsbygoogle').forEach(function (el) {
+          var vid = el.querySelector && el.querySelector('video');
+          if (vid) killUnwantedVideo(vid);
+          if (el.parentNode) el.parentNode.removeChild(el);
+        });
+        document.querySelectorAll('ytd-backstage-post-renderer img, ytd-post-renderer img, ytd-channel-about-renderer img, ytd-channel-home-renderer img, ytd-channel-header-renderer img').forEach(freezeGifElement);
+      };
+
+      window.__syncHexExtensionGuards = function (opts) {
+        if (opts && typeof opts.videoBackgroundPlayFix === 'boolean') {
+          window.__HEX_BG_FIX_ACTIVE__ = opts.videoBackgroundPlayFix;
+        }
+        if (opts && typeof opts.adblockPlusEnabled === 'boolean') {
+          window.__HEX_ADBLOCK_ACTIVE__ = opts.adblockPlusEnabled;
+          syncAdblockStyle(opts.adblockPlusEnabled);
+          if (opts.adblockPlusEnabled) window.blockAll();
+        }
+      };
+
+      var obs = new MutationObserver(function () {
+        if (window.__HEX_ADBLOCK_ACTIVE__) window.blockAll();
+      });
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      window.setInterval(function () {
+        if (window.__HEX_ADBLOCK_ACTIVE__) window.blockAll();
+      }, 600);
+    })();
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FELJHJJ66X"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -292,7 +524,7 @@
       ar: { nav_home: 'الرئيسية', nav_music: 'موسيقى', nav_shorts: 'شورتس', nav_library: 'المكتبة', nav_saved: 'المحفوظات', search_placeholder: 'ابحث في HEXTube أو الصق رابطاً...', clear: 'مسح', refresh: 'تحديث', load_more: 'تحميل المزيد من الفيديوهات', loading_more: 'جاري التحميل...', click_load_more_hint: 'اضغط لتحميل فيديوهات يوتيوب بلا حدود', cat_all: 'الكل', cat_today: 'اليوم', cat_videos: 'فيديوهات', cat_music: 'موسيقى', cat_gaming: 'ألعاب', cat_tech: 'تقنية', no_videos: 'لم يتم العثور على فيديوهات', no_videos_sub: 'جرّب عبارة بحث أخرى أو الصق رابط يوتيوب مباشرة.', back: 'رجوع', retry: 'إعادة المحاولة', open_youtube: 'فتح في يوتيوب', stream_unavailable: 'البث غير متاح', like: 'إعجاب', liked: 'معجب به', subscribe: 'اشتراك', subscribed: 'مشترك', download: 'تنزيل', save_audio: 'حفظ الصوت', open_in_music: 'فتح في الموسيقى', up_next: 'التالي', music_title: 'HEX موسيقى', music_sub: 'بث صوتي بدون إعلانات، كلمات متزامنة، وراديو مباشر', search_music: 'ابحث عن أغاني، فنانين...', show_lyrics: 'إظهار الكلمات', hide_lyrics: 'إخفاء الكلمات', lyrics: 'الكلمات', no_lyrics: 'لم يتم العثور على كلمات متزامنة', quick_picks: 'اختيارات سريعة ومسارات', load_more_tracks: 'تحميل المزيد من المقاطع', click_load_more_tracks_hint: 'اضغط لتحميل مقاطع يوتيوب بلا حدود', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...', all_countries: 'كل الدول', library_title: 'المكتبة', library_sub: 'سجل المشاهدة والفيديوهات المعجب بها والاشتراكات', clear_history: 'مسح السجل', tab_history: 'السجل', tab_liked: 'الإعجابات', tab_subscriptions: 'الاشتراكات', saved_title: 'التنزيلات', saved_sub: 'فيديوهات وصوتيات محفوظة للتشغيل دون اتصال', videos: 'فيديوهات', music: 'موسيقى', settings_title: 'الإعدادات', settings_sub: 'تشغيل بدون إعلانات، كلمات، راديو مباشر وتنزيلات HD', sec_customization: 'التخصيص', sec_language: 'اللغة', sec_notifications: 'الإشعارات', sec_player: 'المشغل والواجهة', sec_storage: 'البيانات والتخزين', sec_about: 'حول', appearance_title: 'المظهر والسمة', appearance_sub: '71 لوحة ألوان، ألوان مخصصة، كثافة الزجاج، نمط المشغل المصغر', language_title: 'اللغة', search_languages: 'ابحث عن اللغات...', languages_available: 'لغة متاحة · محفوظة محلياً', clear_searches: 'مسح عمليات البحث', developer: 'المطور', donate: 'تبرع', donate_sub: 'ادعم عبر رمز UPI QR أو تطبيق UPI', version: 'الإصدار', up_to_date: 'محدّث' },
       ja: { nav_home: 'ホーム', nav_music: 'ミュージック', nav_shorts: 'ショート', nav_library: 'ライブラリ', nav_saved: '保存済み', search_placeholder: 'HEXTubeを検索またはURLを貼り付け...', clear: 'クリア', refresh: '更新', load_more: 'さらに動画を読み込む', loading_more: '読み込み中...', click_load_more_hint: 'ボタンをタップしてYouTube動画を無制限に読み込む', cat_all: 'すべて', cat_today: '今日', cat_videos: '動画', cat_music: '音楽', cat_gaming: 'ゲーム', cat_tech: 'テック', no_videos: '動画が見つかりません', no_videos_sub: '別のキーワードで検索するかYouTubeのURLを貼り付けてください。', back: '戻る', retry: '再試行', open_youtube: 'YouTubeで開く', stream_unavailable: 'ストリームを利用できません', like: '高評価', liked: '高評価済み', subscribe: 'チャンネル登録', subscribed: '登録済み', download: 'ダウンロード', save_audio: '音声を保存', open_in_music: 'ミュージックで開く', up_next: '次の動画', music_title: 'HEX ミュージック', music_sub: '広告なしオーディオ、同期歌詞、ライブFMラジオ', search_music: '曲やアーティストを検索...', show_lyrics: '歌詞を表示', hide_lyrics: '歌詞を非表示', lyrics: '歌詞', no_lyrics: '同期歌詞が見つかりません', quick_picks: 'クイックピック＆トラック', load_more_tracks: 'さらに曲をロード', click_load_more_tracks_hint: 'ボタンをタップしてYouTubeトラックを無制限に読み込む', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...', all_countries: 'すべての国', library_title: 'ライブラリ', library_sub: '再生履歴、高評価した動画、登録チャンネル', clear_history: '履歴を消去', tab_history: '履歴', tab_liked: '高評価', tab_subscriptions: '登録チャンネル', saved_title: 'ダウンロード', saved_sub: 'オフライン再生用に保存された動画とオーディオ', videos: '動画', music: '音楽', settings_title: '設定', settings_sub: '広告なし再生、同期歌詞、ライブラジオ、HDダウンロード', sec_customization: 'カスタマイズ', sec_language: '言語', sec_notifications: '通知', sec_player: 'プレーヤーとインターフェース', sec_storage: 'データとストレージ', sec_about: '情報', appearance_title: '外観とテーマ', appearance_sub: '71のカラーパレット、カスタムカラー、ガラス効果、ミニプレーヤー', language_title: '言語', search_languages: '言語を検索...', languages_available: '言語が利用可能 · ローカル保存', clear_searches: '検索履歴を消去', developer: '開発者', donate: '寄付', donate_sub: 'UPI QRまたはUPIアプリで支援', version: 'バージョン', up_to_date: '最新' },
       ko: { nav_home: '홈', nav_music: '음악', nav_shorts: '쇼츠', nav_library: '보관함', nav_saved: '저장됨', search_placeholder: 'HEXTube 검색 또는 URL 붙여넣기...', clear: '지우기', refresh: '새로고침', load_more: '동영상 더 불러오기', loading_more: '불러오는 중...', click_load_more_hint: '버튼을 눌러 무제한 YouTube 동영상 불러오기', cat_all: '전체', cat_today: '오늘', cat_videos: '동영상', cat_music: '음악', cat_gaming: '게임', cat_tech: '테크', no_videos: '동영상을 찾을 수 없습니다', no_videos_sub: '다른 검색어를 입력하거나 YouTube 링크를 붙여넣어 보세요.', back: '뒤로', retry: '다시 시도', open_youtube: 'YouTube에서 열기', stream_unavailable: '스트림을 사용할 수 없음', like: '좋아요', liked: '좋아요 표시됨', subscribe: '구독', subscribed: '구독 중', download: '다운로드', save_audio: '오디오 저장', open_in_music: '음악에서 열기', up_next: '다음 동영상', music_title: 'HEX 음악', music_sub: '광고 없는 오디오 스트리밍, 동기화 가사, 라이브 라디오', search_music: '노래, 아티스트 검색...', show_lyrics: '가사 보기', hide_lyrics: '가사 숨기기', lyrics: '가사', no_lyrics: '동기화 가사를 찾을 수 없습니다', quick_picks: '빠른 선곡 및 트랙', load_more_tracks: '트랙 더 불러오기', click_load_more_tracks_hint: '버튼을 눌러 무제한 YouTube 트랙 불러오기', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...', all_countries: '모든 국가', library_title: '보관함', library_sub: '시청 기록, 좋아요한 동영상, 구독 채널', clear_history: '기록 지우기', tab_history: '기록', tab_liked: '좋아요', tab_subscriptions: '구독', saved_title: '다운로드', saved_sub: '오프라인 재생용으로 저장된 동영상 및 오디오', videos: '동영상', music: '음악', settings_title: '설정', settings_sub: '광고 없는 재생, 동기화 가사, 라이브 라디오 및 HD 다운로드', sec_customization: '사용자 지정', sec_language: '언어', sec_notifications: '알림', sec_player: '플레이어 및 인터페이스', sec_storage: '데이터 및 저장소', sec_about: '정보', appearance_title: '외관 및 테마', appearance_sub: '71개 색상 팔레트, 사용자 지정 색상, 유리 강도, 미니 플레이어', language_title: '언어', search_languages: '언어 검색...', languages_available: '개 언어 사용 가능 · 로컬 저장', clear_searches: '검색 기록 지우기', developer: '개발자', donate: '후원', donate_sub: 'UPI QR 또는 UPI 앱으로 후원하기', version: '버전', up_to_date: '최신 버전' },
-      pt: { nav_home: 'Início', nav_music: 'Música', nav_shorts: 'Shorts', nav_library: 'Biblioteca', nav_saved: 'Salvos', search_placeholder: 'Pesquisar no HEXTube ou colar URL...', clear: 'Limpar', refresh: 'Atualizar', load_more: 'Carregar mais vídeos', loading_more: 'Carregando...', click_load_more_hint: 'Toque no botão para carregar vídeos ilimitados do YouTube', cat_all: 'Tudo', cat_today: 'Hoje', cat_videos: 'Vídeos', cat_music: 'Música', cat_gaming: 'Jogos', cat_tech: 'Tech', no_videos: 'Nenhum vídeo encontrado', no_videos_sub: 'Tente outra busca ou cole um link do YouTube.', back: 'Voltar', retry: 'Tentar novamente', open_youtube: 'Abrir no YouTube', stream_unavailable: 'Transmissão indisponível', like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', save_audio: 'Salvar áudio', open_in_music: 'Abrir na Música', up_next: 'A seguir', music_title: 'HEX Música', music_sub: 'Áudio sem anúncios, letras sincronizadas e rádio ao vivo', search_music: 'Buscar músicas, artistas...', show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'Nenhuma letra sincronizada encontrada', quick_picks: 'Escolhas rápidas e faixas', load_more_tracks: 'Carregar mais faixas', click_load_more_tracks_hint: 'Toque no botão para carregar faixas ilimitadas do YouTube', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países', library_title: 'Biblioteca', library_sub: 'Histórico, vídeos curtidos e inscrições', clear_history: 'Limpar histórico', tab_history: 'Histórico', tab_liked: 'Curtidos', tab_subscriptions: 'Inscrições', saved_title: 'Downloads', saved_sub: 'Vídeos e áudios salvos para ouvir offline', videos: 'Vídeos', music: 'Música', settings_title: 'Configurações', settings_sub: 'Sem anúncios, letras sincronizadas, rádio ao vivo e downloads HD', sec_customization: 'Personalização', sec_language: 'Idioma', sec_notifications: 'Notificaciones', sec_player: 'Player e Interface', sec_storage: 'Dados e armazenamento', sec_about: 'Sobre', appearance_title: 'Aparência e tema', appearance_sub: '71 paletas, cores personalizadas, intensidade do vidro e mini player', language_title: 'Idioma', search_languages: 'Buscar idiomas...', languages_available: 'idiomas disponíveis · salvo localmente', clear_searches: 'Limpar buscas', developer: 'Desenvolvedor', donate: 'Doar', donate_sub: 'Apoie via QR UPI ou aplicativo UPI', version: 'Versão', up_to_date: 'Atualizado' },
+      pt: { nav_home: 'Início', nav_music: 'Música', nav_shorts: 'Shorts', nav_library: 'Biblioteca', nav_saved: 'Salvos', search_placeholder: 'Pesquisar no HEXTube ou colar URL...', clear: 'Limpar', refresh: 'Atualizar', load_more: 'Carregar mais vídeos', loading_more: 'Carregando...', click_load_more_hint: 'Toque no botão para carregar vídeos ilimitados do YouTube', cat_all: 'Tudo', cat_today: 'Hoje', cat_videos: 'Vídeos', cat_music: 'Música', cat_gaming: 'Jogos', cat_tech: 'Tech', no_videos: 'Nenhum vídeo encontrado', no_videos_sub: 'Tente outra busca ou cole um link do YouTube.', back: 'Voltar', retry: 'Tentar novamente', open_youtube: 'Abrir no YouTube', stream_unavailable: 'Transmissão indisponível', like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', save_audio: 'Salvar áudio', open_in_music: 'Abrir na Música', up_next: 'A seguir', music_title: 'HEX Música', music_sub: 'Áudio sem anúncios, letras sincronizadas e rádio ao vivo', search_music: 'Buscar músicas, artistas...', show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'Nenhuma letra sincronizada encontrada', quick_picks: 'Escolhas rápidas e faixas', load_more_tracks: 'Carregar mais faixas', click_load_more_tracks_hint: 'Toque no botão para carregar faixas ilimitadas do YouTube', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países', library_title: 'Biblioteca', library_sub: 'Histórico, vídeos curtidos e inscrições', clear_history: 'Limpar histórico', tab_history: 'Histórico', tab_liked: 'Curtidos', tab_subscriptions: 'Inscrições', saved_title: 'Downloads', saved_sub: 'Vídeos e áudios salvos para ouvir offline', videos: 'Vídeos', music: 'Música', settings_title: 'Configurações', settings_sub: 'Sem anúncios, letras sincronizadas, rádio ao vivo e downloads HD', sec_customization: 'Personalização', sec_language: 'Idioma', sec_notifications: 'Notificações', sec_player: 'Player e Interface', sec_storage: 'Dados e armazenamento', sec_about: 'Sobre', appearance_title: 'Aparência e tema', appearance_sub: '71 paletas, cores personalizadas, intensidade do vidro e mini player', language_title: 'Idioma', search_languages: 'Buscar idiomas...', languages_available: 'idiomas disponíveis · salvo localmente', clear_searches: 'Limpar buscas', developer: 'Desenvolvedor', donate: 'Doar', donate_sub: 'Apoie via QR UPI ou aplicativo UPI', version: 'Versão', up_to_date: 'Atualizado' },
       ru: { nav_home: 'Главная', nav_music: 'Музыка', nav_shorts: 'Шортс', nav_library: 'Библиотека', nav_saved: 'Сохранённые', search_placeholder: 'Поиск в HEXTube или вставьте URL...', clear: 'Очистить', refresh: 'Обновить', load_more: 'Загрузить ещё видео', loading_more: 'Загрузка...', click_load_more_hint: 'Нажмите кнопку для загрузки безлимитных видео с YouTube', cat_all: 'Все', cat_today: 'Сегодня', cat_videos: 'Видео', cat_music: 'Музыка', cat_gaming: 'Игры', cat_tech: 'Техно', no_videos: 'Видео не найдены', no_videos_sub: 'Попробуйте другой запрос или вставьте ссылку на YouTube.', back: 'Назад', retry: 'Повтор', open_youtube: 'Открыть на YouTube', stream_unavailable: 'Поток недоступен', like: 'Нравится', liked: 'Понравилось', subscribe: 'Подписаться', subscribed: 'Вы подписаны', download: 'Скачать', save_audio: 'Сохранить аудио', open_in_music: 'Открыть в Музыке', up_next: 'Далее', music_title: 'HEX Музыка', music_sub: 'Аудио без рекламы, синхронный текст и радио онлайн', search_music: 'Поиск песен, исполнителей...', show_lyrics: 'Показать текст', hide_lyrics: 'Скрыть текст', lyrics: 'ТЕКСТ', no_lyrics: 'Синхронизированный текст не найден', quick_picks: 'Быстрый выбор и треки', load_more_tracks: 'Загрузить ещё треки', click_load_more_tracks_hint: 'Нажмите кнопку для загрузки безлимитных треков с YouTube', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...', all_countries: 'Все страны', library_title: 'Библиотека', library_sub: 'История просмотра, понравившиеся видео и подписки', clear_history: 'Очистить историю', tab_history: 'История', tab_liked: 'Понравившиеся', tab_subscriptions: 'Подписки', saved_title: 'Загрузки', saved_sub: 'Видео и аудио, сохранённые для офлайн-просмотра', videos: 'Видео', music: 'Музыка', settings_title: 'Настройки', settings_sub: 'Без рекламы, тексты песен, радио и HD-загрузки', sec_customization: 'Оформление', sec_language: 'Язык', sec_notifications: 'Уведомления', sec_player: 'Плеер и интерфейс', sec_storage: 'Данные и память', sec_about: 'О программе', appearance_title: 'Внешний вид и тема', appearance_sub: '71 палитра, свои цвета, глубина стекла, стиль мини-плеера', language_title: 'Язык', search_languages: 'Поиск языков...', languages_available: 'языков доступно · хранится локально', clear_searches: 'Очистить поиск', developer: 'Разработчик', donate: 'Поддержать', donate_sub: 'Поддержка через UPI-QR или приложение UPI', version: 'Версия', up_to_date: 'Актуально' }
     };
 
@@ -478,68 +710,18 @@
       notificationsEnabled: true,
     };
 
-    /* ==================== VIDEO BACKGROUND PLAY FIX & ADBLOCK PLUS ENGINE ==================== */
-    const ADBLOCK_PLUS_SELECTORS = [
-      'ytd-ad-slot-renderer',
-      'ytd-banner-promo-renderer',
-      'ytd-in-feed-ad-layout-renderer',
-      'ytd-statement-banner-renderer',
-      'ytd-display-ad-renderer',
-      'ytd-promoted-sparkles-web-renderer',
-      'ytd-companion-slot-renderer',
-      '.video-ads',
-      '.ytp-ad-module',
-      '.ytp-ad-overlay-slot',
-      '.ytp-ad-player-overlay',
-      '[id^="google_ads_"]',
-      '[data-ad-slot]',
-      'ins.adsbygoogle',
-    ];
-
-    let visibilityGuardListener = null;
+    /* ==================== VIDEO BACKGROUND PLAY FIX & ADBLOCK PLUS REACT BRIDGE ==================== */
     let userPausedIntent = false;
 
     function applyVideoBackgroundPlayFix(enabled) {
-      if (enabled) {
-        try {
-          Object.defineProperties(document, {
-            hidden: { configurable: true, get: () => false },
-            visibilityState: { configurable: true, get: () => 'visible' },
-          });
-        } catch {}
-        if (!visibilityGuardListener) {
-          visibilityGuardListener = (evt) => {
-            try { evt.stopImmediatePropagation(); } catch {}
-          };
-          window.addEventListener('visibilitychange', visibilityGuardListener, true);
-          document.addEventListener('visibilitychange', visibilityGuardListener, true);
-        }
-      } else if (visibilityGuardListener) {
-        try {
-          window.removeEventListener('visibilitychange', visibilityGuardListener, true);
-          document.removeEventListener('visibilitychange', visibilityGuardListener, true);
-        } catch {}
-        visibilityGuardListener = null;
+      if (typeof window.__syncHexExtensionGuards === 'function') {
+        window.__syncHexExtensionGuards({ videoBackgroundPlayFix: Boolean(enabled) });
       }
     }
 
     function applyAdblockPlusFilter(enabled) {
-      const styleId = 'hex-adblock-plus-styles';
-      let styleEl = document.getElementById(styleId);
-      if (enabled) {
-        if (!styleEl) {
-          styleEl = document.createElement('style');
-          styleEl.id = styleId;
-          styleEl.textContent = `${ADBLOCK_PLUS_SELECTORS.join(', ')} { display: none !important; visibility: hidden !important; pointer-events: none !important; }`;
-          document.head.appendChild(styleEl);
-        }
-        try {
-          document.querySelectorAll(ADBLOCK_PLUS_SELECTORS.join(',')).forEach((el) => {
-            if (el && el.parentNode) el.remove();
-          });
-        } catch {}
-      } else if (styleEl && styleEl.parentNode) {
-        styleEl.remove();
+      if (typeof window.__syncHexExtensionGuards === 'function') {
+        window.__syncHexExtensionGuards({ adblockPlusEnabled: Boolean(enabled) });
       }
     }
 
@@ -2444,6 +2626,10 @@
                     onProgress({ playing: true, currentTime: ev.target.getCurrentTime?.() || 0, duration: ev.target.getDuration?.() || durTime || 0 });
                   } else if (ev.data === 2) {
                     setIsPlayingLocal(false);
+                    if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
+                      setTimeout(() => { if (!userPausedIntent) ev.target.playVideo?.(); }, 150);
+                      return;
+                    }
                     mediaHandlersRef.isPlaying = false;
                     if ('mediaSession' in navigator) {
                       try { navigator.mediaSession.playbackState = 'paused'; } catch {}
@@ -2643,7 +2829,7 @@
         };
         const onPause = () => {
           setIsPlayingLocal(false);
-          if (settingsRef.current.videoBackgroundPlayFix && !userPausedIntent && document.hidden) {
+          if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
             setTimeout(() => {
               if (!userPausedIntent && el.paused) el.play().catch(() => {});
             }, 120);
@@ -3978,13 +4164,13 @@
                 <div className="space-y-4 border-t border-[var(--ytx-border)] pt-4">
                   <ToggleRow
                     label="Video Background Play Fix"
-                    description="Prevents videos from pausing on tab switch or visibility change; compatible with Tampermonkey/Violentmonkey across Chrome, Firefox, Edge, Opera & Safari"
+                    description="Prevents YouTube & Vimeo videos from pausing when minimizing or switching tabs (Page Visibility spoof + activity loop; Chrome, Firefox, Edge, Opera & Safari)"
                     checked={settings.videoBackgroundPlayFix !== false}
                     onChange={(v) => onUpdateSettings({ videoBackgroundPlayFix: v })}
                   />
                   <ToggleRow
                     label="Adblock Plus"
-                    description="Blocks YouTube video ad slots, banners, and third-party tracking elements; customizable filter rules across Chrome, Firefox, Edge, Opera & Safari"
+                    description="Blocks YouTube video ads, banners, third-party trackers, autoplay hover thumbnail previews (WebP/video) & channel trailers"
                     checked={settings.adblockPlusEnabled !== false}
                     onChange={(v) => onUpdateSettings({ adblockPlusEnabled: v })}
                   />
@@ -4349,10 +4535,15 @@
                 onStateChange: (ev) => {
                   if (!alive) return;
                   if (ev.data === 1) {
+                    userPausedIntent = false;
                     mediaHandlersRef.isPlaying = true;
                     updateMediaSession({ ...video, name: video.title, tags: video.channel });
                     onVideoStateSync?.({ playing: true, currentTime: ev.target.getCurrentTime?.() || currentTime, duration: ev.target.getDuration?.() || duration || 0 });
                   } else if (ev.data === 2) {
+                    if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
+                      setTimeout(() => { if (!userPausedIntent) ev.target.playVideo?.(); }, 150);
+                      return;
+                    }
                     mediaHandlersRef.isPlaying = false;
                     onVideoStateSync?.({ playing: false, currentTime: ev.target.getCurrentTime?.() || currentTime, duration: ev.target.getDuration?.() || duration || 0 });
                   }
@@ -4414,6 +4605,12 @@
                     autoPlay={isPlaying}
                     muted={mutedMini}
                     onError={() => setUseYtMiniFallback(true)}
+                    onPause={(e) => {
+                      const el = e.currentTarget;
+                      if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
+                        setTimeout(() => { if (!userPausedIntent && el.paused) el.play().catch(() => {}); }, 120);
+                      }
+                    }}
                     onTimeUpdate={(e) => {
                       const el = e.currentTarget;
                       syncMediaPositionState(el.currentTime || 0, el.duration || 0, el.playbackRate || 1);
@@ -4641,20 +4838,33 @@
       }, [musicPlaying, activeWatch, watchProgress.playing]);
 
       useEffect(() => {
-        const onVis = () => {
+        const onBlurOrVis = () => {
           const anyPlaying = Boolean(musicPlaying || (activeWatch && watchProgress.playing));
-          if (!document.hidden && anyPlaying) {
+          if (anyPlaying) {
             armChromeMediaSessionPulse();
             if (!wakeLockActive) void requestWakeLock();
             const activeMedia = musicTrackRef.current || activeWatchRef.current;
             if (activeMedia) updateMediaSession({ ...activeMedia, name: activeMedia.title || activeMedia.name, tags: activeMedia.channel });
           }
-          if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && musicTrackRef.current && musicEngineRef.current === 'audio' && audioRef.current && audioRef.current.paused) {
-            audioRef.current.play().then(() => setMusicPlaying(true)).catch(() => {});
+          if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent) {
+            if (musicTrackRef.current && musicEngineRef.current === 'audio' && audioRef.current && audioRef.current.paused) {
+              audioRef.current.play().then(() => setMusicPlaying(true)).catch(() => {});
+            }
+            if (musicTrackRef.current && musicEngineRef.current === 'yt' && ytPlayerRef.current) {
+              try { if (ytPlayerRef.current.getPlayerState?.() !== 1) ytPlayerRef.current.playVideo?.(); } catch {}
+            }
+            const vidEl = document.querySelector('video.yt-video-element');
+            if (vidEl && vidEl.paused) {
+              vidEl.play().catch(() => {});
+            }
           }
         };
-        document.addEventListener('visibilitychange', onVis);
-        return () => document.removeEventListener('visibilitychange', onVis);
+        window.addEventListener('blur', onBlurOrVis);
+        document.addEventListener('visibilitychange', onBlurOrVis);
+        return () => {
+          window.removeEventListener('blur', onBlurOrVis);
+          document.removeEventListener('visibilitychange', onBlurOrVis);
+        };
       }, [musicPlaying, activeWatch, watchProgress.playing]);
 
       useEffect(() => {
@@ -4978,7 +5188,7 @@
                   if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'playing'; } catch {} }
                 } else if (ev.data === 2) {
                   setMusicPlaying(false);
-                  if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && document.hidden) {
+                  if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
                     setTimeout(() => { if (!userPausedIntent) ev.target.playVideo?.(); }, 150);
                     return;
                   }
@@ -5306,7 +5516,7 @@
         };
         const onPause = () => {
           if (musicEngineRef.current === 'audio') setMusicPlaying(false);
-          if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && document.hidden) {
+          if (window.__HEX_BG_FIX_ACTIVE__ && !userPausedIntent) {
             setTimeout(() => { if (!userPausedIntent && el.paused) el.play().then(() => setMusicPlaying(true)).catch(() => {}); }, 120);
             return;
           }
@@ -6329,5 +6539,6 @@ if (document.addEventListener) {
     });
 }
 </script>
+
 </body>
 </html>
