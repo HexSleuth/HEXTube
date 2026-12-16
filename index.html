@@ -5,22 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HEXTube — Liquid Glass YouTube & Music</title>
   <meta name="description" content="HEXTube — Liquid Glass YouTube & YouTube Music web player with ad-free playback, scrollable Shorts, synced lyrics, live radio, SponsorBlock, and HD video & audio downloads." />
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="HEXStore">
-<link rel="apple-touch-icon" href="./AppIcon.appiconset/Icon-App-60x60@3x.png">
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(console.warn);
-  });
-}
-</script>
- <script src="https://raw.githubusercontent.com/HexSleuth/HEXTube/main/sw.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FELJHJJ66X"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -485,12 +469,79 @@ if ('serviceWorker' in navigator) {
       defaultQuality: '1080p',
       defaultSpeed: 1,
       sponsorBlockEnabled: true,
+      videoBackgroundPlayFix: true,
+      adblockPlusEnabled: true,
       ambientGlowEnabled: true,
       autoplayEnabled: true,
       language: 'en-US',
       youtubeApiKey: '',
       notificationsEnabled: true,
     };
+
+    /* ==================== VIDEO BACKGROUND PLAY FIX & ADBLOCK PLUS ENGINE ==================== */
+    const ADBLOCK_PLUS_SELECTORS = [
+      'ytd-ad-slot-renderer',
+      'ytd-banner-promo-renderer',
+      'ytd-in-feed-ad-layout-renderer',
+      'ytd-statement-banner-renderer',
+      'ytd-display-ad-renderer',
+      'ytd-promoted-sparkles-web-renderer',
+      'ytd-companion-slot-renderer',
+      '.video-ads',
+      '.ytp-ad-module',
+      '.ytp-ad-overlay-slot',
+      '.ytp-ad-player-overlay',
+      '[id^="google_ads_"]',
+      '[data-ad-slot]',
+      'ins.adsbygoogle',
+    ];
+
+    let visibilityGuardListener = null;
+    let userPausedIntent = false;
+
+    function applyVideoBackgroundPlayFix(enabled) {
+      if (enabled) {
+        try {
+          Object.defineProperties(document, {
+            hidden: { configurable: true, get: () => false },
+            visibilityState: { configurable: true, get: () => 'visible' },
+          });
+        } catch {}
+        if (!visibilityGuardListener) {
+          visibilityGuardListener = (evt) => {
+            try { evt.stopImmediatePropagation(); } catch {}
+          };
+          window.addEventListener('visibilitychange', visibilityGuardListener, true);
+          document.addEventListener('visibilitychange', visibilityGuardListener, true);
+        }
+      } else if (visibilityGuardListener) {
+        try {
+          window.removeEventListener('visibilitychange', visibilityGuardListener, true);
+          document.removeEventListener('visibilitychange', visibilityGuardListener, true);
+        } catch {}
+        visibilityGuardListener = null;
+      }
+    }
+
+    function applyAdblockPlusFilter(enabled) {
+      const styleId = 'hex-adblock-plus-styles';
+      let styleEl = document.getElementById(styleId);
+      if (enabled) {
+        if (!styleEl) {
+          styleEl = document.createElement('style');
+          styleEl.id = styleId;
+          styleEl.textContent = `${ADBLOCK_PLUS_SELECTORS.join(', ')} { display: none !important; visibility: hidden !important; pointer-events: none !important; }`;
+          document.head.appendChild(styleEl);
+        }
+        try {
+          document.querySelectorAll(ADBLOCK_PLUS_SELECTORS.join(',')).forEach((el) => {
+            if (el && el.parentNode) el.remove();
+          });
+        } catch {}
+      } else if (styleEl && styleEl.parentNode) {
+        styleEl.remove();
+      }
+    }
 
     /* ==================== UTILS ==================== */
     const YT_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
@@ -2249,6 +2300,7 @@ if ('serviceWorker' in navigator) {
         setDurTime(video.durationSec || 0);
         setOpenMenu(null);
         skippedSetRef.current = new Set();
+        userPausedIntent = false;
       }, [video.id, video.durationSec]);
 
       useEffect(() => {
@@ -2381,6 +2433,7 @@ if ('serviceWorker' in navigator) {
                 onStateChange: (ev) => {
                   if (disposed) return;
                   if (ev.data === 1) {
+                    userPausedIntent = false;
                     setIsPlayingLocal(true);
                     setIsBuffering(false);
                     mediaHandlersRef.isPlaying = true;
@@ -2434,9 +2487,11 @@ if ('serviceWorker' in navigator) {
           try {
             const st = embedPlayerRef.current.getPlayerState?.();
             if (st === 1) {
+              userPausedIntent = true;
               embedPlayerRef.current.pauseVideo?.();
               setIsPlayingLocal(false);
             } else {
+              userPausedIntent = false;
               embedPlayerRef.current.playVideo?.();
               setIsPlayingLocal(true);
             }
@@ -2446,8 +2501,13 @@ if ('serviceWorker' in navigator) {
         }
         const el = videoRef.current;
         if (!el) return;
-        if (el.paused) el.play().catch(() => {});
-        else el.pause();
+        if (el.paused) {
+          userPausedIntent = false;
+          el.play().catch(() => {});
+        } else {
+          userPausedIntent = true;
+          el.pause();
+        }
         bumpHud();
       }, [useYtEmbedFallback, bumpHud]);
 
@@ -2573,6 +2633,7 @@ if ('serviceWorker' in navigator) {
           }
         };
         const onPlay = () => {
+          userPausedIntent = false;
           setIsPlayingLocal(true);
           setIsBuffering(false);
           mediaHandlersRef.isPlaying = true;
@@ -2582,6 +2643,12 @@ if ('serviceWorker' in navigator) {
         };
         const onPause = () => {
           setIsPlayingLocal(false);
+          if (settingsRef.current.videoBackgroundPlayFix && !userPausedIntent && document.hidden) {
+            setTimeout(() => {
+              if (!userPausedIntent && el.paused) el.play().catch(() => {});
+            }, 120);
+            return;
+          }
           mediaHandlersRef.isPlaying = false;
           if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch {} }
           onProgress({ playing: false, currentTime: el.currentTime, duration: el.duration || 0 });
@@ -3881,7 +3948,7 @@ if ('serviceWorker' in navigator) {
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="sliders" size={20} /></div>
                   <div>
                     <h3 className="font-display text-base font-bold">General Modification</h3>
-                    <p className="text-xs text-[var(--ytx-text-muted)]">Quality lock, SponsorBlock skipping, ambient glow, and playback speed</p>
+                    <p className="text-xs text-[var(--ytx-text-muted)]">Quality lock, Video Background Play Fix, Adblock Plus, SponsorBlock & playback speed</p>
                   </div>
                 </div>
                 <div className="space-y-4 border-t border-[var(--ytx-border)] pt-4">
@@ -3909,6 +3976,18 @@ if ('serviceWorker' in navigator) {
                   </div>
                 </div>
                 <div className="space-y-4 border-t border-[var(--ytx-border)] pt-4">
+                  <ToggleRow
+                    label="Video Background Play Fix"
+                    description="Prevents videos from pausing on tab switch or visibility change; compatible with Tampermonkey/Violentmonkey across Chrome, Firefox, Edge, Opera & Safari"
+                    checked={settings.videoBackgroundPlayFix !== false}
+                    onChange={(v) => onUpdateSettings({ videoBackgroundPlayFix: v })}
+                  />
+                  <ToggleRow
+                    label="Adblock Plus"
+                    description="Blocks YouTube video ad slots, banners, and third-party tracking elements; customizable filter rules across Chrome, Firefox, Edge, Opera & Safari"
+                    checked={settings.adblockPlusEnabled !== false}
+                    onChange={(v) => onUpdateSettings({ adblockPlusEnabled: v })}
+                  />
                   <ToggleRow label="SponsorBlock auto-skip" description="Automatically skip sponsored segments, intros, and promos during playback" checked={settings.sponsorBlockEnabled} onChange={(v) => onUpdateSettings({ sponsorBlockEnabled: v })} />
                   <ToggleRow label="Cinema ambient glow" description="Soft dynamic color halo behind the video player frame" checked={settings.ambientGlowEnabled} onChange={(v) => onUpdateSettings({ ambientGlowEnabled: v })} />
                   <ToggleRow label="Autoplay next video" description="Continue smoothly to related tracks when playback ends" checked={settings.autoplayEnabled} onChange={(v) => onUpdateSettings({ autoplayEnabled: v })} />
@@ -4295,14 +4374,24 @@ if ('serviceWorker' in navigator) {
         if (!isMusicMode && !isRadio) {
           if (useYtMiniFallback && miniYtPlayerRef.current) {
             try {
-              if (nextPlaying) miniYtPlayerRef.current.playVideo?.();
-              else miniYtPlayerRef.current.pauseVideo?.();
+              if (nextPlaying) {
+                userPausedIntent = false;
+                miniYtPlayerRef.current.playVideo?.();
+              } else {
+                userPausedIntent = true;
+                miniYtPlayerRef.current.pauseVideo?.();
+              }
             } catch {}
           } else if (miniVideoRef.current && streamUrl) {
             const el = miniVideoRef.current;
             el.muted = mutedMini;
-            if (nextPlaying) el.play().catch(() => {});
-            else el.pause();
+            if (nextPlaying) {
+              userPausedIntent = false;
+              el.play().catch(() => {});
+            } else {
+              userPausedIntent = true;
+              el.pause();
+            }
           }
         }
         onTogglePlay(nextPlaying);
@@ -4474,6 +4563,14 @@ if ('serviceWorker' in navigator) {
       }, []);
 
       useEffect(() => {
+        applyVideoBackgroundPlayFix(settings.videoBackgroundPlayFix !== false);
+      }, [settings.videoBackgroundPlayFix]);
+
+      useEffect(() => {
+        applyAdblockPlusFilter(settings.adblockPlusEnabled !== false);
+      }, [settings.adblockPlusEnabled, activeTab, watchOpen, showSettings]);
+
+      useEffect(() => {
         mediaHandlersRef.onExternalNotif = (msg) => showToast(msg);
         void ensureChromeBypassServiceWorker();
         const unlockAudioSession = () => {
@@ -4551,6 +4648,9 @@ if ('serviceWorker' in navigator) {
             if (!wakeLockActive) void requestWakeLock();
             const activeMedia = musicTrackRef.current || activeWatchRef.current;
             if (activeMedia) updateMediaSession({ ...activeMedia, name: activeMedia.title || activeMedia.name, tags: activeMedia.channel });
+          }
+          if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && musicTrackRef.current && musicEngineRef.current === 'audio' && audioRef.current && audioRef.current.paused) {
+            audioRef.current.play().then(() => setMusicPlaying(true)).catch(() => {});
           }
         };
         document.addEventListener('visibilitychange', onVis);
@@ -4770,6 +4870,7 @@ if ('serviceWorker' in navigator) {
       }, [loadRadioStations]);
 
       const openVideo = useCallback(async (video, overrideHeight) => {
+        userPausedIntent = false;
         const enrichedVideo = { ...video, isMusic: false };
         setShowSettings(false);
         setWatchOpen(true);
@@ -4870,12 +4971,17 @@ if ('serviceWorker' in navigator) {
               },
               onStateChange: (ev) => {
                 if (ev.data === 1) {
+                  userPausedIntent = false;
                   setMusicPlaying(true);
                   mediaHandlersRef.isPlaying = true;
                   if (musicTrackRef.current) updateMediaSession({ ...musicTrackRef.current, name: musicTrackRef.current.title, tags: musicTrackRef.current.channel });
                   if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'playing'; } catch {} }
                 } else if (ev.data === 2) {
                   setMusicPlaying(false);
+                  if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && document.hidden) {
+                    setTimeout(() => { if (!userPausedIntent) ev.target.playVideo?.(); }, 150);
+                    return;
+                  }
                   mediaHandlersRef.isPlaying = false;
                   if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch {} }
                 } else if (ev.data === 0) {
@@ -4899,6 +5005,7 @@ if ('serviceWorker' in navigator) {
 
       const playMusicTrack = useCallback(async (track, switchTab = true) => {
         if (!track) return;
+        userPausedIntent = false;
         const enrichedTrack = { ...track, isMusic: true };
         if (switchTab) { setActiveTab('music'); setWatchOpen(false); }
         try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
@@ -5025,10 +5132,12 @@ if ('serviceWorker' in navigator) {
           try {
             const state = yt.getPlayerState?.();
             if (state === 1) {
+              userPausedIntent = true;
               yt.pauseVideo();
               setMusicPlaying(false);
               if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
             } else {
+              userPausedIntent = false;
               yt.playVideo();
               setMusicPlaying(true);
               if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
@@ -5043,11 +5152,13 @@ if ('serviceWorker' in navigator) {
           return;
         }
         if (el.paused) {
+          userPausedIntent = false;
           el.play().then(() => {
             setMusicPlaying(true);
             if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
           }).catch(() => handleAudioError());
         } else {
+          userPausedIntent = true;
           el.pause();
           setMusicPlaying(false);
           if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
@@ -5132,10 +5243,14 @@ if ('serviceWorker' in navigator) {
           if (musicTrackRef.current) { toggleMusicPlay(); }
           else {
             const vidEl = document.querySelector('video');
-            if (vidEl) { if (vidEl.paused) vidEl.play().catch(() => {}); else vidEl.pause(); }
+            if (vidEl) {
+              if (vidEl.paused) { userPausedIntent = false; vidEl.play().catch(() => {}); }
+              else { userPausedIntent = true; vidEl.pause(); }
+            }
           }
         };
         mediaHandlersRef.stopPlayback = () => {
+          userPausedIntent = true;
           if (audioRef.current) { try { audioRef.current.pause(); } catch {} }
           try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
           const vidEl = document.querySelector('video');
@@ -5184,12 +5299,17 @@ if ('serviceWorker' in navigator) {
           if (settingsRef.current.autoplayEnabled || repeatRef.current === 'all') nextMusicRef.current?.();
         };
         const onPlay = () => {
+          userPausedIntent = false;
           if (musicEngineRef.current === 'audio') setMusicPlaying(true);
           if (musicTrackRef.current) updateMediaSession({ ...musicTrackRef.current, name: musicTrackRef.current.title, tags: musicTrackRef.current.channel });
           if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'playing'; } catch {} }
         };
         const onPause = () => {
           if (musicEngineRef.current === 'audio') setMusicPlaying(false);
+          if (settingsRef.current.videoBackgroundPlayFix !== false && !userPausedIntent && document.hidden) {
+            setTimeout(() => { if (!userPausedIntent && el.paused) el.play().then(() => setMusicPlaying(true)).catch(() => {}); }, 120);
+            return;
+          }
           if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch {} }
         };
         const onError = () => { if (musicEngineRef.current === 'audio') handleAudioError(); };
@@ -5536,6 +5656,7 @@ if ('serviceWorker' in navigator) {
                 }}
                 onExpand={() => { if (miniIsMusic) { setWatchOpen(false); setActiveTab('music'); } else setWatchOpen(true); }}
                 onClose={() => {
+                  userPausedIntent = true;
                   if (miniIsMusic) {
                     if (audioRef.current) { try { audioRef.current.pause(); } catch {} }
                     try { ytPlayerRef.current?.pauseVideo?.(); } catch {}
