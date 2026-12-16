@@ -178,20 +178,28 @@
       }
       .yt-music-hero {
         border-radius: 30px;
-        border: 1px solid var(--ytx-border-strong);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         background: #141214;
         color: #ffffff;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       }
+      .hex-music-deck-card {
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(28, 25, 22, 0.92) 0%, rgba(14, 13, 12, 0.96) 100%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        backdrop-filter: blur(22px) saturate(160%);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
       .yt-music-art-frame {
-        border-radius: 24px;
-        background: rgba(0, 0, 0, 0.42);
-        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+        border-radius: 22px;
+        background: rgba(0, 0, 0, 0.45);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       }
       .yt-music-lyrics-panel {
-        border-radius: 24px;
+        border-radius: 28px;
         border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(0, 0, 0, 0.34);
+        background: rgba(0, 0, 0, 0.36);
         -webkit-backdrop-filter: blur(20px) saturate(160%);
         backdrop-filter: blur(20px) saturate(160%);
       }
@@ -395,7 +403,7 @@
           cat_all: 'All', cat_today: 'Today', cat_videos: 'Videos', cat_music: 'Music', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'No videos found', no_videos_sub: 'Try a different search phrase or paste a direct YouTube link above.',
           back: 'Back', retry: 'Retry', open_youtube: 'Open on YouTube', stream_unavailable: 'Stream unavailable',
-          like: 'Like', liked: 'Liked', subscribe: 'Subscribe', subscribed: 'Subscribed', download: 'Download', open_in_music: 'Open in Music', up_next: 'Up Next',
+          like: 'Like', liked: 'Liked', subscribe: 'Subscribe', subscribed: 'Subscribed', download: 'Download', save_audio: 'Save Audio', open_in_music: 'Open in Music', up_next: 'Up Next',
           music_title: 'HEX Music', music_sub: 'Ad-free audio streaming, synced lyrics, and live radio', search_music: 'Search songs, artists...',
           show_lyrics: 'Show Lyrics', hide_lyrics: 'Hide Lyrics', lyrics: 'LYRICS', no_lyrics: 'No synced lyrics found',
           quick_picks: 'Quick Picks & Tracks', load_more_tracks: 'Load more tracks', click_load_more_tracks_hint: 'Tap button to load unlimited YouTube tracks', live_radio: 'Live Radio', live_radio_sub: 'FM/AM & internet radio stations worldwide', search_stations: 'Search stations...', all_countries: 'All Countries',
@@ -414,7 +422,7 @@
           cat_all: 'सभी', cat_today: 'आज', cat_videos: 'वीडियो', cat_music: 'संगीत', cat_gaming: 'गेमिंग', cat_tech: 'टेक',
           no_videos: 'कोई वीडियो नहीं मिला', no_videos_sub: 'अलग खोज शब्द आज़माएँ या सीधे YouTube लिंक पेस्ट करें।',
           back: 'वापस', retry: 'पुनः प्रयास करें', open_youtube: 'YouTube पर खोलें', stream_unavailable: 'स्ट्रीम उपलब्ध नहीं है',
-          like: 'पसंद', liked: 'पसंद किया गया', subscribe: 'सदस्यता लें', subscribed: 'सदस्यता ली गई', download: 'डाउनलोड', open_in_music: 'संगीत में खोलें', up_next: 'आगे',
+          like: 'पसंद', liked: 'पसंद किया गया', subscribe: 'सदस्यता लें', subscribed: 'सदस्यता ली गई', download: 'डाउनलोड', save_audio: 'ऑडियो सेव करें', open_in_music: 'संगीत में खोलें', up_next: 'आगे',
           music_title: 'HEX संगीत', music_sub: 'विज्ञापन-मुक्त ऑडियो स्ट्रीमिंग, सिंक लिरिक्स और लाइव रेडियो', search_music: 'गाने, कलाकार खोजें...',
           show_lyrics: 'लिरिक्स दिखाएँ', hide_lyrics: 'लिरिक्स छुपाएँ', lyrics: 'लिरिक्स', no_lyrics: 'कोई सिंक लिरिक्स नहीं मिला',
           quick_picks: 'त्वरित विकल्प और ट्रैक', load_more_tracks: 'और गाने लोड करें', click_load_more_tracks_hint: 'असीमित YouTube गाने लोड करने के लिए बटन दबाएँ', live_radio: 'लाइव रेडियो', live_radio_sub: 'दुनिया भर के FM/AM और इंटरनेट रेडियो स्टेशन', search_stations: 'स्टेशन खोजें...', all_countries: 'सभी देश',
@@ -433,7 +441,7 @@
           cat_all: 'সব', cat_today: 'আজকের', cat_videos: 'ভিডিও', cat_music: 'মিউজিক', cat_gaming: 'গেমিং', cat_tech: 'টেক',
           no_videos: 'কোনো ভিডিও পাওয়া যায়নি', no_videos_sub: 'অন্য শব্দ দিয়ে খুঁজুন বা সরাসরি YouTube লিংক পেস্ট করুন।',
           back: 'ফিরুন', retry: 'আবার চেষ্টা করুন', open_youtube: 'YouTube-এ খুলুন', stream_unavailable: 'স্ট্রিম অনুপলব্ধ',
-          like: 'লাইক', liked: 'লাইক করা হয়েছে', subscribe: 'সাবস্ক্রাইব', subscribed: 'সাবস্ক্রাইবড', download: 'ডাউনলোড', open_in_music: 'মিউজিকে খুলুন', up_next: 'পরবর্তী',
+          like: 'লাইক', liked: 'লাইক করা হয়েছে', subscribe: 'সাবস্ক্রাইব', subscribed: 'সাবস্ক্রাইবড', download: 'ডাউনলোড', save_audio: 'অডিও সেভ করুন', open_in_music: 'মিউজিকে খুলুন', up_next: 'পরবর্তী',
           music_title: 'HEX মিউজিক', music_sub: 'বিজ্ঞাপনমুক্ত অডিও স্ট্রিমিং, সিঙ্ক লিরিক্স ও লাইভ রেডিও', search_music: 'গান, শিল্পী খুঁজুন...',
           show_lyrics: 'লিরিক্স দেখুন', hide_lyrics: 'লিরিক্স লুকান', lyrics: 'লিরিক্স', no_lyrics: 'কোনো সিঙ্ক লিরিক্স পাওয়া যায়নি',
           quick_picks: 'দ্রুত পছন্দ ও ট্র্যাক', load_more_tracks: 'আরও গান লোড করুন', click_load_more_tracks_hint: 'আনলিমিটেড YouTube গান লোড করতে বাটনে ক্লিক করুন', live_radio: 'লাইভ রেডিও', live_radio_sub: 'বিশ্বজুড়ে FM/AM এবং ইন্টারনেট রেডিও স্টেশন', search_stations: 'স্টেশন খুঁজুন...', all_countries: 'সব দেশ',
@@ -452,7 +460,7 @@
           cat_all: 'Todo', cat_today: 'Hoy', cat_videos: 'Videos', cat_music: 'Música', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'No se encontraron videos', no_videos_sub: 'Prueba otra búsqueda o pega un enlace de YouTube.',
           back: 'Atrás', retry: 'Reintentar', open_youtube: 'Abrir en YouTube', stream_unavailable: 'Transmisión no disponible',
-          like: 'Me gusta', liked: 'Te gusta', subscribe: 'Suscribirse', subscribed: 'Suscrito', download: 'Descargar', open_in_music: 'Abrir en Música', up_next: 'A continuación',
+          like: 'Me gusta', liked: 'Te gusta', subscribe: 'Suscribirse', subscribed: 'Suscrito', download: 'Descargar', save_audio: 'Guardar audio', open_in_music: 'Abrir en Música', up_next: 'A continuación',
           music_title: 'HEX Música', music_sub: 'Audio sin anuncios, letras sincronizadas y radio en vivo', search_music: 'Buscar canciones, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'No se encontraron letras sincronizadas',
           quick_picks: 'Selección rápida y pistas', load_more_tracks: 'Cargar más pistas', click_load_more_tracks_hint: 'Toca el botón para cargar pistas ilimitadas de YouTube', live_radio: 'Radio en vivo', live_radio_sub: 'Emisoras FM/AM e internet de todo el mundo', search_stations: 'Buscar emisoras...', all_countries: 'Todos los países',
@@ -471,7 +479,7 @@
           cat_all: 'Tout', cat_today: 'Aujourd’hui', cat_videos: 'Vidéos', cat_music: 'Musique', cat_gaming: 'Jeux', cat_tech: 'Tech',
           no_videos: 'Aucune vidéo trouvée', no_videos_sub: 'Essayez une autre recherche ou collez un lien YouTube.',
           back: 'Retour', retry: 'Réessayer', open_youtube: 'Ouvrir sur YouTube', stream_unavailable: 'Flux indisponible',
-          like: 'J’aime', liked: 'Aimé', subscribe: 'S’abonner', subscribed: 'Abonné', download: 'Télécharger', open_in_music: 'Ouvrir dans Musique', up_next: 'À suivre',
+          like: 'J’aime', liked: 'Aimé', subscribe: 'S’abonner', subscribed: 'Abonné', download: 'Télécharger', save_audio: 'Enregistrer l’audio', open_in_music: 'Ouvrir dans Musique', up_next: 'À suivre',
           music_title: 'HEX Musique', music_sub: 'Audio sans pub, paroles synchronisées et radio en direct', search_music: 'Rechercher titres, artistes...',
           show_lyrics: 'Afficher paroles', hide_lyrics: 'Masquer paroles', lyrics: 'PAROLES', no_lyrics: 'Aucune parole synchronisée trouvée',
           quick_picks: 'Sélections rapides', load_more_tracks: 'Charger plus de titres', click_load_more_tracks_hint: 'Appuyez pour charger des titres YouTube illimités', live_radio: 'Radio en direct', live_radio_sub: 'Stations FM/AM et webradios du monde entier', search_stations: 'Rechercher des stations...', all_countries: 'Tous les pays',
@@ -490,7 +498,7 @@
           cat_all: 'Alle', cat_today: 'Heute', cat_videos: 'Videos', cat_music: 'Musik', cat_gaming: 'Gaming', cat_tech: 'Tech',
           no_videos: 'Keine Videos gefunden', no_videos_sub: 'Anderen Suchbegriff testen oder YouTube-Link einfügen.',
           back: 'Zurück', retry: 'Erneut versuchen', open_youtube: 'Auf YouTube öffnen', stream_unavailable: 'Stream nicht verfügbar',
-          like: 'Like', liked: 'Geliked', subscribe: 'Abonnieren', subscribed: 'Abonniert', download: 'Download', open_in_music: 'In Musik öffnen', up_next: 'Als Nächstes',
+          like: 'Like', liked: 'Geliked', subscribe: 'Abonnieren', subscribed: 'Abonniert', download: 'Download', save_audio: 'Audio speichern', open_in_music: 'In Musik öffnen', up_next: 'Als Nächstes',
           music_title: 'HEX Musik', music_sub: 'Werbefreies Audio, synchrone Songtexte und Live-Radio', search_music: 'Songs, Künstler suchen...',
           show_lyrics: 'Text anzeigen', hide_lyrics: 'Text ausblenden', lyrics: 'SONGTEXT', no_lyrics: 'Kein synchroner Songtext gefunden',
           quick_picks: 'Schnellauswahl & Tracks', load_more_tracks: 'Mehr Tracks laden', click_load_more_tracks_hint: 'Tippen, um unbegrenzt YouTube-Tracks zu laden', live_radio: 'Live-Radio', live_radio_sub: 'UKW/MW- & Internetradios weltweit', search_stations: 'Sender suchen...', all_countries: 'Alle Länder',
@@ -507,9 +515,9 @@
           nav_home: 'الرئيسية', nav_music: 'موسيقى', nav_shorts: 'شورتس', nav_library: 'المكتبة', nav_saved: 'المحفوظات',
           search_placeholder: 'ابحث في HEXTube أو الصق رابطاً...', clear: 'مسح', refresh: 'تحديث', load_more: 'تحميل المزيد من الفيديوهات', loading_more: 'جاري التحميل...', click_load_more_hint: 'اضغط لتحميل فيديوهات يوتيوب بلا حدود',
           cat_all: 'الكل', cat_today: 'اليوم', cat_videos: 'فيديوهات', cat_music: 'موسيقى', cat_gaming: 'ألعاب', cat_tech: 'تقنية',
-          no_videos: 'لم يتم العور على فيديوهات', no_videos_sub: 'جرّب عبارة بحث أخرى أو الصق رابط يوتيوب مباشرة.',
+          no_videos: 'لم يتم العثور على فيديوهات', no_videos_sub: 'جرّب عبارة بحث أخرى أو الصق رابط يوتيوب مباشرة.',
           back: 'رجوع', retry: 'إعادة المحاولة', open_youtube: 'فتح في يوتيوب', stream_unavailable: 'البث غير متاح',
-          like: 'إعجاب', liked: 'معجب به', subscribe: 'اشتراك', subscribed: 'مشترك', download: 'تنزيل', open_in_music: 'فتح في الموسيقى', up_next: 'التالي',
+          like: 'إعجاب', liked: 'معجب به', subscribe: 'اشتراك', subscribed: 'مشترك', download: 'تنزيل', save_audio: 'حفظ الصوت', open_in_music: 'فتح في الموسيقى', up_next: 'التالي',
           music_title: 'HEX موسيقى', music_sub: 'بث صوتي بدون إعلانات، كلمات متزامنة، وراديو مباشر', search_music: 'ابحث عن أغاني، فنانين...',
           show_lyrics: 'إظهار الكلمات', hide_lyrics: 'إخفاء الكلمات', lyrics: 'الكلمات', no_lyrics: 'لم يتم العثور على كلمات متزامنة',
           quick_picks: 'اختيارات سريعة ومسارات', load_more_tracks: 'تحميل المزيد من المقاطع', click_load_more_tracks_hint: 'اضغط لتحميل مقاطع يوتيوب بلا حدود', live_radio: 'راديو مباشر', live_radio_sub: 'محطات راديو FM/AM والإنترنت حول العالم', search_stations: 'ابحث عن محطات...', all_countries: 'كل الدول',
@@ -528,7 +536,7 @@
           cat_all: 'すべて', cat_today: '今日', cat_videos: '動画', cat_music: '音楽', cat_gaming: 'ゲーム', cat_tech: 'テック',
           no_videos: '動画が見つかりません', no_videos_sub: '別のキーワードで検索するかYouTubeのURLを貼り付けてください。',
           back: '戻る', retry: '再試行', open_youtube: 'YouTubeで開く', stream_unavailable: 'ストリームを利用できません',
-          like: '高評価', liked: '高評価済み', subscribe: 'チャンネル登録', subscribed: '登録済み', download: 'ダウンロード', open_in_music: 'ミュージックで開く', up_next: '次の動画',
+          like: '高評価', liked: '高評価済み', subscribe: 'チャンネル登録', subscribed: '登録済み', download: 'ダウンロード', save_audio: '音声を保存', open_in_music: 'ミュージックで開く', up_next: '次の動画',
           music_title: 'HEX ミュージック', music_sub: '広告なしオーディオ、同期歌詞、ライブFMラジオ', search_music: '曲やアーティストを検索...',
           show_lyrics: '歌詞を表示', hide_lyrics: '歌詞を非表示', lyrics: '歌詞', no_lyrics: '同期歌詞が見つかりません',
           quick_picks: 'クイックピック＆トラック', load_more_tracks: 'さらに曲をロード', click_load_more_tracks_hint: 'ボタンをタップしてYouTubeトラックを無制限に読み込む', live_radio: 'ライブラジオ', live_radio_sub: '世界中のFM/AM・インターネットラジオ局', search_stations: '放送局を検索...', all_countries: 'すべての国',
@@ -547,7 +555,7 @@
           cat_all: '전체', cat_today: '오늘', cat_videos: '동영상', cat_music: '음악', cat_gaming: '게임', cat_tech: '테크',
           no_videos: '동영상을 찾을 수 없습니다', no_videos_sub: '다른 검색어를 입력하거나 YouTube 링크를 붙여넣어 보세요.',
           back: '뒤로', retry: '다시 시도', open_youtube: 'YouTube에서 열기', stream_unavailable: '스트림을 사용할 수 없음',
-          like: '좋아요', liked: '좋아요 표시됨', subscribe: '구독', subscribed: '구독 중', download: '다운로드', open_in_music: '음악에서 열기', up_next: '다음 동영상',
+          like: '좋아요', liked: '좋아요 표시됨', subscribe: '구독', subscribed: '구독 중', download: '다운로드', save_audio: '오디오 저장', open_in_music: '음악에서 열기', up_next: '다음 동영상',
           music_title: 'HEX 음악', music_sub: '광고 없는 오디오 스트리밍, 동기화 가사, 라이브 라디오', search_music: '노래, 아티스트 검색...',
           show_lyrics: '가사 보기', hide_lyrics: '가사 숨기기', lyrics: '가사', no_lyrics: '동기화 가사를 찾을 수 없습니다',
           quick_picks: '빠른 선곡 및 트랙', load_more_tracks: '트랙 더 불러오기', click_load_more_tracks_hint: '버튼을 눌러 무제한 YouTube 트랙 불러오기', live_radio: '라이브 라디오', live_radio_sub: '전 세계 FM/AM 및 인터넷 라디오 방송국', search_stations: '방송국 검색...', all_countries: '모든 국가',
@@ -566,7 +574,7 @@
           cat_all: 'Tudo', cat_today: 'Hoje', cat_videos: 'Vídeos', cat_music: 'Música', cat_gaming: 'Jogos', cat_tech: 'Tech',
           no_videos: 'Nenhum vídeo encontrado', no_videos_sub: 'Tente outra busca ou cole um link do YouTube.',
           back: 'Voltar', retry: 'Tentar novamente', open_youtube: 'Abrir no YouTube', stream_unavailable: 'Transmissão indisponível',
-          like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', open_in_music: 'Abrir na Música', up_next: 'A seguir',
+          like: 'Curtir', liked: 'Curtido', subscribe: 'Inscrever-se', subscribed: 'Inscrito', download: 'Baixar', save_audio: 'Salvar áudio', open_in_music: 'Abrir na Música', up_next: 'A seguir',
           music_title: 'HEX Música', music_sub: 'Áudio sem anúncios, letras sincronizadas e rádio ao vivo', search_music: 'Buscar músicas, artistas...',
           show_lyrics: 'Mostrar letras', hide_lyrics: 'Ocultar letras', lyrics: 'LETRAS', no_lyrics: 'Nenhuma letra sincronizada encontrada',
           quick_picks: 'Escolhas rápidas e faixas', load_more_tracks: 'Carregar mais faixas', click_load_more_tracks_hint: 'Toque no botão para carregar faixas ilimitadas do YouTube', live_radio: 'Rádio ao vivo', live_radio_sub: 'Estações FM/AM e rádios online do mundo todo', search_stations: 'Buscar estações...', all_countries: 'Todos os países',
@@ -585,7 +593,7 @@
           cat_all: 'Все', cat_today: 'Сегодня', cat_videos: 'Видео', cat_music: 'Музыка', cat_gaming: 'Игры', cat_tech: 'Техно',
           no_videos: 'Видео не найдены', no_videos_sub: 'Попробуйте другой запрос или вставьте ссылку на YouTube.',
           back: 'Назад', retry: 'Повтор', open_youtube: 'Открыть на YouTube', stream_unavailable: 'Поток недоступен',
-          like: 'Нравится', liked: 'Понравилось', subscribe: 'Подписаться', subscribed: 'Вы подписаны', download: 'Скачать', open_in_music: 'Открыть в Музыке', up_next: 'Далее',
+          like: 'Нравится', liked: 'Понравилось', subscribe: 'Подписаться', subscribed: 'Вы подписаны', download: 'Скачать', save_audio: 'Сохранить аудио', open_in_music: 'Открыть в Музыке', up_next: 'Далее',
           music_title: 'HEX Музыка', music_sub: 'Аудио без рекламы, синхронный текст и радио онлайн', search_music: 'Поиск песен, исполнителей...',
           show_lyrics: 'Показать текст', hide_lyrics: 'Скрыть текст', lyrics: 'ТЕКСТ', no_lyrics: 'Синхронизированный текст не найден',
           quick_picks: 'Быстрый выбор и треки', load_more_tracks: 'Загрузить ещё треки', click_load_more_tracks_hint: 'Нажмите кнопку для загрузки безлимитных треков с YouTube', live_radio: 'Радио онлайн', live_radio_sub: 'FM/AM и интернет-радиостанции со всего мира', search_stations: 'Поиск станций...', all_countries: 'Все страны',
@@ -2018,8 +2026,12 @@
         };
       }
 
-      /* ───── media session & notifications (integrated for YT Music & YT Video) ───── */
+      /* ───── CHROME MEDIA SESSION & NOTIFICATION BYPASS / RESILIENCE ENGINE ───── */
       let mediaSessionReady = false;
+      let swRegistrationPromise = null;
+      let lastNotifiedKey = '';
+      let lastNotifiedAt = 0;
+
       const mediaHandlersRef = {
         togglePlay: () => {},
         stopPlayback: () => {},
@@ -2028,18 +2040,115 @@
         seekBy: (_delta) => {},
         seekTo: (_sec) => {},
         isPlaying: false,
+        onExternalNotif: (_msg) => {},
       };
+
+      /* Register inline Service Worker (Blob URL) so Chrome SW notifications & media actions bypass page-level blocking */
+      function ensureChromeBypassServiceWorker() {
+        if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return Promise.resolve(null);
+        if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+          return Promise.resolve(null);
+        }
+        if (swRegistrationPromise) return swRegistrationPromise;
+        swRegistrationPromise = (async () => {
+          try {
+            const existing = await navigator.serviceWorker.getRegistration();
+            if (existing) {
+              navigator.serviceWorker.addEventListener('message', (event) => {
+                const d = event.data;
+                if (!d || d.type !== 'HEX_MEDIA_ACTION') return;
+                if (d.action === 'play' || d.action === 'pause' || d.action === 'toggle') mediaHandlersRef.togglePlay();
+                else if (d.action === 'nexttrack') mediaHandlersRef.nextItem();
+                else if (d.action === 'previoustrack') mediaHandlersRef.prevItem();
+                else if (d.action === 'stop') mediaHandlersRef.stopPlayback();
+              });
+              return existing;
+            }
+            const swCode = `
+              self.addEventListener('install', (e) => { self.skipWaiting(); });
+              self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+              self.addEventListener('notificationclick', (event) => {
+                event.notification.close();
+                const action = event.action || 'open';
+                event.waitUntil(
+                  self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+                    if (clients && clients.length > 0) {
+                      const client = clients[0];
+                      client.focus();
+                      client.postMessage({ type: 'HEX_MEDIA_ACTION', action });
+                    } else if (self.clients.openWindow) {
+                      return self.clients.openWindow('/');
+                    }
+                  })
+                );
+              });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            const reg = await navigator.serviceWorker.register(swUrl);
+            try { URL.revokeObjectURL(swUrl); } catch {}
+            navigator.serviceWorker.addEventListener('message', (event) => {
+              const d = event.data;
+              if (!d || d.type !== 'HEX_MEDIA_ACTION') return;
+              if (d.action === 'play' || d.action === 'pause' || d.action === 'toggle') mediaHandlersRef.togglePlay();
+              else if (d.action === 'nexttrack') mediaHandlersRef.nextItem();
+              else if (d.action === 'previoustrack') mediaHandlersRef.prevItem();
+              else if (d.action === 'stop') mediaHandlersRef.stopPlayback();
+            });
+            return reg;
+          } catch {
+            return null;
+          }
+        })();
+        return swRegistrationPromise;
+      }
+
+      /* Silent WebAudio keep-alive pulse so Chrome never suspends MediaSession when switching tabs or backgrounding */
+      let keepAliveCtx = null;
+      function armChromeMediaSessionPulse() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!keepAliveCtx) {
+            keepAliveCtx = new AudioCtx();
+            const osc = keepAliveCtx.createOscillator();
+            const gain = keepAliveCtx.createGain();
+            gain.gain.value = 0.00001;
+            osc.frequency.value = 28;
+            osc.connect(gain);
+            gain.connect(keepAliveCtx.destination);
+            osc.start();
+          }
+          if (keepAliveCtx.state === 'suspended') {
+            keepAliveCtx.resume().catch(() => {});
+          }
+        } catch {}
+      }
 
       function initMediaSession() {
         if (!('mediaSession' in navigator)) return;
+        void ensureChromeBypassServiceWorker();
         if (mediaSessionReady) return;
         mediaSessionReady = true;
         try {
-          navigator.mediaSession.setActionHandler('play', () => mediaHandlersRef.togglePlay());
-          navigator.mediaSession.setActionHandler('pause', () => mediaHandlersRef.togglePlay());
-          navigator.mediaSession.setActionHandler('stop', () => mediaHandlersRef.stopPlayback());
-          navigator.mediaSession.setActionHandler('previoustrack', () => mediaHandlersRef.prevItem());
-          navigator.mediaSession.setActionHandler('nexttrack', () => mediaHandlersRef.nextItem());
+          navigator.mediaSession.setActionHandler('play', () => {
+            armChromeMediaSessionPulse();
+            mediaHandlersRef.togglePlay();
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            mediaHandlersRef.togglePlay();
+          });
+          navigator.mediaSession.setActionHandler('stop', () => {
+            mediaHandlersRef.stopPlayback();
+          });
+          navigator.mediaSession.setActionHandler('previoustrack', () => {
+            armChromeMediaSessionPulse();
+            mediaHandlersRef.prevItem();
+          });
+          navigator.mediaSession.setActionHandler('nexttrack', () => {
+            armChromeMediaSessionPulse();
+            mediaHandlersRef.nextItem();
+          });
           navigator.mediaSession.setActionHandler('seekbackward', (details) => {
             const offset = Number(details?.seekOffset) || 10;
             mediaHandlersRef.seekBy(-Math.abs(offset));
@@ -2090,11 +2199,11 @@
           const album = track.isRadio
             ? (tagLabel || 'Live Radio')
             : track.isMusic
-              ? (tagLabel || 'YT Music · HEXTube')
-              : (tagLabel || 'YT Video · HEXTube');
+              ? (tagLabel || 'HEX Music · Now Playing')
+              : (tagLabel || 'HEX Video · Now Playing');
           const artist = track.country
             ? `${track.country} · HEX RADIO`
-            : (track.channel || (track.isMusic ? 'YT Music' : 'YT Video'));
+            : (track.channel || (track.isMusic ? 'HEX Music' : 'HEX Video'));
           navigator.mediaSession.metadata = new MediaMetadata({
             title,
             artist,
@@ -2105,19 +2214,35 @@
         } catch (e) { console.warn('MediaSession error:', e); }
       }
 
-      function showMusicNotification(track) {
+      async function showMusicNotification(track, force = false) {
         try {
-          if (!('Notification' in window)) return;
-          if (Notification.permission === 'granted') {
-            const title = (track && (track.name || track.title)) || 'Now Playing';
-            const gifArt = gifFor(track);
-            const primaryArt = (track && track.thumbnail && /^https?:\/\//.test(track.thumbnail))
-              ? track.thumbnail
-              : (gifArt || NOTIF_ICON);
-            const tagStr = Array.isArray(track && track.tags)
-              ? track.tags.slice(0, 3).join(', ')
-              : (track && (track.tagsText || track.tags)) || (track && track.channel) || (track && track.isMusic ? 'YT Music' : 'YT Video');
-            const subLabel = (track && (track.country || track.channel)) || (track && track.isMusic ? 'YT Music' : 'YT Video');
+          if (!track) return;
+          const title = (track && (track.name || track.title)) || 'Now Playing';
+          const gifArt = gifFor(track);
+          const primaryArt = (track && track.thumbnail && /^https?:\/\//.test(track.thumbnail))
+            ? track.thumbnail
+            : (gifArt || NOTIF_ICON);
+          const tagStr = Array.isArray(track && track.tags)
+            ? track.tags.slice(0, 3).join(', ')
+            : (track && (track.tagsText || track.tags)) || (track && track.channel) || (track && track.isMusic ? 'HEX Music' : 'HEX Video');
+          const subLabel = (track && (track.country || track.channel)) || (track && track.isMusic ? 'HEX Music' : 'HEX Video');
+          const dedupKey = `${title}::${subLabel}`;
+          const now = Date.now();
+          if (!force && dedupKey === lastNotifiedKey && now - lastNotifiedAt < 2500) return;
+          lastNotifiedKey = dedupKey;
+          lastNotifiedAt = now;
+
+          if (!('Notification' in window)) {
+            mediaHandlersRef.onExternalNotif?.(`▶ ${title} · ${subLabel}`);
+            return;
+          }
+
+          let perm = Notification.permission;
+          if (perm === 'default' && force) {
+            try { perm = await Notification.requestPermission(); } catch {}
+          }
+
+          if (perm === 'granted') {
             const options = {
               body: `🎵 ${subLabel} · ${tagStr}`,
               icon: primaryArt || NOTIF_ICON,
@@ -2125,23 +2250,41 @@
               tag: 'hex-music-playing',
               renotify: true,
               silent: true,
+              data: { title, artist: subLabel },
             };
+
+            /* Chrome Service Worker path bypasses page-context notification suppression */
+            if ('serviceWorker' in navigator) {
+              try {
+                const reg = await ensureChromeBypassServiceWorker();
+                if (reg && typeof reg.showNotification === 'function') {
+                  await reg.showNotification(title, options);
+                  mediaHandlersRef.onExternalNotif?.(`Notification sent: ${title}`);
+                  return;
+                }
+              } catch {}
+            }
+
             const notification = new Notification(title, options);
             notification.onclick = function () {
               try { window.focus(); notification.close(); } catch {}
             };
             setTimeout(() => { try { notification.close(); } catch {} }, 6000);
-          } else if (Notification.permission === 'default') {
-            Notification.requestPermission();
+            mediaHandlersRef.onExternalNotif?.(`Notification sent: ${title}`);
+          } else {
+            mediaHandlersRef.onExternalNotif?.(`▶ ${title} · ${subLabel}`);
           }
-        } catch (e) { console.warn('Notification error:', e); }
+        } catch (e) {
+          console.warn('Notification error:', e);
+        }
       }
 
-      function publishNowPlaying(track, settings) {
+      function publishNowPlaying(track, settings, forceNotif = false) {
         if (!track) return;
+        armChromeMediaSessionPulse();
         updateMediaSession(track);
-        if (!settings || settings.notificationsEnabled !== false) {
-          showMusicNotification(track);
+        if (forceNotif || !settings || settings.notificationsEnabled !== false) {
+          void showMusicNotification(track, forceNotif);
         }
         const label = track.name || track.title || 'HEXTube';
         try { document.title = '▶ ' + label + ' — HEXTube'; } catch {}
@@ -2192,8 +2335,11 @@
         download: 'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',
         heart: 'M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z',
         close: 'M18 6L6 18M6 6l12 12',
-        next: 'M9 18l6-6-6-6',
-        prev: 'M15 18l-6-6 6-6',
+        next: 'M5 4l10 8-10 8V4zm12 1h2v14h-2V5z',
+        prev: 'M19 20L9 12l10-8v16zM5 5h2v14H5V5z',
+        shuffle: 'M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5',
+        repeat: 'M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3',
+        bell: 'M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0',
         back: 'M19 12H5M12 19l-7-7 7-7',
         refresh: 'M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15',
         clock: 'M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2',
@@ -3236,10 +3382,10 @@
         );
       }
 
-      /* ==================== MUSIC & LIVE RADIO VIEW (ALL COUNTRIES DROPDOWN + MANUAL CLICK LOAD MORE TRACKS VIA YT) ==================== */
+      /* ==================== HEX MUSIC PLAYER CONTROL PANEL + MEDIA SESSION & NOTIFICATION ==================== */
       const MUSIC_MOODS = ['Trending', 'Lo-fi', 'Synthwave', 'Pop Hits', 'Indie Chill', 'Anime OST'];
 
-      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingMoreMusic, hasMoreMusic, isLoadingStream, musicError, musicEngine, musicSourceLabel, likedIds, onSearchMusic, onLoadMoreMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, radioCountries, selectedCountry, onSelectCountry, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
+      function MusicView({ tracks, currentTrack, isPlaying, currentTime, duration, isLoadingTracks, isLoadingMoreMusic, hasMoreMusic, isLoadingStream, musicError, musicEngine, musicSourceLabel, shuffleEnabled, repeatMode, onToggleShuffle, onCycleRepeat, onTriggerNotif, likedIds, onSearchMusic, onLoadMoreMusic, onSelectTrack, onTogglePlay, onSeek, onNext, onPrev, onToggleLike, onDownloadTrack, onRetryTrack, radioStations, loadingRadio, radioCountries, selectedCountry, onSelectCountry, onSearchRadio, onSelectRadio, onRefreshRadio, t }) {
         const [musicQuery, setMusicQuery] = useState('');
         const [activeMood, setActiveMood] = useState('Trending');
         const [showLyrics, setShowLyrics] = useState(true);
@@ -3278,6 +3424,7 @@
         const activeTrack = currentTrack || tracks[0] || null;
         const isRadioMode = Boolean(activeTrack?.isRadio);
         const artworkSrc = isRadioMode ? gifFor(activeTrack) : (activeTrack?.thumbnail || gifFor(activeTrack));
+        const isLiked = activeTrack ? likedIds.has(activeTrack.id) : false;
 
         return (
           <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 pb-36 lg:px-8">
@@ -3299,20 +3446,39 @@
             </div>
 
             {activeTrack && (
-              <section className="yt-music-hero relative mb-10 overflow-hidden p-6 lg:p-8">
-                <div aria-hidden="true" className="pointer-events-none absolute -inset-6 opacity-32 blur-2xl" style={{ backgroundImage: `url(${artworkSrc || ART})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+              <section className="yt-music-hero relative mb-10 overflow-hidden p-5 sm:p-6 lg:p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute -inset-6 opacity-35 blur-2xl" style={{ backgroundImage: `url(${artworkSrc || ART})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/72 via-black/62 to-black/88" />
-                <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[380px_minmax(0,1fr)]">
-                  <div className="flex flex-col items-center lg:items-stretch">
-                    <div className="mb-3 flex w-full items-center justify-between gap-2 text-xs font-semibold tracking-wider text-white/60">
-                      <span className="truncate">{isRadioMode ? 'HEX RADIO · LIVE' : 'HEX MUSIC · NOW PLAYING'}</span>
-                      {!isRadioMode && (
-                        <button type="button" onClick={() => onDownloadTrack(activeTrack)} className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full bg-white/10 px-2.5 py-1 text-[11px] hover:bg-white/20">
-                          <Icon name="download" size={12} /> <span>{t('download')}</span>
+                <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[400px_minmax(0,1fr)]">
+                  {/* HEX Music Player Control Panel Card (matches reference card layout) */}
+                  <div className="hex-music-deck-card mx-auto flex w-full max-w-[400px] flex-col p-5 sm:p-6">
+                    {/* Top Row: HEX MUSIC · NOW PLAYING + Notify & Save Audio pills */}
+                    <div className="mb-4 flex w-full items-center justify-between gap-2 text-[11px] font-bold tracking-wider text-white/65">
+                      <span className="truncate uppercase">{isRadioMode ? 'HEX RADIO · LIVE' : 'HEX MUSIC · NOW PLAYING'}</span>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onTriggerNotif(activeTrack)}
+                          aria-label="Send Now Playing Notification"
+                          title="Send MediaSession & Notification"
+                          className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white/85 transition hover:bg-white/20"
+                        >
+                          <Icon name="bell" size={13} />
                         </button>
-                      )}
+                        {!isRadioMode && (
+                          <button
+                            type="button"
+                            onClick={() => onDownloadTrack(activeTrack)}
+                            className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-white/22"
+                          >
+                            <Icon name="download" size={12} /> <span>{t('save_audio')}</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    <div className="yt-music-art-frame aspect-square w-full max-w-[320px] self-center overflow-hidden">
+
+                    {/* Centered Square Album Artwork Frame */}
+                    <div className="yt-music-art-frame aspect-square w-full max-w-[310px] self-center overflow-hidden">
                       {artworkSrc ? (
                         <img src={artworkSrc} alt={activeTrack.title} decoding="async" referrerpolicy="no-referrer" className="gif-safe h-full w-full object-cover" onError={(e) => { if (e.currentTarget.src !== ART) e.currentTarget.src = ART; }} />
                       ) : (
@@ -3321,21 +3487,32 @@
                         </div>
                       )}
                     </div>
+
+                    {/* Track Title, Artist & Heart Like Toggle */}
                     <div className="mt-5 flex w-full items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <h2 className="font-display truncate text-2xl font-bold text-white">{activeTrack.title}</h2>
-                        <p className="truncate text-sm text-white/65">{activeTrack.channel}</p>
+                        <h2 className="font-display truncate text-2xl font-bold tracking-tight text-white">{activeTrack.title}</h2>
+                        <p className="mt-0.5 truncate text-sm text-white/65">{activeTrack.channel}</p>
                       </div>
-                      <button type="button" onClick={() => onToggleLike(activeTrack)} aria-label="Like track" className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/80 hover:bg-white/10">
-                        <Icon name="heart" size={22} fill={likedIds.has(activeTrack.id) ? 'currentColor' : 'none'} />
+                      <button
+                        type="button"
+                        onClick={() => onToggleLike(activeTrack)}
+                        aria-label="Like track"
+                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/85 transition hover:bg-white/10"
+                        style={isLiked ? { color: 'var(--ytx-accent)' } : undefined}
+                      >
+                        <Icon name="heart" size={22} fill={isLiked ? 'currentColor' : 'none'} />
                       </button>
                     </div>
 
+                    {/* Progress Scrubber + 0:00 / Duration Timestamps */}
                     {!isRadioMode && (
-                      <div className="yt-scrubber-wrap mt-5 w-full">
-                        <div className="relative flex h-7 items-center">
-                          <div className="yt-scrubber-track relative w-full overflow-hidden">
-                            <div className="yt-scrubber-fill" style={{ width: `${progressPct}%` }} />
+                      <div className="mt-4 w-full">
+                        <div className="relative flex h-6 items-center">
+                          <div className="h-[3px] w-full rounded-full bg-white/20">
+                            <div className="relative h-full rounded-full bg-white transition-[width] duration-100" style={{ width: `${progressPct}%` }}>
+                              <span className="absolute top-1/2 left-0 h-3.5 w-[2.5px] -translate-y-1/2 rounded-full bg-white shadow" />
+                            </div>
                           </div>
                           <input type="range" min={0} max={duration || activeTrack.durationSec || 180} step={0.5} value={currentTime} onChange={(e) => onSeek(Number(e.target.value))} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
                         </div>
@@ -3347,7 +3524,7 @@
                     )}
 
                     {isRadioMode && (
-                      <div className="mt-5 flex w-full items-center gap-2 rounded-xl bg-white/10 px-3 py-2">
+                      <div className="mt-4 flex w-full items-center gap-2 rounded-xl bg-white/10 px-3 py-2">
                         <span className="radio-live-dot" />
                         <span className="text-xs font-bold uppercase tracking-wider text-white">LIVE</span>
                         <span className="ml-auto font-mono-num text-[11px] text-white/60">
@@ -3356,12 +3533,50 @@
                       </div>
                     )}
 
+                    {/* 5-Button Transport Deck: Shuffle | Prev | Center Play/Pause Disc | Next | Repeat */}
                     <div className="mt-4 flex w-full items-center justify-between px-1">
-                      <button type="button" onClick={onPrev} aria-label="Previous" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/10"><Icon name="prev" size={23} /></button>
-                      <button type="button" onClick={onTogglePlay} aria-label={isPlaying ? 'Pause' : 'Play'} className="flex h-16 w-16 cursor-pointer items-center justify-center rounded-full bg-white/88 text-[#121010] shadow-xl transition-transform active:scale-95">
-                        {isPlaying ? <Icon name="pause" size={28} fill="currentColor" /> : <Icon name="play" size={28} fill="currentColor" />}
+                      <button
+                        type="button"
+                        onClick={onToggleShuffle}
+                        aria-label="Shuffle"
+                        title={shuffleEnabled ? 'Shuffle: ON' : 'Shuffle: OFF'}
+                        className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/10 ${shuffleEnabled ? 'text-white' : 'text-white/55'}`}
+                        style={shuffleEnabled ? { color: 'var(--ytx-accent)' } : undefined}
+                      >
+                        <Icon name="shuffle" size={19} />
                       </button>
-                      <button type="button" onClick={onNext} aria-label="Next" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/10"><Icon name="next" size={23} /></button>
+
+                      <button type="button" onClick={onPrev} aria-label="Previous" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white/90 transition hover:bg-white/10">
+                        <Icon name="prev" size={22} fill="currentColor" />
+                      </button>
+
+                      <button type="button" onClick={onTogglePlay} aria-label={isPlaying ? 'Pause' : 'Play'} className="flex h-16 w-16 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#121010] shadow-xl transition-transform active:scale-95">
+                        {isLoadingStream ? (
+                          <div className="h-6 w-6 rounded-full border-2 border-[#121010]/25 border-t-[#121010] spin" />
+                        ) : isPlaying ? (
+                          <Icon name="pause" size={26} fill="currentColor" />
+                        ) : (
+                          <Icon name="play" size={26} fill="currentColor" className="ml-0.5" />
+                        )}
+                      </button>
+
+                      <button type="button" onClick={onNext} aria-label="Next" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white/90 transition hover:bg-white/10">
+                        <Icon name="next" size={22} fill="currentColor" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={onCycleRepeat}
+                        aria-label="Repeat"
+                        title={`Repeat: ${repeatMode.toUpperCase()}`}
+                        className={`relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/10 ${repeatMode !== 'off' ? 'text-white' : 'text-white/55'}`}
+                        style={repeatMode !== 'off' ? { color: 'var(--ytx-accent)' } : undefined}
+                      >
+                        <Icon name="repeat" size={19} />
+                        {repeatMode === 'one' && (
+                          <span className="font-mono-num absolute top-1 right-1 text-[9px] font-extrabold">1</span>
+                        )}
+                      </button>
                     </div>
 
                     {musicEngine === 'yt' && (
@@ -3373,7 +3588,7 @@
 
                     {musicSourceLabel && musicEngine === 'audio' && (
                       <div className="mt-3 text-center text-[10px] font-medium uppercase tracking-wider text-white/40">
-                        Source · {musicSourceLabel}
+                        Source · {musicSourceLabel} · MediaSession Active
                       </div>
                     )}
 
@@ -3386,9 +3601,9 @@
                     )}
 
                     {!isRadioMode && (
-                      <div className="mt-5 flex w-full items-center justify-between gap-3">
+                      <div className="mt-5 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-4">
                         <span className="font-mono-num truncate text-[11px] font-medium tracking-wide text-white/60">HQ AUDIO · 256 KBPS</span>
-                        <button type="button" onClick={() => setShowLyrics((s) => !s)} className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20">
+                        <button type="button" onClick={() => setShowLyrics((s) => !s)} className="flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
                           <Icon name="comment" size={14} /> <span>{showLyrics ? t('hide_lyrics') : t('show_lyrics')}</span>
                         </button>
                       </div>
@@ -3396,7 +3611,7 @@
                   </div>
 
                   {!isRadioMode && showLyrics && (
-                    <div className="yt-music-lyrics-panel flex h-[460px] flex-col p-6">
+                    <div className="yt-music-lyrics-panel flex h-[480px] flex-col p-6">
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--ytx-accent)' }}>{t('lyrics')}</span>
                         <div className="flex items-center gap-2">
@@ -3430,7 +3645,7 @@
                   )}
 
                   {isRadioMode && (
-                    <div className="yt-music-lyrics-panel flex h-[460px] flex-col p-6">
+                    <div className="yt-music-lyrics-panel flex h-[480px] flex-col p-6">
                       <div className="mb-4 flex items-center justify-between">
                         <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--ytx-accent)' }}>STATION INFO</span>
                         <span className="font-mono-num text-xs text-white/55">LIVE STREAM</span>
@@ -4239,7 +4454,7 @@
 
         const notifSupported = typeof window !== 'undefined' && 'Notification' in window;
         const notifPerm = notifSupported ? Notification.permission : 'denied';
-        const notifLabel = notifPerm === 'granted' ? 'Allowed' : notifPerm === 'denied' ? 'Blocked' : 'Not asked';
+        const notifLabel = notifPerm === 'granted' ? 'Allowed (SW Bypass)' : notifPerm === 'denied' ? 'Blocked (Toast Fallback)' : 'Not asked';
 
         const handleLanguageSelect = useCallback((nextRaw) => {
           const nextCode = normalizeLangCode(nextRaw);
@@ -4591,11 +4806,11 @@
                 <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">{t('sec_notifications')}</h2>
                 <div className="rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="info" size={20} /></div>
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="bell" size={20} /></div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-display text-base font-bold">Now Playing Notifications</div>
+                      <div className="font-display text-base font-bold">Now Playing Notifications & Chrome Bypass</div>
                       <div className="text-xs text-[var(--ytx-text-muted)]">
-                        Shows desktop notifications and controls media keys via MediaSession when YT Music, YT Video or Radio plays
+                        ServiceWorker notification bridge + WebAudio MediaSession keep-alive for Chrome hardware media keys & lockscreen
                       </div>
                     </div>
                     <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${notifPerm === 'granted' ? 'bg-emerald-500/15 text-emerald-500' : notifPerm === 'denied' ? 'bg-red-500/15 text-red-400' : 'bg-[var(--ytx-surface-2)] text-[var(--ytx-text-muted)]'}`}>
@@ -4605,7 +4820,7 @@
                   <div className="mt-4 border-t border-[var(--ytx-border)] pt-4">
                     <ToggleRow
                       label="Enable notifications"
-                      description="Show notifications when a new YouTube song, video or radio station starts playing"
+                      description="Show notifications when a new HEX Music song, video or radio station starts playing"
                       checked={settings.notificationsEnabled !== false}
                       onChange={(v) => onUpdateSettings({ notificationsEnabled: v })}
                     />
@@ -4941,7 +5156,7 @@
         const [shortsMuted, setShortsMuted] = useState(true);
         const [shortsSeed, setShortsSeed] = useState(0);
 
-        /* Music Feed & Manual Pagination State */
+        /* Music Feed, Shuffle/Repeat & Manual Pagination State */
         const [musicTracks, setMusicTracks] = useState([]);
         const [loadingMusic, setLoadingMusic] = useState(false);
         const [loadingMoreMusic, setLoadingMoreMusic] = useState(false);
@@ -4949,6 +5164,8 @@
         const [musicPage, setMusicPage] = useState(1);
         const [musicNextPageToken, setMusicNextPageToken] = useState(null);
         const [hasMoreMusic, setHasMoreMusic] = useState(true);
+        const [shuffleEnabled, setShuffleEnabled] = useState(false);
+        const [repeatMode, setRepeatMode] = useState('off'); // 'off' | 'all' | 'one'
 
         const [musicTrack, setMusicTrack] = useState(null);
         const [musicSources, setMusicSources] = useState([]);
@@ -4974,6 +5191,8 @@
         const musicEngineRef = useRef('audio');
         const musicTrackRef = useRef(null);
         const settingsRef = useRef(DEFAULT_SETTINGS);
+        const shuffleRef = useRef(false);
+        const repeatRef = useRef('off');
         const nextMusicRef = useRef(() => {});
         const prevMusicRef = useRef(() => {});
         const ytPlayerRef = useRef(null);
@@ -5014,6 +5233,21 @@
           setToast(msg);
           setTimeout(() => setToast((c) => (c === msg ? null : c)), 3200);
         }, []);
+
+        useEffect(() => {
+          mediaHandlersRef.onExternalNotif = (msg) => showToast(msg);
+          void ensureChromeBypassServiceWorker();
+          const unlockAudioSession = () => {
+            armChromeMediaSessionPulse();
+            initMediaSession();
+          };
+          window.addEventListener('pointerdown', unlockAudioSession, { once: true });
+          window.addEventListener('keydown', unlockAudioSession, { once: true });
+          return () => {
+            window.removeEventListener('pointerdown', unlockAudioSession);
+            window.removeEventListener('keydown', unlockAudioSession);
+          };
+        }, [showToast]);
 
         /* Global '/' keyboard shortcut to focus search input */
         useEffect(() => {
@@ -5056,6 +5290,8 @@
         useEffect(() => { musicEngineRef.current = musicEngine; }, [musicEngine]);
         useEffect(() => { musicTrackRef.current = musicTrack; }, [musicTrack]);
         useEffect(() => { settingsRef.current = settings; }, [settings]);
+        useEffect(() => { shuffleRef.current = shuffleEnabled; }, [shuffleEnabled]);
+        useEffect(() => { repeatRef.current = repeatMode; }, [repeatMode]);
         useEffect(() => { radioStationsRef.current = radioStations; }, [radioStations]);
 
         useEffect(() => {
@@ -5080,7 +5316,11 @@
         useEffect(() => {
           const onVis = () => {
             const anyPlaying = Boolean(musicPlaying || (watchOpen && watchProgress.playing));
-            if (!document.hidden && anyPlaying && !wakeLockActive) void requestWakeLock();
+            if (!document.hidden && anyPlaying) {
+              armChromeMediaSessionPulse();
+              if (!wakeLockActive) void requestWakeLock();
+              if (musicTrackRef.current) updateMediaSession(musicTrackRef.current);
+            }
           };
           document.addEventListener('visibilitychange', onVis);
           return () => document.removeEventListener('visibilitychange', onVis);
@@ -5409,8 +5649,13 @@
                       try { navigator.mediaSession.playbackState = 'paused'; } catch {}
                     }
                   } else if (ev.data === 0) {
-                    if (settingsRef.current.autoplayEnabled) nextMusicRef.current?.();
-                    else setMusicPlaying(false);
+                    if (repeatRef.current === 'one') {
+                      try { ev.target.seekTo?.(0, true); ev.target.playVideo(); } catch {}
+                    } else if (settingsRef.current.autoplayEnabled) {
+                      nextMusicRef.current?.();
+                    } else {
+                      setMusicPlaying(false);
+                    }
                   }
                 },
                 onError: () => { setMusicError('YouTube fallback failed — try another track'); },
@@ -5578,6 +5823,7 @@
         }, [playMusicTrack]);
 
         const toggleMusicPlay = useCallback(() => {
+          armChromeMediaSessionPulse();
           if (musicEngineRef.current === 'yt') {
             const yt = ytPlayerRef.current;
             if (!yt) {
@@ -5639,14 +5885,21 @@
             const stations = radioStationsRef.current;
             if (stations.length === 0) return;
             const idx = stations.findIndex((s) => s.id === cur.radioStationId);
-            const next = stations[(idx + 1) % stations.length];
+            const next = shuffleRef.current && stations.length > 1
+              ? stations[Math.floor(Math.random() * stations.length)]
+              : stations[(idx + 1) % stations.length];
             if (next) void playMusicTrack(radioStationToTrack(next), false);
             return;
           }
           const tracks = musicTracks;
           if (tracks.length === 0) return;
           const idx = cur ? tracks.findIndex((tItem) => tItem.id === cur.id) : -1;
-          const next = tracks[(idx + 1) % tracks.length];
+          let nextIdx = (idx + 1) % tracks.length;
+          if (shuffleRef.current && tracks.length > 1) {
+            nextIdx = Math.floor(Math.random() * tracks.length);
+            if (nextIdx === idx) nextIdx = (idx + 1) % tracks.length;
+          }
+          const next = tracks[nextIdx];
           if (next) void playMusicTrack(next, false);
         }, [musicTracks, playMusicTrack]);
 
@@ -5666,6 +5919,27 @@
           const prev = tracks[(idx - 1 + tracks.length) % tracks.length];
           if (prev) void playMusicTrack(prev, false);
         }, [musicTracks, playMusicTrack]);
+
+        const handleCycleRepeat = useCallback(() => {
+          setRepeatMode((m) => {
+            const next = m === 'off' ? 'all' : m === 'all' ? 'one' : 'off';
+            showToast(`Repeat: ${next.toUpperCase()}`);
+            return next;
+          });
+        }, [showToast]);
+
+        const handleToggleShuffle = useCallback(() => {
+          setShuffleEnabled((s) => {
+            const next = !s;
+            showToast(`Shuffle: ${next ? 'ON' : 'OFF'}`);
+            return next;
+          });
+        }, [showToast]);
+
+        const handleTriggerNotif = useCallback((track) => {
+          if (!track) return;
+          publishNowPlaying({ ...track, name: track.title || track.name, tags: track.channel }, settingsRef.current, true);
+        }, []);
 
         useEffect(() => { nextMusicRef.current = nextMusic; }, [nextMusic]);
         useEffect(() => { prevMusicRef.current = prevMusic; }, [prevMusic]);
@@ -5726,8 +6000,13 @@
           };
           const onEnd = () => {
             if (musicEngineRef.current !== 'audio') return;
+            if (repeatRef.current === 'one' && !musicTrackRef.current?.isRadio) {
+              el.currentTime = 0;
+              el.play().then(() => setMusicPlaying(true)).catch(() => {});
+              return;
+            }
             setMusicPlaying(false);
-            if (settingsRef.current.autoplayEnabled) nextMusicRef.current?.();
+            if (settingsRef.current.autoplayEnabled || repeatRef.current === 'all') nextMusicRef.current?.();
           };
           const onPlay = () => {
             if (musicEngineRef.current === 'audio') setMusicPlaying(true);
@@ -5990,6 +6269,11 @@
                   musicError={musicError}
                   musicEngine={musicEngine}
                   musicSourceLabel={musicSourceLabel}
+                  shuffleEnabled={shuffleEnabled}
+                  repeatMode={repeatMode}
+                  onToggleShuffle={handleToggleShuffle}
+                  onCycleRepeat={handleCycleRepeat}
+                  onTriggerNotif={handleTriggerNotif}
                   likedIds={likedIds}
                   onSearchMusic={(q) => void loadMusic(q)}
                   onLoadMoreMusic={() => void loadMoreMusicTracks()}
@@ -5999,7 +6283,7 @@
                   onNext={nextMusic}
                   onPrev={prevMusic}
                   onToggleLike={toggleLike}
-                  onDownloadTrack={(tTrack) => openDownloadModal(tTrack)}
+                  onDownloadTrack={(tTrack) => openDownloadModal({ ...tTrack, type: 'audio', quality: '128' })}
                   onRetryTrack={retryMusicTrack}
                   radioStations={radioStations}
                   loadingRadio={loadingRadio}
@@ -6142,6 +6426,7 @@
         </ErrorBoundary>
       );
     </script>
+
 <script>
 // Disable right-click
 document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -6738,5 +7023,7 @@ if (document.addEventListener) {
     });
 }
 </script>
+
+    
   </body>
 </html>
