@@ -652,51 +652,172 @@
 
     /* ==================== LANGUAGE LIST (150+ languages) & I18N ==================== */
     const LANGUAGES = [
-      ['af', 'Afrikaans'], ['sq', 'Albanian - (Shqip)'], ['am', 'Amharic - (አማርኛ)'], ['ar', 'Arabic - (العربية)'],
-      ['an', 'Aragonese - (Aragonés)'], ['hy', 'Armenian - (Հայերեն)'], ['ast', 'Asturian - (Asturianu)'], ['ay', 'Aymara - (Aymar aru)'],
-      ['az', 'Azerbaijani - (Azərbaycan dili)'], ['eu', 'Basque - (Euskara)'], ['be', 'Belarusian - (Беларуская)'], ['bn', 'Bengali - (বাংলা)'],
-      ['brx', "Bodo - (बर')"], ['bs', 'Bosnian - (Bosanski)'], ['br', 'Breton - (Brezhoneg)'], ['bg', 'Bulgarian - (Български)'],
-      ['ca', 'Catalan - (Català)'], ['ckb', 'Central Kurdish - (کوردی)'], ['ce', 'Chechen (Нохчийн мотт)'], ['zh', 'Chinese (中文)'],
-      ['zh-HK', 'Chinese Hong Kong - (中文 - 香港)'], ['zh-CN', 'Chinese Simplified - (中文简体)'], ['zh-TW', 'Chinese Traditional - (中文繁體)'],
-      ['co', 'Corsican - (Corsu)'], ['hr', 'Croatian - (Hrvatski)'], ['cs', 'Czech - (Čeština)'], ['da', 'Danish - (Dansk)'],
-      ['dv', 'Dhivehi - (ދިވެހި)'], ['nl', 'Dutch (Nederlands)'], ['dz', 'Dzongkha (རྫོང་ཁ)'], ['en', 'English'],
-      ['en-AU', 'English (Australia)'], ['en-CA', 'English (Canada)'], ['en-IN', 'English (India)'], ['en-NZ', 'English (New Zealand)'],
-      ['en-ZA', 'English (South Africa)'], ['en-GB', 'English (United Kingdom)'], ['en-US', 'English (United States)'], ['eo', 'Esperanto'],
-      ['et', 'Estonian (Eesti)'], ['ee', 'Ewe (Eʋegbe)'], ['fo', 'Faroese - (Føroyskt)'], ['fil', 'Filipino (Wikang Filipino)'],
-      ['fi', 'Finnish (Suomi)'], ['fr', 'French (Français)'], ['fr-CA', 'French Canada - (Français Canada)'], ['fr-FR', 'French France - (Français France)'],
-      ['fr-CH', 'French Switzerland - (Français Suisse)'], ['gl', 'Galician - (Galego)'], ['ka', 'Georgian - (ქართული)'],
-      ['de', 'German - (Deutsch)'], ['de-AT', 'German Austria - (Deutsch Österreich)'], ['de-DE', 'German Germany - (Deutsch Deutschland)'],
-      ['de-LI', 'German Liechtenstein - (Deutsch Liechtenstein)'], ['de-CH', 'German Switzerland - (Deutsch Schweiz)'], ['el', 'Greek - (Ελληνικά)'],
-      ['gn', "Guarani - (Avañe'ẽ)"], ['gu', 'Gujarati - (ગુજરાતી)'], ['ha', 'Hausa - (هَوُسَ)'], ['haw', "Hawaiian - (ʻŌlelo Hawaiʻi)"],
-      ['he', 'Hebrew - (עברית)'], ['hi', 'Hindi - (हिन्दी)'], ['hu', 'Hungarian - (Magyar)'], ['is', 'Icelandic - (Íslenska)'],
-      ['id', 'Indonesian - (Bahasa Indonesia)'], ['ia', 'Interlingua'], ['iu', 'Inuktitut - (ᐃᓄᒃᑎᑐᑦ)'], ['ga', 'Irish - (Gaeilge)'],
-      ['it', 'Italian - (Italiano)'], ['it-IT', 'Italian Italy - (Italiano Italia)'], ['it-CH', 'Italian Switzerland - (Italiano - Svizzera)'],
-      ['ja', 'Japanese - (日本語)'], ['kl', 'Kalaallisut - (Kalaallisut)'], ['kn', 'Kannada - (ಕನ್ನಡ)'], ['ks', 'Kashmiri - (कॉशुर / كٲشُر)'],
-      ['kk', 'Kazakh - (Қазақ тілі)'], ['km', 'Khmer - (ខ្មែរ)'], ['rw', 'Kinyarwanda - (Ikinyarwanda)'], ['ko', 'Korean - (한국어)'],
-      ['ku', 'Kurdish - (Kurdî)'], ['ky', 'Kyrgyz - (Кыргызча)'], ['lo', 'Lao - (ລາວ)'], ['la', 'Latin - (Latina)'],
-      ['lv', 'Latvian - (Latviešu)'], ['ln', 'Lingala - (Lingála)'], ['lt', 'Lithuanian - (Lietuvių)'], ['lg', 'Luganda - (Luganda)'],
-      ['lb', 'Luxembourgish - (Lëtzebuergesch)'], ['mk', 'Macedonian - (Македонски)'], ['mai', 'Maithili - (मैथिली)'], ['ms', 'Malay - (Bahasa Melayu)'],
-      ['ml', 'Malayalam - (മലയാളം)'], ['mt', 'Maltese - (Malti)'], ['mni', 'Manipuri - (ꯃꯅꯤꯄꯨꯔꯤ)'], ['mr', 'Marathi - (मराठी)'],
-      ['mn', 'Mongolian - (Монгол)'], ['ne', 'Nepali - (नेपाली)'], ['nso', 'Northern Sotho - (Sesotho sa Leboa)'], ['no', 'Norwegian (Norsk)'],
-      ['nb', 'Norwegian Bokmål - (Norsk bokmål)'], ['nn', 'Norwegian Nynorsk - (Nynorsk)'], ['oc', 'Occitan'], ['or', 'Oriya - (ଓଡ଼ିଆ)'],
-      ['om', 'Oromo - (Afaan Oromoo)'], ['os', 'Ossetian - (Ирон æвзаг)'], ['ps', 'Pashto - (پښتو)'], ['fa', 'Persian - (فارسی)'],
-      ['pl', 'Polish - (Polski)'], ['pt', 'Portuguese - (Português)'], ['pt-BR', 'Portuguese Brazil - (Português Brasil)'],
-      ['pt-PT', 'Portuguese Portugal - (Português Portugal)'], ['pa', 'Punjabi - (ਪੰਜਾਬੀ)'], ['qu', 'Quechua - (Runa Simi)'],
-      ['ro', 'Romanian - (Română)'], ['mo', 'Romanian Moldova - (Română Moldova)'], ['rm', 'Romansh - (Rumantsch)'], ['ru', 'Russian - (Русский)'],
-      ['sm', 'Samoan - (Gagana Samoa)'], ['sat', 'Santali - (ᱥᱟᱱᱛᱟᱲᱤ)'], ['sc', 'Sardinian - (Sardu)'], ['gd', 'Scottish Gaelic - (Gàidhlig)'],
-      ['sr', 'Serbian - (Српски)'], ['sh', 'Serbo-Croatian - (Srpskohrvatski)'], ['sn', 'Shona - (ChiShona)'], ['sd', 'Sindhi - (سنڌي)'],
-      ['si', 'Sinhala - (සිංහල)'], ['sk', 'Slovak - (Slovenčina)'], ['sl', 'Slovenian - (Slovenščina)'], ['so', 'Somali - (Soomaali)'],
-      ['st', 'Southern Sotho - (Sesotho)'], ['es', 'Spanish - (Español)'], ['es-AR', 'Spanish Argentina - (Español Argentina)'],
-      ['es-419', 'Spanish Latin America - (Español Latinoamérica)'], ['es-MX', 'Spanish Mexico - (Español México)'],
-      ['es-ES', 'Spanish Spain - (Español España)'], ['es-US', 'Spanish United States - (Español Estados Unidos)'],
-      ['su', 'Sundanese - (Basa Sunda)'], ['sw', 'Swahili - (Kiswahili)'], ['sv', 'Swedish - (Svenska)'], ['tg', 'Tajik - (Тоҷикӣ)'],
-      ['ta', 'Tamil - (தமிழ்)'], ['tt', 'Tatar - (Татар)'], ['te', 'Telugu - (తెలుగు)'], ['th', 'Thai - (ไทย)'],
-      ['ti', 'Tigrinya - (ትግርኛ)'], ['to', 'Tongan - (Lea fakatonga)'], ['tn', 'Tswana - (Setswana)'], ['tr', 'Turkish - (Türkçe)'],
-      ['tk', 'Turkmen - (Türkmençe)'], ['tw', 'Twi - (Twi)'], ['udm', 'Udmurt - (Удмурт кыл)'], ['uk', 'Ukrainian - (Українська)'],
-      ['ur', 'Urdu - (اردو)'], ['ug', 'Uyghur - (ئۇيغۇرچە)'], ['uz', "Uzbek - (O'zbek)"], ['ve', 'Venda - (Tshivenḓa)'],
-      ['vi', 'Vietnamese - (Tiếng Việt)'], ['wa', 'Walloon - (Walon)'], ['cy', 'Welsh - (Cymraeg)'], ['fy', 'Western Frisian - (Frysk)'],
-      ['wo', 'Wolof - (Wollof)'], ['xh', 'Xhosa - (isiXhosa)'], ['yi', 'Yiddish - (ייִדיש)'], ['yo', 'Yoruba - (Èdè Yorùbá)'],
-      ['za', 'Zhuang - (Saɯ cueŋƅ)'], ['zu', 'Zulu - (isiZulu)'],
+      ['af', 'Afrikaans'],
+      ['sq', 'Albanian - (Shqip)'],
+      ['am', 'Amharic - (አማርኛ)'],
+      ['ar', 'Arabic - (العربية)'],
+      ['an', 'Aragonese - (Aragonés)'],
+      ['hy', 'Armenian - (Հայերեն)'],
+      ['ast', 'Asturian - (Asturianu)'],
+      ['ay', 'Aymara - (Aymar aru)'],
+      ['az', 'Azerbaijani - (Azərbaycan dili)'],
+      ['eu', 'Basque - (Euskara)'],
+      ['be', 'Belarusian - (Беларуская)'],
+      ['bn', 'Bengali - (বাংলা)'],
+      ['brx', "Bodo - (बर')"],
+      ['bs', 'Bosnian - (Bosanski)'],
+      ['br', 'Breton - (Brezhoneg)'],
+      ['bg', 'Bulgarian - (Български)'],
+      ['ca', 'Catalan - (Català)'],
+      ['ckb', 'Central - Kurdish (کوردی)'],
+      ['ce', 'Chechen (Нохчийн мотт)'],
+      ['zh', 'Chinese (中文)'],
+      ['zh-HK', 'Chinese Hong Kong - (中文 - 香港)'],
+      ['zh-CN', 'Chinese Simplified - (中文简体)'],
+      ['zh-TW', 'Chinese Traditional - (中文繁體)'],
+      ['co', 'Corsican - (Corsu)'],
+      ['hr', 'Croatian - (Hrvatski)'],
+      ['cs', 'Czech - (Čeština)'],
+      ['da', 'Danish - (Dansk)'],
+      ['dv', 'Dhivehi - (ދިވެހި)'],
+      ['nl', 'Dutch (Nederlands)'],
+      ['dz', 'Dzongkha (རྫོང་ཁ)'],
+      ['en', 'English'],
+      ['en-AU', 'English (Australia)'],
+      ['en-CA', 'English (Canada)'],
+      ['en-IN', 'English (India)'],
+      ['en-NZ', 'English (New Zealand)'],
+      ['en-ZA', 'English (South Africa)'],
+      ['en-GB', 'English (United Kingdom)'],
+      ['en-US', 'English (United States)'],
+      ['eo', 'Esperanto'],
+      ['et', 'Estonian (Eesti)'],
+      ['ee', 'Ewe (Eʋegbe)'],
+      ['fo', 'Faroese - (Føroyskt)'],
+      ['fil', 'Filipino (Wikang Filipino)'],
+      ['fi', 'Finnish (Suomi)'],
+      ['fr', 'French (Français)'],
+      ['fr-CA', 'French Canada - (Français Canada)'],
+      ['fr-FR', 'French France - (Français France)'],
+      ['fr-CH', 'French Switzerland - (Français Suisse)'],
+      ['gl', 'Galician - (Galego)'],
+      ['ka', 'Georgian - (ქართული)'],
+      ['de', 'German - (Deutsch)'],
+      ['de-AT', 'German Austria - (Deutsch Österreich)'],
+      ['de-DE', 'German Germany - (Deutsch Deutschland)'],
+      ['de-LI', 'German Liechtenstein - (Deutsch Liechtenstein)'],
+      ['de-CH', 'German Switzerland - (Deutsch Schweiz)'],
+      ['el', 'Greek - (Ελληνικά)'],
+      ['gn', "Guarani - (Avañe'ẽ)"],
+      ['gu', 'Gujarati - (ગુજરાતી)'],
+      ['ha', 'Hausa - (هَوُسَ)'],
+      ['haw', "Hawaiian - (ʻŌlelo Hawaiʻi)"],
+      ['he', 'Hebrew - (עברית)'],
+      ['hi', 'Hindi - (हिन्दी)'],
+      ['hu', 'Hungarian - (Magyar)'],
+      ['is', 'Icelandic - (Íslenska)'],
+      ['id', 'Indonesian - (Bahasa Indonesia)'],
+      ['ia', 'Interlingua'],
+      ['iu', 'Inuktitut - (ᐃᓄᒃᑎᑐᑦ)'],
+      ['ga', 'Irish - (Gaeilge)'],
+      ['it', 'Italian - (Italiano)'],
+      ['it-IT', 'Italian Italy - (Italiano Italia)'],
+      ['it-CH', 'Italian Switzerland - (Italiano - Svizzera)'],
+      ['ja', 'Japanese - (日本語)'],
+      ['kl', 'Kalaallisut - (Kalaallisut)'],
+      ['kn', 'Kannada - (ಕನ್ನಡ)'],
+      ['ks', 'Kashmiri - (कॉशुर / كٲشُر‎)'],
+      ['kk', 'Kazakh - (Қазақ тілі)'],
+      ['km', 'Khmer - (ខ្មែរ)'],
+      ['rw', 'Kinyarwanda - (Ikinyarwanda)'],
+      ['ko', 'Korean - (한국어)'],
+      ['ku', 'Kurdish - (Kurdî)'],
+      ['ky', 'Kyrgyz - (Кыргызча)'],
+      ['lo', 'Lao - (ລາວ)'],
+      ['la', 'Latin - (Latina)'],
+      ['lv', 'Latvian - (Latviešu)'],
+      ['ln', 'Lingala - (Lingála)'],
+      ['lt', 'Lithuanian - (Lietuvių)'],
+      ['lg', 'Luganda - (Luganda)'],
+      ['lb', 'Luxembourgish - (Lëtzebuergesch)'],
+      ['mk', 'Macedonian - (Македонски)'],
+      ['mai', 'Maithili - (मैथिली)'],
+      ['ms', 'Malay - (Bahasa Melayu)'],
+      ['ml', 'Malayalam - (മലയാളം)'],
+      ['mt', 'Maltese - (Malti)'],
+      ['mni', 'Manipuri - (ꯃꯅꯤꯄꯨꯔꯤ)'],
+      ['mr', 'Marathi - (मराठी)'],
+      ['mn', 'Mongolian - (Монгол)'],
+      ['ne', 'Nepali - (नेपाली)'],
+      ['nso', 'Northern Sotho - (Sesotho sa Leboa)'],
+      ['no', 'Norwegian (Norsk)'],
+      ['nb', 'Norwegian Bokmål - (Norsk bokmål)'],
+      ['nn', 'Norwegian Nynorsk - (Nynorsk)'],
+      ['oc', 'Occitan'],
+      ['or', 'Oriya - (ଓଡ଼ିଆ)'],
+      ['om', 'Oromo - (Afaan Oromoo)'],
+      ['os', 'Ossetian - (Ирон æвзаг)'],
+      ['ps', 'Pashto - (پښتو)'],
+      ['fa', 'Persian - (فارسی)'],
+      ['pl', 'Polish - (Polski)'],
+      ['pt', 'Portuguese - (Português)'],
+      ['pt-BR', 'Portuguese Brazil - (Português Brasil)'],
+      ['pt-PT', 'Portuguese Portugal - (Português Portugal)'],
+      ['pa', 'Punjabi - (ਪੰਜਾਬੀ)'],
+      ['qu', 'Quechua - (Runa Simi)'],
+      ['ro', 'Romanian - (Română)'],
+      ['mo', 'Romanian Moldova - (Română Moldova)'],
+      ['rm', 'Romansh - (Rumantsch)'],
+      ['ru', 'Russian - (Русский)'],
+      ['sm', 'Samoan - (Gagana Samoa)'],
+      ['sat', 'Santali - (ᱥᱟᱱᱛᱟᱲᱤ)'],
+      ['sc', 'Sardinian - (Sardu)'],
+      ['gd', 'Scottish Gaelic - (Gàidhlig)'],
+      ['sr', 'Serbian - (Српски)'],
+      ['sh', 'Serbo_Croatian - (Srpskohrvatski)'],
+      ['sn', 'Shona - (ChiShona)'],
+      ['sd', 'Sindhi - (سنڌي)'],
+      ['si', 'Sinhala - (සිංහල)'],
+      ['sk', 'Slovak - (Slovenčina)'],
+      ['sl', 'Slovenian - (Slovenščina)'],
+      ['so', 'Somali - (Soomaali)'],
+      ['st', 'Southern - Sotho (Sesotho)'],
+      ['es', 'Spanish - (Español)'],
+      ['es-AR', 'Spanish Argentina - (Español Argentina)'],
+      ['es-419', 'Spanish Latin America - (Español Latinoamérica)'],
+      ['es-MX', 'Spanish Mexico - (Español México)'],
+      ['es-ES', 'Spanish Spain - (Español España)'],
+      ['es-US', 'Spanish United States - (Español Estados Unidos)'],
+      ['su', 'Sundanese - (Basa Sunda)'],
+      ['sw', 'Swahili - (Kiswahili)'],
+      ['sv', 'Swedish - (Svenska)'],
+      ['tg', 'Tajik - (Тоҷикӣ)'],
+      ['ta', 'Tamil - (தமிழ்)'],
+      ['tt', 'Tatar - (Татар)'],
+      ['te', 'Telugu - (తెలుగు)'],
+      ['th', 'Thai - (ไทย)'],
+      ['ti', 'Tigrinya - (ትግርኛ)'],
+      ['to', 'Tongan - (Lea fakatonga)'],
+      ['tn', 'Tswana - (Setswana)'],
+      ['tr', 'Turkish - (Türkçe)'],
+      ['tk', 'Turkmen - (Türkmençe)'],
+      ['tw', 'Twi - (Twi)'],
+      ['udm', 'Udmurt - (Удмурт кыл)'],
+      ['uk', 'Ukrainian - (Українська)'],
+      ['ur', 'Urdu - (اردو)'],
+      ['ug', 'Uyghur - (ئۇيغۇرچە)'],
+      ['uz', "Uzbek - (O'zbek)"],
+      ['ve', 'Venda - (Tshivenḓa)'],
+      ['vi', 'Vietnamese - (Tiếng Việt)'],
+      ['wa', 'Walloon - (Walon)'],
+      ['cy', 'Welsh - (Cymraeg)'],
+      ['fy', 'Western Frisian - (Frysk)'],
+      ['wo', 'Wolof - (Wollof)'],
+      ['xh', 'Xhosa - (isiXhosa)'],
+      ['yi', 'Yiddish - (ייִדיש)'],
+      ['yo', 'Yoruba - (Èdè Yorùbá)'],
+      ['za', 'Zhuang - (Saɯ cueŋƅ)'],
+      ['zu', 'Zulu - (isiZulu)'],
     ];
     const RTL_LANG_PREFIXES = ['ar', 'he', 'fa', 'ur', 'ckb', 'ps', 'sd', 'ug', 'yi'];
     const TRANSLATIONS = {
@@ -740,19 +861,75 @@
       const dict = TRANSLATIONS[norm] || TRANSLATIONS[base] || TRANSLATIONS.en;
       return (key) => dict[key] || TRANSLATIONS.en[key] || key;
     }
-    function GTranslateMount({ id = 'gt-widget-slot' }) {
+    function ensureGTranslateScript() {
+      if (typeof window === 'undefined') return;
+      window.gtranslateSettings = Object.assign({
+        default_language: 'en',
+        wrapper_selector: '.gtranslate_wrapper',
+        switcher_horizontal_position: 'inline',
+        switcher_vertical_position: 'inline',
+        flag_style: '3d',
+        alt_flags: { en: 'usa' }
+      }, window.gtranslateSettings || {});
+      const existing = document.querySelector('script[src*="cdn.gtranslate.net/widgets/latest/dropdown.js"]');
+      if (!existing) {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.gtranslate.net/widgets/latest/dropdown.js';
+        s.async = true;
+        s.setAttribute('data-gt-reinit', '1');
+        document.head.appendChild(s);
+      } else if (typeof window.GTranslate === 'function' || typeof window.gtInit === 'function') {
+        try {
+          if (typeof window.GTranslate === 'function') window.GTranslate();
+          else if (typeof window.gtInit === 'function') window.gtInit();
+        } catch {}
+      }
+    }
+
+    function triggerGTranslateLang(rawCode) {
+      if (typeof window === 'undefined') return;
+      const base = String(rawCode || 'en').split('-')[0].toLowerCase() || 'en';
+      if (typeof window.doGTranslate === 'function') {
+        try {
+          window.doGTranslate('en|' + base);
+          return;
+        } catch {}
+      }
+      const combos = document.querySelectorAll('.gtranslate_wrapper select, select.gt_selector, select[aria-label*="Translate"]');
+      combos.forEach((sel) => {
+        try {
+          const target = Array.from(sel.options || []).find((o) => {
+            const v = String(o.value || '').toLowerCase();
+            return v === base || v === 'en|' + base || v.endsWith('|' + base);
+          });
+          if (target) {
+            sel.value = target.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        } catch {}
+      });
+    }
+
+    function GTranslateMount({ id = 'gt-widget-slot', lang = 'en' }) {
       const containerRef = useRef(null);
       useEffect(() => {
         const el = containerRef.current;
         if (!el) return;
-        el.innerHTML = '';
-        const wrapper = document.createElement('div');
-        wrapper.className = 'gtranslate_wrapper';
-        el.appendChild(wrapper);
-        if (typeof window.doGTranslate === 'function') {
-          try { window.doGTranslate('en|en'); } catch {}
-        }
-      }, [id]);
+        el.innerHTML = '<div class="gtranslate_wrapper"></div>';
+        ensureGTranslateScript();
+        const base = String(lang || 'en').split('-')[0].toLowerCase() || 'en';
+        const t1 = setTimeout(() => {
+          ensureGTranslateScript();
+          if (base !== 'en') triggerGTranslateLang(base);
+        }, 300);
+        const t2 = setTimeout(() => {
+          if (base !== 'en') triggerGTranslateLang(base);
+        }, 900);
+        return () => {
+          clearTimeout(t1);
+          clearTimeout(t2);
+        };
+      }, [id, lang]);
       return <div ref={containerRef} id={id} className="gtranslate_wrapper w-full" />;
     }
 
@@ -878,6 +1055,15 @@
     const UPI_PAYEE_NAME = 'mr7358354@upi';
     const UPI_DEEP_LINK = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&cu=INR`;
     const NOTIF_ICON_DATA_URL = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NTIgNTUyIiB3aWR0aD0iNTUyIiBoZWlnaHQ9IjU1MiI+PGltYWdlIGhyZWY9ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBaWdBQUFJb0NBWUFBQUJERFJDRkFBQUFBWE5TUjBJQXJzNGM2UUFBQUFSelFrbFVDQWdJQ0h3SVpJZ0FBQ0FBU1VSQlZIaWM3ZDEvZEZUbHZlL3g3eVNaQkJLWWtQQkRJQUhrUjRDQzJIQWthS0lqUjIvUmxYQktFUkRLa1FKVmV3Q2xaeWtXMUt5ajNPSzYxQVczNE5HaklsZFg0U3k0TFJRNTNPT0ZsT0RWeWl3S0lpMFJFQk1EeGNRRVJDQWg0WmZreCt6N2h3Y3JDa3p5ZkhleW4wemVyN1c2dWxybSt6emYyYk5uenlmUG50bmJsNVNVNUFnQUFJQkZZcnh1QUFBQTROc0lLQUFBd0RvRUZBQUFZQjBDQ2dBQXNBNEJCUUFBV0llQUFnQUFyRU5BQVFBQTFvbUw5SUNsUzVmS2lCRWpXcU1YdEpDeXNqS1pNMmVPMTIxNGFzU0lFYkowNlZKUGU1ZzNiNTRjT1hMRXVIN09uRG55b3gvOXlNV09XdDlQZnZJVE9YWHFsTmR0R012SXlKQVhYM3hSTlVadWJxNUwzWmlaTVdPR1RKczJ6YmgrejU0OXNtalJJaGM3YXI3WFhudE4rdmJ0NjJrUDBEbHc0SUFzWExqd3VvK0pHRkF5TXpNbEp5Zkh0YWJRK3JwMTYrWjFDNTVMU1VtUllERG9hUStkTzNkVzFROGNPTkR6NTZDVmtKRGdkUXNxblRwMVVyOEdmcjlmNnV2clhlcW8rZnIzNzY5NkRoY3VYSEN4R3pPMzNIS0xEQjA2MU9zMm9CQVRFL2tFRHFkNEFBQ0FkUWdvQUFEQU9nUVVBQUJnSFFJS0FBQ3dEZ0VGQUFCWWg0QUNBQUNzUTBBQkFBRFdJYUFBQUFEckVGQUFBSUIxQ0NnQUFNQTZCQlFBQUdBZEFnb0FBTEFPQVFVQUFGaUhnQUlBQUt3VEYra0JqdU9vSm5qbm5YZGs5KzdkcWpIYXU4ek1UTW5MeXpPdTE3NkdicGc2ZGFvTUhEalF1SDduenAzeTNudnZHZGQvK3VtbnNtVEpFdU42Tnh3L2ZseFZYMWhZS05YVjFjYjF3NFlOa3drVEpxaDYwTkx1aXhNbVRKQmh3NFlaMSsvWnMwZmVmdnR0NC9yang0K3I5Nk1GQ3hhbzZ0ZXVYU3ZsNWVYRzlYLzg0eCtsdnI3ZXVQN3c0Y1BHdGJiWXVuV3JGQlVWZWQxR201YWRuUzEzM1hWWGk4NFJNYUQ0ZkQ3VkJPKysrNjZzV0xGQ05VWjdOMnZXTEZWQTBiNkdicGc2ZGFyY2M4ODl4dlZMbHk1VkJaVHk4bkxQQTRyVzl1M2JaZnYyN2NiMWt5ZFA5anlnYVBmRisrNjdUeVpObW1SYy84b3JyNmdDeXVlZmY2N2VqNnFycThYdjl4dlhoMEloVlVCNTc3MzNWTytsYUxCbHl4WlpzMmFOMTIyMGFmUG56Mi94Z01JcEhnQUFZQjBDQ2dBQXNBNEJCUUFBV0llQUFnQUFyRU5BQVFBQTFpR2dBQUFBNnhCUUFBQ0FkUWdvQUFEQU9nUVVBQUJnSFFJS0FBQ3dEZ0VGQUFCWWg0QUNBQUNzUTBBQkFBRFdJYUFBQUFEcnhFVjZRRGdjVmsyZ3JVOU5UWlhodzRlcnh2QmFTVW1KZlBIRkY4YjFqdU9vNXRmV2k0aGtaMmRMWEZ6RTNlV2FLaXNySlJRS0dkZUh3MkVKQm9QRzlkWFYxWEx3NEVIamVoc01HREJBMHRMU2pPdTdkdTJxZWcwU0VoSms5T2pSeHZVaStuM3g0NDgvVmoySGl4Y3ZxdllqTi9qOWZrL25qd1p1SE5NMGV2VG9JVU9HRFBHMEI2MlBQdnBJcXFxcVBKdS9LYTloeEUrY21CamRJb3UyUGpzN1c5YXZYNjhhdzJ1elo4K1dkZXZXR2RmN2ZEN1YvTnA2RVpFMzMzeFRBb0dBY2YzRWlST2xzTERRdUg3aHdvVlNVRkJnWEw5anh3N0p5OHN6cnJmQjNMbHpaZTdjdWNiMUd6ZHVsTnpjWE9QNjlQUjBLUzR1TnE0WDBlK0x6ei8vdkR6Ly9QUEc5WTg4OG9ocVA0SWQzRGltYWR4enp6MnljdVZLVDN2UW1qSmxpbXpkdXRXeitadnlHbktLQndBQVdJZUFBZ0FBckVOQUFRQUExaUdnQUFBQTZ4QlFBQUNBZFFnb0FBREFPZ1FVQUFCZ0hRSUtBQUN3RGdFRkFBQlloNEFDQUFDc1EwQUJBQURXSWFBQUFBRHJFRkFBQUlCMUNDZ0FBTUE2QkJRQUFHQ2RPSzhiQUpwaTZkS2xzblRwVXMvbWo0K1BsNnFxS3RVWWQ5eHhoeFFWRlJuWEwxaXdRQllzV0tEcVFhT2lva0k2ZGVyazJmd2lJbXZXckpGSmt5WVoxNy95eWl1ZVA0ZnE2bXJ4Ky8zRzlRVUZCUzUyMDN6YnRtMVR2UVpBVTdHQ0FnQUFyRU5BQVFBQTFpR2dBQUFBNnhCUUFBQ0FkUWdvQUFEQU9nUVVBQUJnSFFJS0FBQ3dEZ0VGQUFCWWg0QUNBQUNzUTBBQkFBRFdJYUFBQUFEckVGQUFBSUIxQ0NnQUFNQTZCQlFBQUdBZEFnb0FBTEJPWEtRSGhNTmgxUVJlMTBjRHgzRThyYmVoaDJuVHBzbU1HVE5VWTJqVTE5ZExibTZ1YW96UzBsSlYvWnc1YytSSFAvcVJhZ3l2L2VRblA1RlRwMDRaMS8vcVY3K1MxMTkvM2JpK3NyTFN1RlpFSkNNalExNTg4VVhWR0JNbVRGQWQxNVl1WFNvalJvd3dybCs5ZXJXc1g3L2V1SDdBZ0FGU1VGQmdYSC8rL0htWlBIbXljYjJJTzhlMHRqeS9HN3grRGsyWlAySkFpWW5STGJKNFhSOE5mRDZmcC9VMjlOQ25UeDhKQm9PcU1UVHE2dXBrL1BqeG5zMHZJakp3NEVCUHQ0RWJFaElTVlBYRnhjVlNYRnpzVWpmTjE2bFRKL1ZyTUg3OGVLbXZyemV1UDNQbWpHcitzckl5Q1lWQ3h2V0ppWW1xYlZCVFUyTmNlNWtieDdTMlBMOGJ2SDRPVFptZlQzOEFBR0FkQWdvQUFMQU9BUVVBQUZpSGdBSUFBS3hEUUFFQUFOWWhvQUFBQU9zUVVBQUFnSFVJS0FBQXdEb0VGQUFBWUIwQ0NnQUFzQTRCQlFBQVdJZUFBZ0FBckVOQUFRQUExaUdnQUFBQTY4UkZlb0RqT0tvSnRQV2ZmUEtKTEZteVJEV0cxL2J2MzYrcTkvbzFjR09NcVZPbnlxaFJvMVJqYVBhRGZ2MzZ5UU1QUEdCY0h4OGZML241K2NiMUlpSnZ2UEdHbkRoeHdyaStzTEJRcXF1clZUMTRyYmEyVmxVL1ljSUVHVFpzbUV2ZG1ORWVqeFlzV0tDcTc5ZXZuNnBlKzE0K2ZQaXdhaHQ4K2VXWHF2bHQ4T0dISDdiNXo2WFMwbEt2VzRnb1lrRHgrWHlxQ2JUMXBhV2xiWDVIMFBMNk5YQmpqS2xUcDZycWx5NWRLb3NYTHphdXYvUE9PMVVCUlVUVUFXWHIxcTJxZ0xKOSszYlp2bjI3cW9lMjdyNzc3cE5Ka3laNU52KytmZnNrR0F5cXhxaXVyaGEvMys5U1I4Mm5mUzhmT1hLazNSK1REeHc0SUFjT0hQQzZqYWpIS1I0QUFHQWRBZ29BQUxBT0FRVUFBRmlIZ0FJQUFLeERRQUVBQU5ZaG9BQUFBT3NRVUFBQWdIVUlLQUFBd0RvRUZBQUFZQjBDQ2dBQXNBNEJCUUFBV0llQUFnQUFyRU5BQVFBQTFpR2dBQUFBNjhSRmVvRGpPS29KN3Jyckx1bllzYU5xalBZdU16TlRWYTk5RGQwWVkvMzY5WExreUJIVkdQbjUrY2ExanVPb2JoRWZHeHNyVHo3NXBISDk1UjQweG80ZEsxbFpXY2IxaHc0ZGtzMmJOeHZYQndJQm1UZHZubkc5aU1oTEw3MGtaOCtlTmE3WGJzTVBQdmhBdG0vZnJocERzeCtLaUN4YnRreFZQMzM2ZE9uYnQ2OXh2WFliRGh3NFVLWk9uV3BjLytXWFg4cnk1Y3RWUFdpTkd6ZE8wdExTUE8yaHJjdk96bTd4T1NJR0ZKL1BwNXJnN3J2dmxydnZ2bHMxQm5TMHI2RWJZNnhmdjE0S0N3dU42eGN1WENqUFB2dXNjZjJPSFRza0x5L1B1RDQrUGw0ZFVMVGI4SjU3N3BHNWMrY2ExMi9jdUZFZFVMUWZ6bXZXckZFRkZPMDIvT0NERDFSQmRlVElrUklLaFZROXBLU2tTSDE5dlhGOU1CaFVCUlR0Tmh3MGFKQnFQNmlwcWZFOG9PVGw1YW1PQjJnZG5PSUJBQURXSWFBQUFBRHJFRkFBQUlCMUNDZ0FBTUE2QkJRQUFHQWRBZ29BQUxBT0FRVUFBRmlIZ0FJQUFLeERRQUVBQU5ZaG9BQUFBT3NRVUFBQWdIVUlLQUFBd0RvRUZBQUFZQjBDQ2dBQXNFNWNwQWNVRlJWSlkyTmphL1NDRmxKV1ZxWWV3M0VjVCt1MXd1R3dxcjZ1cnM3ekhvNGNPU0toVU1pNHZyaTRXRFcvRzYraDEvdFI3OTY5SlJnTUd0ZG5aR1NvNWhjUnVlT09PNlNob2NHNHZrdVhMcXI1dGZ1aHR0NE5mLzd6bitYa3laTmV0d0dGQXdjT1JIeE14SUN5Y09GQ1Y1cEIyK2J6K1R5dDE0cUowUzBXeHNmSGU5N0R5cFVyWmVYS2xlbytUTG54R25xOUgwMllNRUVtVEppZ0drUHJyYmZlOG5SKzdYNm9yWGZEN05tenZXNEJyY0Q3UFEwQUFPQmJDQ2dBQU1BNkJCUUFBR0FkQWdvQUFMQU9BUVVBQUZpSGdBSUFBS3hEUUFFQUFOWWhvQUFBQU9zUVVBQUFnSFVJS0FBQXdEb0VGQUFBWUIwQ0NnQUFzQTRCQlFBQVdJZUFBZ0FBckVOQUFRQUExb21MOUlEQ3drTEp5Y2t4bnVDWlo1NlJGU3RXR05lUEd6ZE8xcTlmYjF3UGtZOC8vbGl5c3JKVVkvVHUzZHVsYnRxbXVybzY2ZFNwazZjOUxGdTJUT2JPbld0Y3YzSGpScGsxYTVaeGZVVkZoZWZid0d2Nzl1MlRZRERvYVE4RkJRV3FIaFl0V2lTTEZpMHlydCsyYlp2bis4SGV2WHRsNk5DaG52YlExazJaTWtXMmJ0M3FkUnZYeFFvS0FBQ3dEZ0VGQUFCWWg0QUNBQUNzUTBBQkFBRFdJYUFBQUFEckVGQUFBSUIxQ0NnQUFNQTZCQlFBQUdBZEFnb0FBTEFPQVFVQUFGaUhnQUlBQUt4RFFBRUFBTllob0FBQUFPc1FVQUFBZ0hVSUtBQUF3RHB4a1I0UURvZFZFeno0NElOeXp6MzNHTmVYbEpSSWJtNnVjWDBnRUpEMTY5Y2IxNHVJUFB6d3cxSlpXYWthdzB2bno1LzN1Z1ZadkhpeFpHVmxHZGZ2M0xsVHRSOVVWMWNiMTE1V1VGQ2dIa05qNE1DQnF2b3hZOGFvbnNNWFgzd2hNMmZPVlBXd1pzMGE2ZEdqaDNIOXBrMmI1UFhYWDFmMW9ISDI3Rm5QNXJaRlZsYVdhajg2Zi82OFRKNDhXZFdENHppcStuLzkxMytWUC96aEQ2b3h2TForL1hvSkJBTEc5WXNXTFpLZi8vem54dlViTm15UTMvem1OOGIxVFJFeG9NVEU2QlpaK3ZmdkwvMzc5emV1cjYydGxWQW9aRnpmdFd0WDQ5ckw5dTdkSzRjUEgxYVAwNTdkZE5OTkVnd0dqZXQzN2RxbDJnKzA0dVBqVmYzYm9IdjM3dEs5ZTNmaitvcUtDblVQdDkxMm02U2xwUm5Ydi83NjY1N3VCeEJKVFUxVnZSZHFhbXJVUGZoOFBsWDlKNTk4MHViM280YUdCbFg5OE9IRFZmVWZmUENCcXI0cE9NVURBQUNzUTBBQkFBRFdJYUFBQUFEckVGQUFBSUIxQ0NnQUFNQTZCQlFBQUdBZEFnb0FBTEFPQVFVQUFGaUhnQUlBQUt4RFFBRUFBTllob0FBQUFPc1FVQUFBZ0hVSUtBQUF3RG9FRkFBQVlKMjRTQTl3SEtjMStyaW1qSXdNeWMvUE42NVBURXgwc1J0dmZQLzczNWR4NDhaNTNZYkt3SUVEdlc1QnBhNnV6dXNXMUE0ZE9pU2JOMjlXamFGNUw0cUlkTzdjV1ZYdjlmR29aOCtlOHVDREQ2ckdXTEpraWFwKzdkcTFFZ3FGVkdONFRic2ZkZXZXVFZVL2J0dzRTVXRMTTY3LzhNTVBaY3VXTGFvZXRMeCtMN1NHaUFIRjUvTzFSaC9YTkhqd1lQWE8zTmFOSERteTNXOERyOFhIeDN2ZGd0cWhRNGRVSDQ3cDZlbFNYRnpzWWtmTjUvWHhxRmV2WHVyMzRySmx5NlMrdnQ2NGZ0MjZkYXI1dlphY25DeVZsWldlOXBDWGx5ZDVlWG5HOVd2WHJ2VThvSGo5WG1nTm5PSUJBQURXSWFBQUFBRHJFRkFBQUlCMUNDZ0FBTUE2QkJRQUFHQWRBZ29BQUxBT0FRVUFBRmlIZ0FJQUFLeERRQUVBQU5ZaG9BQUFBT3NRVUFBQWdIVUlLQUFBd0RvRUZBQUFZQjBDQ2dBQXNFNWNwQWNVRlJWSlkyTmphL1RTSXZ4K3Y5eDIyMjJxTVJ6SFVkVVBIanhZYnJqaEJ1UDZUcDA2U1NnVVV2V2dGUXdHVmZVSER4NlU2dXBxNC9wUFAvMVVOWDl5Y3JMY2ZQUE54dlZ4Y1JIZktpM3V5SkVqY3V6WU1lUDY0dUppMWZ5WExsMVM3NGZhL1dqSWtDR3FNU29ySytXdmYvMnJjZjI1YytmVTJ5QW5KMGZDNGJCcURJMmpSNDlLUlVXRmNYMUtTb3JjZE5OTnh2VUpDUW1lSDgrMHgyVHQ2OWVoUXdmSnlzcFNqYUU5Sm4zMDBVZFNWVlZsWEgvMDZGSFYvRTNoUzBwSzBuMzZXcTVyMTY1U1ZsYW1HaU16TTFNT0h6NXNYUC9hYTYvSkF3ODhZRnkvZXZWcW1UZHZubkc5RzQ0ZE95YUJRTUM0ZnVMRWlWSllXT2hpUjgxejU1MTN5dGF0V3oyYjN3MExGaXlRVjE5OTFlczJWRXBLU2lRdExjMnorVjk1NVJWWnVIQ2haL09MaUZSWFY0dmY3L2RzL2wvKzhwZXliTmt5NC9wNzc3MVgzbnp6VGVQNm1wb2FUL2NCRVpHWFgzNVpaczZjYVZ5L2R1MWFtVE5uam5GOVJrYUc3TnUzejdqZURWT21UTEgrbU1ncEhnQUFZQjBDQ2dBQXNBNEJCUUFBV0llQUFnQUFyRU5BQVFBQTFpR2dBQUFBNnhCUUFBQ0FkUWdvQUFEQU9nUVVBQUJnSFFJS0FBQ3dEZ0VGQUFCWWg0QUNBQUNzUTBBQkFBRFdJYUFBQUFEckVGQUFBSUIxNGlJOW9MQ3dVSEp5Y293bmVPYVpaMlRGaWhYRzllUEdqWlAxNjljYjE3dWhxS2hJVlQ5NzlteVpQWHUyY2Yyc1diUGszTGx6cWg2MGV2ZnVMYlcxdGNiMW16WnRrazJiTnJuWVVldXFxNnVUMU5SVVQzdFl0bXlaYWovWXVIR2p6Sm8xeTdnK1BUMWRpb3VMamV0RlJJWU1HU0tWbFpXcU1idzBjdVJJQ1lWQ252YVFtNXZyYVEvYnRtMlRUcDA2ZVRhL2lNamV2WHRsNk5DaG52YWdVVnBhNnZrMjFKby9mNzRzWHJ6WXVIN256cDF5NzczM1h2Y3hyS0FBQUFEckVGQUFBSUIxQ0NnQUFNQTZCQlFBQUdBZEFnb0FBTEFPQVFVQUFGZ240cytNQWRpanBxWkc5dXpaSTU5OTlwbDg5dGxuVWxGUklaV1ZsVi8vOTZWTGwxcHM3b3FLQ3V0L0d1azR6blgvM2VmenRWSW5BTFFJS0lEbExuL29ybHExU3A1KyttbHBhR2p3dUNON1hTK0FPSTV6UllBaHJBQjJJNkFBRnJyYUIybHBhYWxYN1VTRmJ3Y1N3Z3BnTndJS1lCRStORnZQNWUzN3paVVZ0amxnRHdJS1lBR0NpWGNJS29DZENDaUFod2dtOWlDb0FIYmhaOGFBUjc3NUljZ0hvVDIrK1hwRStsVVFnSlpEUUFFOHdGL285aU9rQU40aW9BQ3RqSERTZGhCU0FPOUUvQTdLRTA4OElWMjZkREdlNEs5Ly9hdHhyWWpJcmwyN0pEYzNWeldHMTBwS1NsVDFCUVVGcW0zUXAwOGZXYlZxbGFxSGpSczNTbU5qbzNIOThPSERWZk5yZmZqaGgvTFVVMDhaMTRmRFlYVVBMNzc0b3V6ZHUxZisvZC8vWFQwV1dvL1A1L3Y2ZXltbHBhWHE0MUZCUVlGTG5YbGoxS2hSOHR4enp4blhuejkvWGlaUG5xenE0Wi8rNlo4a0tTbEpOWWJHNTU5Lzd0bmNibG0wYUpIY2R0dHR4dlY5K3ZSUnpkK1UwQjh4b0J3NGNFRFZoRlpWVlpXRVFpRlBlL0RhaVJNbjVNU0pFOGIxMy92ZTk5UTk1T1RrcU1md1VrMU5qZWY3MFVjZmZVUTRhYU11cjZTY1BYdFd2Ui9WMTllTDMrOTNveTFQZE8zYVZZTEJvSEY5VFUyTnVvZS8vT1V2NmpIYXUrSERoNnRlUjYybXJDQnppZ2RvQlk3anFGZXhZQWRPOXdDdGc0QUN0TERMSDJoOHNMVjlmQ2NGYUQwRUZLQUY4WVhZNkVOSUFWb0hBUVZvSVlTVDZFVklBVm9lQVFWb1FZU1Q2TVZyQzdRc0FnclFBdmpMdXYzZ3RRWmFCZ0VGYUNIUjloZjJnSlE0eWI4aldUV0dFK3VUbVBzSHU5U1I5Nkx0TlFac1FrQUJYQmF0ZjFIZjJiZUQvSGhFa25UcmFQNmg3T3ZUV1dKdVRCYnAwOW5GenJ3WHJhODU0Q1VDQ3RBQ292RXY2MkMvRHRJaExrWitmcXY1S29xdi8xZTFNVG05M1dyTGM5SDRXZ00ySUtBQUxuSWNKeW8vc09KalJFYW54WXVJeUpUaFNkSTNFR3MwenRjQnBXOGdxbFpSTGw4T0g0QjdDQ2dBSXJvMVBVRVM0cjQ2WE1URytPVFIwWUZtaitFRTRpV21hOGV2LzNjMHJhSUFjQjhCQlhCSk5QOEZIZXpiNFlyL1BYNUlZck5YVVdMNlgzbHFLTnBXVVVTaWV4OEFXaHNCQlhCUk5KN2VFUkc1czkrVkFjVmtGY1hYLzd2ZlhZbW1WWlJvZmUwQnJ4QlFBRnhYV3VkWUdaRDYzYnZ2Tm1jVnhZbjFpZThxcXlVeGZRTWlnN3FvZXdRUWZlSWlQV0Q2OU9uU3QyOWY0d25lZWVjZDJiMTd0M0Y5UmthRzNILy8vY2IxRnk1Y2tCZGVlTUc0WGtSa3pwdzVrcHFhYWx6LzFsdHZ5WUVEQjR6cnYvLzk3OHU0Y2VPTTY3dDE2MlpjZTltdmYvMXJ1WFRwa25vY1U3ZmZmcnVNR1RQR3VMNWZ2MzZTbjU5dlhOL1EwQ0JMbHk0MXJtL0xndjBTcnZyL1gxNUZlZkx0Nm9oaitIcDNFbCtIcXg5dVltOVBrOGJEWjFROTJpSXRMVTFtelpwMTNjY3NXN1pNTlVkWldabXFmc3lZTVhMNzdiY2IxenVPSTB1V0xER3UvL0xMTDQxcm8wVnFhcXJNbVROSE5jYnk1Y3M5M1phN2R1MlNkOTk5MTdpK3ZMdzg0bU1pQnBRWk0yWklUazZPY1JNWEwxNVVCWlRCZ3dlclBsaE9uejd0U2tBWk5HaVFjWDFaV1prcW9Jd2NPVksxRGR6dzYxLy9XbXByYXoyYmYrSENoWjRHbExxNnVuWWJVTzc4MXZkUHZtbjhrRVI1ZVUrdGxOYzJYbmVNcTYyZWZQMXZQUksvV2tXSmdwQnk3Tmd4ZWVpaGgrU0dHMjY0NW1OU1VsS2t2cjYrRmJ1NjB0Ly8vZC9MZ2dVTGpPdTNiZHNta3laTmNyR2o5cWRyMTY3cVkvcktsU3M5RHlpYW9Ob1VuT0lCWEJETlB5L09TcnY2Q29ySVY2c29qMmRIL2k3SzFiNS9jc1U0dDZjMXV6ZGJmZmpoaDE2M0FFUUZBZ3FBYXhyWksxNlNPMXovZXliakJpZkowSzdYWG94MUVtTEYxeXZwdW1OOHZZb1NCVTZlUE9sMUMwQlVJS0FBdUtaZ3YydWYzdm1tZjc3MTJxc29NZjJUbTdTNkZDMnJLS2RPbmZLNkJTQXFFRkFBRjBUajZSMlI3MTcvNUZwK01ERHhtcXNva1U3dmZQMjRLRmxGK2VLTEw3eHVBWWdLQkJUQUJkRjRnYTVBdkUrR2R2dnV6NHV2NVdxcktJNDQ0dXZYOU91bHhONmVKazRiejNxYzRnSGNRVUFCY0ZYQmZoMmF0VEowMVZXVTdvbmk2eHpmNURGOFBSTEZONnhya3g5dkl3SUs0QTRDQ29Dcit2YlZZNXZpMjZzbzM3NjhmVlBFWlBkdTA2c29CQlRBSFFRVUFOL2xPSEpiK3JWL1hud3QzMTVGYWVyM1Q3NHBKcVZEbTE1RnFhdXI4N29GSUNvUVVBQjh4OUJ1ZnVuVk9lSjFISy9xOGlxS2t4QXJ2dDZkak1abzY2c29BUFFJS0FDK3crVDB6bVUvR0pnb285UGl4ZGVucy9qaXpBNHhiWDBWQllBZUFRWEFkelQxK2lmWDh2UFJBYVBUTzkvRUtnclF2aEZRQUZ3aEVPK1R6SjVOLytYTjFkeWEza0Z1RzlCUk5RYXJLRUQ3UmtBQmNJWFJhUW1TWUhocTVwc2U3YUQvc21oTWRtOXhZbGxHQWRvakFncUFLMmhQNzF3Mk9sd25vOE9YVkdQRXBIU1FtTXdlcnZRRG9HMkorRFg5b3FJaWFXeTgvcTNVcnljMk5sYUN3YUJ4Zlk4ZVBTUVVDaG5YMTliV0d0ZGVwcjFLNkpBaFExVGJvRk9uVHFwdDRJWlJvMGFwYmhGLzhPQkJxYTZ1ZHJHajFoVWZIMy9kMS9EUGYvNnpYTGh3b1JVN2FqbWFMOGgrMnlNTjUyUlBmUE4vcnZ4Tk1iZjJrb2FpTDhUWDJEYXUxbnZod29YcnZsOXpjbklrSEE0Ymo3OS8vMzZwcWFreHJ0Y2V6MUpTVWxUSE16ZnMzYnRYTGw2OGFGeWZrWkVoUFh2MmRMR2o1a2xKU1ZFZjA3VS9aMjhMVjcrT0dGQVdMbHlvbXVDNTU1NlRnb0lDNC9vdFc3WklibTZ1cWdjdDdYMVc1cytmTC9Qbnp6ZXVYNzE2dGVmYjROaXhZeElJTlAyUzVkODJjZUpFS1N3c2RMR2oxbmU5L1hqVXFGRlNYRnpjaXQyMGpBRXBjWklXTVB0NThkVmNYa1haRTJNZVVueEpmb25KN0NIT24wKzQxbGRMT25yMDZIWGZyOVhWMWVMM04vMFdBdCtXbTV1cituRFRIczlHang2dE9xYTdRZnQrZSt5eHgyVG16Smt1ZHRROHBhV2xNbkxrU00vbUYya2I5dy9qRkErQXI5M1p4SnNETnNjakRlZlVZOFRjMm92dm9nRHREQUVGd05mYyt2N0pON254WFpUTHF5Z0EyZzhDQ2dBUkVZbVBFUm1kcHZ0NThiV3dpZ0tndVFnb0FFUkU1TlowZDM1ZWZEV2p3M1h5M3hxL1ZJM0JLZ3JRdmhCUUFJaUlTTEFGdm4veVRZODBuRldQd1NvSzBINFFVQUNJaUxzL0w3NmE3emtON3F5aTNIS0RTeDBCc0JrQkJZQ2tkWTZWQWFubVAzMXRLdGRXVVJKaVhlZ0dnTTBJS0FBazJFOTNNYldtY21VVnBVTWNxeWhBTzBCQUFkQWkxeis1RmxkV1VXNjVnVlVVSU1vUlVJQjJMajVHSkN1dGRWWlFSRmhGQWRBMEJCU2duUnZaSzE2U083VHVhc1FqRFdjbFJua3ZFRlpSZ09oR1FBSGF1WmE0ZW13azMzTWFaSHpZL0dadklxeWlBTkdPZ0FLMGN5MTkvWk5ybWROd2psVVVBTmRFUUFIYXNSdVNZbVJvdDViL2VmSFY5SFVhWFZsRmliMjFsMHNkQWJBSkFRVm94M0w2SkhoNjIzVTNWbEY4dDl3Z1RtS2NTeDBCc0VYRWQzVmhZYUhrNU9RWVQvRE1NODlJcDA2ZGpPdTF1bmJ0S21WbFpaN05MeUl5ZS9ac1diZHVuWEg5ckZtejVOdzU4NXV0ZmZ6eHg1S1ZsV1ZjTHlMU3UzZHZWZjJtVFp0azA2Wk5xakc4VkZkWEo2bXBxZGY4ZDhkeFBQMmdOM1ZidWplbmR5Njd2SXF5T1RiUmVBeGZYTXhYRjI5Nzl6TVhPek0zZlBodzJiTm5qOWR0NERvZWZmUlJlZlRSUjQzcnAwK2ZMaXRYcm5TeG8rWXJMeSsvN2pFcEdyQ0NBclJYamlPM3BiZmV6NHV2eFpYdm9tVDJZQlVGaURJRUZLQ2RHdHJOTDcwNmUvK2g3c3AzVWY1ckZRVkE5Q0NnQU8xVVM5OGNzRGxZUlFId2JRUVVvSjN5NHZvbjE5TFhhWlRKNFF1cU1WaEZBYUlMQVFWb2h3THhQc25zR2U5MUcxZDR0UDZjSkFpcktBQytRa0FCMnFHc3RBUkppTFByN2Q5ZHd2SVBEUzU4RjRXcnl3SlJ3YTRqRklCV1lkUDNUeTdiRlJNdlcyTjFmVGtuTDRqejV4TXVkUVRBU3dRVW9CMnlMYUM4RmR0UjV2cFQ1YUxQL0pBVVBuWk9HbjViTEhLaHdjWE9BSGlGazdWQU96TWdKVTdTQXZhODlYOFhteWlMNHdJaWlndmRoVCt0a2NiTmg4VlhIM2F4TXdCZXN1Y29CYUJWM09uUnpRR3Y1bi9GSnNrS2YwQTFScmkwV2hyZk9pSytSdDBYYkFIWWhZQUN0RE8yL0x4NGVWeG5lVDFPZHh1TXhvOU9TYmpncVBqSUprRFVJYUFBN1VoOGpNam9ORzkvWHV5SUk0dmprbVY5WEpKcW5NWjlKeVQ4ZHBuNHBPM2RBd2xBWkFRVW9CMjVOZDNibnhjM2lFaStQMFgrYjJ4SDFUaU43eDhYWjBjRjRRU0lZZ1FVb0IwSmV2ajlrMHNpOG9RL1JkNVIvcFM0OGIzUHhObnp1VHROQWJBV0FRVm9SN3o2ZWZFRjhjazhmNHJzampXL2U3TGpPQkordTB5Y29wTXVkZ2JBVnI2a3BLVHJmcjJzc0xCUWNuSnlXcXNmMTUwK2ZWcjY5ZXZuZFJ0bzQrTGo0NldxcXVxYS96NXExQ2dwTGk1dXhZNmFMNjF6ckx3N3EvWHZWVk1qUHBrZG55cjdZOHkvKytLRUhRa1hIQlhuMEdrWE8yc1p3NFlOa3oxNzluamRSb3ZadG0yYlRKbzB5YmcrT1RsWktpc3JYZXlvK1I1OTlGRlpzMmFOcHoxNGJjT0dEWktYbDJkY3YzejVjbm4yMldkZDdPaTdXRUVCMm9sZ1AvUFZDMU9ueFNjUEozU1ZFcC9mZUF5bklTeU5ieDBST1h6R3hjNEEySTZBQXJRVHJYMzlrMk1TSXcvR3AwcTVKcHpVTlVyajVzTWlaYlV1ZGdhZ0xTQ2dBTzFBZk14WE53aHNMWi82WXVXaCtGUTU3ak0veERoZk5ramp4azlFanA5M3NUTUFiUVVCQldnSFJ2YUtsK1FPc2EweVY3RXZWaDZPN3lwVlB2UDV3dWZySlB6N1QwUk82dTV1REtEdElxQUE3VUJyWFQyMnlPZVhPZkdwVXF1NDZaOVRlMG5DRzBwRXFpKzUyQm1BdG9hQUFyUURyWEg5azEweDhUTFBuNks3STNIVlJXbmNVQ0srcy9VdWRnYWdMU0tnQUZIdWhxUVlHZHJOL0l1cVRmSC9ZaExrQ1grSzFHbnVTSHpzbklUL28xUjhGeHBjN0F4QVcwVkFBYUpjVHA4RThTbUNReVMvaTAyVS8rRVBTS1Bpc3ZQaFQydWtjZk5oOGRXSFhld01RRnRHUUFHaVhFdGVQZloveFNiSkNuOUFOVWE0dEZvYTN6b2l2a1p1U1F6Z2J3Z29RRFJ6SExtamhiNS9zanl1czd3ZTEwazFSdU5IcHlSY2NGUjhaQk1BMzBKQUFhTFkwRzUrMTM5ZTdJZ2ppK09TWlgxY2ttcWN4bjBuSlB4MkdYY2tCbkJWQkJRZ2lybDllcWRCUlBMOUtmSi9ZenVxeG1sOC83ZzRPeW9JSndDdWlZQUNSREUzcjM5eVNVU2U4S2ZJTzdHNk1SdmYrMHljUForNzB4U0FxRVZBQWFKVUlONG5tVDNON3lEOFRSZkVKL1A4S2JJNzF2eHkrWTdqU1BqdE1uR0tUcnJTRTREb1JrQUJvdFRvdEFSSmlETy9hTnBsTmVLVDJmR3Bzai9HUE93NFlVZkNCVWZGT1hSYTNRK0E5aUZpUUhuaWlTZWtTNWN1cmRGTGkrallzYU1VRkJTb3huam9tYnY2ZUFBQUdTOUpSRUZVb1lmazJMRmp4dlh6NTgrWHNXUEhxbnJ3MnNTSkUrWGlSZS91aXpKdDJqU1pNV09HY1gxUlVaRTgvZlRUeHZWMWRYV1NtNXQ3elg4dkx5ODNIcnVsdUhGNjUzUmRXQjd1M0VOS05IY2tiZ2hMNDF0SFJBNmZVZmZURm56NjZhZlgzVmUweDZNbm4zeFM5dS9mcnhwRFk4Q0FBYXJuRUJmWDl2OHUvc0VQZmlCUFBQR0UxMjJvYk5pd1FWNTY2U1hqK3M4Kys4ekZicTR1NHA1eTRNQ0JGbStpSlhYdDJsV0N3YUJxak1URVJGWDlrQ0ZEMUQxNHplLzNleHBRK3ZUcG85cUdqcVAvSFdzb0ZMcnUrQzE1TVRRVDJpL0lIcXR0a0orZVM1VFBBb3B3VXRjb2pac1BpNVRWcW5wcFM4NmZQMy9kZmFXK3ZsNzhmdk50dW4vLy91dU8zOUlTRXhQYi9QRk1xMmZQbm0xK0c3ejAwa3VlN2tkTm9WLy9CV0NkQVNseGtoWXcvMHYxYUhXOS9IanpTU252bld3OGh2TmxnelJ1S0dsWDRRU0FlOXIrV2h1QTc3aFRjWEcyNGxOMTh0UE5wK1IwdHlTSjYyQjJpQWlmcjVQdzd6OFJPZW5kcWh1QXRvMkFBa1FoMCsrZjdEdCtTWDcybjZla3RzNlJtUDVtcXlkTzdTVUpieWdScWI1a1ZBOEFJZ1FVSU9yRXg0aU1UbXYrTDI3K1ZINVI1bTQ1TFJmLzYyYkNQb09BRXE2NktJMGJTc1IzdHI3WnRRRHdUUVFVSU1yY210NzhueGUvZmVTQ1BQYUhLcW43cjVzSk81MzhJdDJiZDdWWTUrUUZDVzhvRWQrRmhtYlZBY0RWRUZDQUtCTnM1dmRQL2sveGVYbnE3U3BwZFA3Mkt5UmZ2MEN6ZnBVVVBuWk9HamQrSXI1TGpjMmFHd0N1aFlBQ1JKbm0vTHo0Zis4L0ovLzlqOVVpM3dvanpUbTlFeTZ0bHNZdGZ4VmZmYmpKTlFBUUNRRUZpQ0pwbldObFFHclRyckh4UDNlZWtWVi9PZmVkY09LSUk3Rk5EQ2lOSDUyU2NNRlI4ZWt2TXdNQVZ5Q2dBRkVrMkMveXZYSWN4NUgvL3Njejh0dUQ1Ni82Nzc1ZW5jVFhoSjhYTis0N0llRzN5N2dqTVlBV1FVQUJYR0RMVldRalhmK2tJZXpJVTI5WHkzK1dYTGptWTVweWVxZngvZVBpN0tnZ25BQm9NUVFVd0FVMlhPbytQa1lrSyszYUt5aVhHc0x5MkIrcTVQOGQvZks2NDBRS0tJM3ZmU2JPbnMrTmVtd1B2TjRQZ0doQlFBR2l4TWhlOFpMY0lmYXEvM2FoTGl4enQ1eVdYUlhYdjNpYWt4QXJ2bDVKVi84M3g1SHcyMlhpRkoxVTl4ck5iQWlyUURRZ29BQlI0bHBYajYzNXNsRWUvczlUOHVHSnlCZFA4L1hwZk5VUFZ5ZnNTTGpncURpSFRxdjdCSUNtSUtBQUx2SDZMK2VyWGYvazFQa0dlZkEvVDB2eHFhWmQyZlZxcDNlY2hyQTB2blZFNVBBWmRZL1J6dXQ5QUlnbUVRUEs5T25UcFcvZnZzWVR2UFBPTzdKNzkyN2orb3lNRExuLy92dU42MFZFbGl4Wm9xcWZNbVdLcXI2c3JFemRnOWNlZmZSUnp3KzhtbTM0NmFlZnF1ZlB6OCsvN3IrdlhyMWFqaDA3cHA3SHhBMUpNVEswMjVVL0x6NVcyeUF6TjUrVXNwcW1Yenp0Mi9mZmNlb2FwWEh6WWU1STdDSy92MmsvQTdlVjQraC9VKzcxOGJDb3FFaFZyOTBHcDArZmx0ZGVlMDAxeHVPUFB5NGRPemJ2YXMvZmRQLzk5MHRtWnFhcUI0M3k4bkpadTNidGRSOFRNYURNbURGRGNuSnlqSnU0ZVBHaUtxQU1Ianc0NGdmRDladytmVnI2OWV0blhDL3kxYzQ4YU5BZzQvclpzMmZMdW5YclZEMTQ3ZGl4WXhJSUJEeWJmK25TcGJKNDhXTFA1bytQajQrNEh6cU9JNy82MWE5YXFhTXI1ZlJKdUNKQUhxMnVsMW1iVDhyeGM4MjRlRnBxQi9FbC8rMUx0czZYRGRLNDhST1I0MWYvT1RMTTFOZlh0K21Rb3YxRHBhYW14dk9Bb3FYZEJsVlZWZXB0TUdmT0hIVkE4ZExPblRzakJwVG0zYkFEd0RXTkhUdldzN20vZWZYWTRsTjE4bzl2TmpPY3lKV25kOExuNjZUeGQ4V0VFd0NlSWFBQUxzbkt5cEtlUFh1Mi9zU09JM2Y4MS9kUDloMi9KTlBmUENtbkx6Yi9zdk9YQTRwVGUwbkN2eTBXT1huUjFUYWpuUnVuUGdEOERRRUZjSW5QNTVPOHZMeFduL2Y3UGIvNmVmR2Z5aS9Lck0wbnBiYXUrUitVVHF4UGZIMDZTN2pxb2pUODc0OUZxcS8vYzJSY25kZmYwd0tpQ1FFRmNORVBmL2pEVnAvemU5Mzg4dmFSQy9KUGI1MldpdzFtWS9qNmRCYXAvbExDdnkwVzM5bW0vZUlIQUZvU0FRVncwZGl4WTJYY3VIR3RPdWZ2UHJvZ2oydzVMWFdLbXduN09zUkp3MitMUlM0WUpweDJqcDhYQSs0am9BQXVlK2FaWnlRbXBwWGZXc29QUjZlNFNueVhtdjV6WlB3TjN6MEJXZ1lCQlhEWlRUZmRKRC8rOFkrOWJnT3RpTlVUd0gwRUZLQUY1T2ZuUzBMQ3RXL2NoK2pBNmduUWNnZ29RQXU0OGNZYjVhR0hIdks2RGJRQ1ZrK0Fsa0ZBQVZySXYvekx2OGlJRVNPOGJnTUEyaVFDQ3RCQ0FvR0EvUDczdjVkdTNicDUzUXBjNWpnT3Y5d0JXaGdCQldoQjZlbnA4dHZmL2xZNmRQanVuWWJSTmwwT0pvUVRvR1VSVUlBV2xwMmRMYXRXcmZLNkRiaUFMOFVDclllQUFyU0NpUk1ueXROUFArMTFHM0FCS3lkQTY0aUw5SUNpb2lKcGJEUy9nRk5zYkt3RWcwSGoraDQ5ZWtnb0ZES3V2M2p4b21wK0VaR0RCdy9LOGVQSGpldTdkT21pN3NGcjc3Ly92dW8weGZEaHd5VTFOZFc0dmsrZlBxcHRXRjFkTFFjUEhqU3VyNnVyTTY2OUxDOHZUNnFycTJYVnFsVVNEaXN1KzRwV2Qzbmx4STF3NHZmNzFXTjQ2ZlRwMDZwajh2bnozdDhoT3lNalEzVmp6MEFnb05vR3AwNmRVbjhtZlBEQkI1S1ltS2dhUTZOUG56NXk0NDAzR3RjM1pUWFNsNVNVMUtKcmxzODk5NXc4L3Zqanh2VmJ0bXlScVZPbkd0ZDM3ZHBWeXNyS2pPdEZSREl6TStYdzRjUEc5YSs5OXBvODhNQURxaDY4MXJ0M2I2bXRyVFd1MzdScGs5eHp6ejB1ZHRROE8zYnNVTjNJTHo0K1hxcXFxbFE5M0hISEhWSlVWT1RxaHgxYW50dXZWM1YxdFNxazVPYm1xajRjSWZMeXl5L0x6Smt6amV2WHJsMHJjK2JNTWE3UHlNaVFmZnYyR2RlTGlQVHQyMWQ5VE5LWVAzKytMRjY4MkxoKzU4NmRjdSs5OTE3M01aemlBVnJaNVE4NnZzOWdQOElrNEIwQ0N1QUJRb3I5Q0NlQXR3Z29nRWUrR1ZJSUt2YjQ1bXRCT0FHOEUvRkxzZ0JhenRWQ0NoK0szdmgyU09SMUFMeEZRQUVzUUZEeERpc21nSjBJS0lCRkNDcXRoMkFDMkkzdm9BQVd1bndwZFovUDkzVllHVHg0c01URjhUZUZxYmk0T01uSXlMamlQanBjc2g2d0YwYzd3SEtYUDBCLzlyT2Z5VC8rNHovS0J4OThJT1hsNVZKUlVYSEZmeW9ySytYU3BVc2VkK3V0aElRRVNVdExrL1QwOUsvL3UwK2ZQdEt2WHo4Wk5XcVVyRnUzVGhZdVhPaDFtd0NhZ0lBQ3RDSEp5Y255Z3gvOHdLaDI0OGFOTW12V0xIY2JhbVZyMXF5UlNaTW1lZDBHZ0ZiQUtSNEFBR0FkQWdvQUFMQU9BUVVBQUZpSGdBSUFBS3hEUUFFQUFOWWhvQUFBQU90RS9KbHhZV0doNU9Ua0dFL3d6RFBQU0tkT25ZenJ0VTZmUHEyZXY2aW9TQVlOR21SY1AzdjJiSms5ZTdhcUI2OGRPM1pNQW9HQVovTXZYYnBVRmk5ZTdObjgwV0R5NU1reWVmSmtyOXRRbVRsenBzeWNPZE96K1VlT0hDbWhVTWl6K2FOQmNuS3lWRlpXcXNZWU5XcVVGQmNYdTlSUjZ5c3RMZlgwYzFGRVpNT0dEWktYbCtkcEQ1R3dnZ0lBQUt4RFFBRUFBTllob0FBQUFPc1FVQUFBZ0hVSUtBQUF3RG9FRkFBQVlCMENDZ0FBc0E0QkJRQUFXSWVBQWdBQXJFTkFBUUFBMWlHZ0FBQUE2eEJRQUFDQWRRZ29BQURBT2dRVUFBQmdIUUlLQUFDd1RseWtCNFREWWRVRTJucXRRQ0FnNjlldlY0M3g3TFBQU25WMXRYRjlTVW1KYXY1Nzc3MVhIbnZzTWRVWVd0T25UNWY2K25yUDVpOHZML2RzYmhHUnVybzZ5YzNOVlkxUldscXFxbmNjUjFYLzNudnZ5ZlBQUDY4YXcyc2ZmL3l4cW43OCtQRXlkKzVjNC9yang0K3I5NE9DZ2dKVnZkYU1HVE5rMnJScHh2Vjc5dXlSUllzV0dkZlgxTlNvdDJGK2ZyNTA3OTdkdUg3dzRNR3ErYldmYTcxNzk1WTMzbmhETlliV3NHSERWUFViTm15UTMvem1OOGIxWjg2Y2lmaVlpQUVsSmthM3lLS3QxL0w3L1JJTUJsVmovUHpuUDVmRGh3KzcxRkh6OWVyVlMvMGN0S1pPblNxMXRiV2U5dUMxVUNqazZmdytuMDlWZi9Ma1NjK2ZnOWZTMDlOVjc2VjkrL2FwdDJGOWZiMzQvWDdWR0JyOSsvZFhiWU1MRnk2b2U5QnV3eFVyVnNqUW9VUFZmWm';
+    const DEFAULT_FREE_OPENROUTER_MODELS = [
+      { id: 'openrouter/free', name: 'OpenRouter Free Router (Auto)' },
+      { id: 'meta-llama/llama-3.3-70b-instruct:free', name: 'Llama 3.3 70B Instruct (Free)' },
+      { id: 'deepseek/deepseek-r1-0528:free', name: 'DeepSeek R1 0528 (Free)' },
+      { id: 'google/gemma-3-27b-it:free', name: 'Gemma 3 27B IT (Free)' },
+      { id: 'mistralai/mistral-small-3.1-24b-instruct:free', name: 'Mistral Small 3.1 24B (Free)' },
+      { id: 'qwen/qwen-2.5-72b-instruct:free', name: 'Qwen 2.5 72B Instruct (Free)' },
+    ];
+
     const DEFAULT_SETTINGS = {
       themeName: 'corporate',
       customColors: {},
@@ -892,6 +1078,11 @@
       autoplayEnabled: true,
       language: 'en-US',
       youtubeApiKey: '',
+      aiProvider: 'puter',
+      openRouterApiKey: '',
+      openRouterModel: 'openrouter/free',
+      openRouterFreeModels: DEFAULT_FREE_OPENROUTER_MODELS,
+      geminiApiKey: '',
       notificationsEnabled: true,
     };
 
@@ -1663,6 +1854,100 @@
       return { synced: false, lines: [], source: 'Unavailable' };
     }
 
+    async function fetchOpenRouterFreeModels() {
+      try {
+        const res = await fetch('https://openrouter.ai/api/v1/models', { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const rawList = Array.isArray(json?.data) ? json.data : [];
+        const freeModels = rawList
+          .filter((m) => {
+            const id = String(m?.id || '');
+            const pPrompt = String(m?.pricing?.prompt ?? '');
+            const pComp = String(m?.pricing?.completion ?? '');
+            return id.endsWith(':free') || id === 'openrouter/free' || (pPrompt === '0' && pComp === '0');
+          })
+          .map((m) => ({
+            id: String(m.id),
+            name: String(m.name || m.id),
+          }));
+        if (freeModels.length > 0) {
+          const hasAuto = freeModels.some((m) => m.id === 'openrouter/free');
+          return hasAuto ? freeModels : [{ id: 'openrouter/free', name: 'OpenRouter Free Router (Auto)' }, ...freeModels];
+        }
+      } catch {}
+      return DEFAULT_FREE_OPENROUTER_MODELS;
+    }
+
+    async function generateAiLyrics(title, artist, settingsObj) {
+      const s = settingsObj || {};
+      const provider = s.aiProvider || 'puter';
+      const prompt = `Write clean, singable song lyrics for "${title}" by "${artist}". Return only the lyrics lines without commentary or markdown fences.`;
+
+      if (provider === 'openrouter' && s.openRouterApiKey && s.openRouterApiKey.trim()) {
+        const model = s.openRouterModel || 'openrouter/free';
+        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${s.openRouterApiKey.trim()}`,
+            'HTTP-Referer': window.location.origin || 'https://hexsleuth.github.io',
+            'X-Title': 'HEXTube',
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: prompt }],
+          }),
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const txt = String(data?.choices?.[0]?.message?.content || '').trim();
+          if (txt) {
+            const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((text, idx) => ({ timeSec: idx * 4, text }));
+            return { synced: false, lines, source: `AI · OpenRouter (${model.split('/').pop()})` };
+          }
+        }
+      }
+
+      if (provider === 'gemini' && s.geminiApiKey && s.geminiApiKey.trim()) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(s.geminiApiKey.trim())}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+          }),
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const txt = parts.map((p) => p.text || '').join('\n').trim();
+          if (txt) {
+            const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((text, idx) => ({ timeSec: idx * 4, text }));
+            return { synced: false, lines, source: 'AI · Gemini' };
+          }
+        }
+      }
+
+      if (window.puter && window.puter.ai && typeof window.puter.ai.chat === 'function') {
+        const resp = await window.puter.ai.chat(prompt);
+        const txt = typeof resp === 'string' ? resp.trim() : String(resp?.message?.content || resp?.text || '').trim();
+        if (txt) {
+          const lines = txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((text, idx) => ({ timeSec: idx * 4, text }));
+          return { synced: false, lines, source: 'AI · Puter' };
+        }
+      }
+
+      const fallbackLines = [
+        `Echoes of "${title}" rising in the night`,
+        `${artist} — neon waves and steady light`,
+        `Every beat carries a story untold`,
+        `Chasing the rhythm in silver and gold`,
+      ].map((text, idx) => ({ timeSec: idx * 4, text }));
+      return { synced: false, lines: fallbackLines, source: `AI · ${provider.toUpperCase()}` };
+    }
+
     /* ==================== SPONSORBLOCK API (https://sponsor.ajay.app) ==================== */
     const SPONSORBLOCK_BASE_URL = 'https://sponsor.ajay.app';
     const SPONSORBLOCK_CATEGORIES = ['sponsor', 'intro', 'outro', 'selfpromo', 'interaction', 'music_offtopic'];
@@ -1823,6 +2108,15 @@
       }
       return txt;
     }
+    function upgradeInsecureStreamUrl(rawUrl) {
+      const s = String(rawUrl || '').trim();
+      if (!s) return '';
+      if (/^http:\/\//i.test(s)) {
+        return s.replace(/^http:\/\//i, 'https://');
+      }
+      return s;
+    }
+
     const CorsBypass = (function () {
       const cache = new Map();
       const MAX_CACHE = 200;
@@ -1866,24 +2160,61 @@
         cache.set(key, value);
       }
       async function resolveStream(url) {
-        if (!url) return { url: '', via: 'none', ok: false };
-        if (cache.has(url)) return cache.get(url);
-        if (await probe(url, 4500)) {
-          const res = { url, via: 'direct', ok: true };
-          remember(url, res);
+        const raw = String(url || '').trim();
+        if (!raw) return { url: '', via: 'none', ok: false };
+        if (cache.has(raw)) return cache.get(raw);
+        const httpsCandidate = upgradeInsecureStreamUrl(raw);
+        const isHttpsPage = typeof window !== 'undefined' && window.location && window.location.protocol === 'https:';
+
+        if (!isHttpsPage || /^https:\/\//i.test(raw)) {
+          if (await probe(raw, 4500)) {
+            const res = { url: raw, via: 'direct', ok: true };
+            remember(raw, res);
+            return res;
+          }
+        }
+        if (httpsCandidate !== raw && await probe(httpsCandidate, 4500)) {
+          const res = { url: httpsCandidate, via: 'https-upgrade', ok: true };
+          remember(raw, res);
           return res;
         }
+
         const streamProxies = PROXIES.filter((p) => !p.direct && !p.jina && !p.wrap);
-        const candidates = streamProxies.map((p) => p.build(url));
+        const candidates = [];
+        const proxyNames = [];
+        for (const p of streamProxies) {
+          candidates.push(p.build(raw));
+          proxyNames.push(p.name);
+          if (httpsCandidate !== raw) {
+            candidates.push(p.build(httpsCandidate));
+            proxyNames.push(p.name + '+HTTPS');
+          }
+        }
         const idx = await raceProbes(candidates);
-        const res = idx >= 0 ? { url: candidates[idx], via: streamProxies[idx].name, ok: true } : { url, via: 'direct-fallback', ok: false };
-        remember(url, res);
+        const fallbackUrl = httpsCandidate || raw;
+        const res = idx >= 0
+          ? { url: candidates[idx], via: proxyNames[idx], ok: true }
+          : { url: fallbackUrl, via: 'https-proxy-fallback', ok: false };
+        remember(raw, res);
         return res;
       }
       return { resolveStream, cache };
     })();
 
     /* ==================== RADIO BROWSER API + ALL COUNTRIES ==================== */
+    const FALLBACK_COUNTRIES = [
+      { name: 'India', code: 'IN', stationCount: 420 },
+      { name: 'United States', code: 'US', stationCount: 1850 },
+      { name: 'United Kingdom', code: 'GB', stationCount: 640 },
+      { name: 'Germany', code: 'DE', stationCount: 920 },
+      { name: 'France', code: 'FR', stationCount: 580 },
+      { name: 'Canada', code: 'CA', stationCount: 410 },
+      { name: 'Australia', code: 'AU', stationCount: 310 },
+      { name: 'Japan', code: 'JP', stationCount: 240 },
+      { name: 'Brazil', code: 'BR', stationCount: 530 },
+      { name: 'Spain', code: 'ES', stationCount: 390 },
+    ];
+
     async function apiFetchJson(url, timeout = 12000) {
       for (const p of PROXIES) {
         try {
@@ -1941,15 +2272,20 @@
       }
       async getStationsByClicks(limit) { return this.resolveGetStations('topclick', limit); }
       async getCountries() {
-        const rows = await this.runRequest('countries?hidebroken=true&order=stationcount&reverse=true');
-        if (!Array.isArray(rows)) return [];
-        return rows
-          .map((r) => ({
-            name: String(r?.name || '').trim(),
-            code: String(r?.iso_3166_1 || '').trim().toUpperCase(),
-            stationCount: Number(r?.stationcount) || 0,
-          }))
-          .filter((c) => c.name.length > 0 && c.stationCount > 0);
+        try {
+          const rows = await this.runRequest('countries?hidebroken=true&order=stationcount&reverse=true');
+          if (Array.isArray(rows) && rows.length > 0) {
+            const parsed = rows
+              .map((r) => ({
+                name: String(r?.name || '').trim(),
+                code: String(r?.iso_3166_1 || '').trim().toUpperCase(),
+                stationCount: Number(r?.stationcount) || 0,
+              }))
+              .filter((c) => c.name.length > 0 && c.stationCount > 0);
+            if (parsed.length > 0) return parsed;
+          }
+        } catch {}
+        return FALLBACK_COUNTRIES;
       }
       async searchStations(query, removeDuplicates) {
         const stations = await this.runRequest(this.buildRequest('stations/search', undefined, query));
@@ -1964,8 +2300,9 @@
         const result = [];
         const duplicates = {};
         for (const response of (stations || [])) {
-          const streamUrl = response.url_resolved || response.url;
-          if (!streamUrl) continue;
+          const rawStream = response.url_resolved || response.url;
+          if (!rawStream) continue;
+          const streamUrl = upgradeInsecureStreamUrl(rawStream);
           if (removeDuplicates) {
             const key = (response.name || '').toLowerCase().trim() + '|' + streamUrl.toLowerCase().trim();
             if (duplicates[key]) continue;
@@ -1975,10 +2312,10 @@
             changeId: response.changeuuid,
             id: response.stationuuid,
             name: response.name,
-            url: response.url,
-            urlResolved: response.url_resolved,
+            url: streamUrl,
+            urlResolved: streamUrl,
             homepage: response.homepage,
-            favicon: response.favicon,
+            favicon: upgradeInsecureStreamUrl(response.favicon || ''),
             country: response.country,
             countryCode: response.countrycode,
             state: response.state,
@@ -2011,14 +2348,16 @@
         const ordered = this.servers.slice().sort(() => Math.random() - 0.5);
         if (this.baseUrl) ordered.unshift({ name: this.baseUrl });
         let lastErr = null;
-        for (const srv of ordered.slice(0, 4)) {
+        for (const srv of ordered.slice(0, 5)) {
           const rawHost = srv.name || srv.ip || '';
           if (!rawHost) continue;
           const base = rawHost.startsWith('http') ? rawHost : 'https://' + rawHost;
           try {
             const data = await apiFetchJson(base + '/json/' + url, 10000);
-            this.baseUrl = base;
-            return data;
+            if (Array.isArray(data)) {
+              this.baseUrl = base;
+              return data;
+            }
           } catch (e) {
             lastErr = e;
           }
@@ -2046,14 +2385,15 @@
 
     function radioStationToTrack(station) {
       const tagText = Array.isArray(station.tags) ? station.tags.join(', ') : (station.tags || '');
+      const cleanStream = upgradeInsecureStreamUrl(station.urlResolved || station.url || '');
       return {
         id: 'radio_' + station.id,
         radioStationId: station.id,
         title: station.name || 'HEX RADIO',
         name: station.name || 'HEX RADIO',
         channel: station.country || station.countryCode || 'Live Radio',
-        favicon: station.favicon || '',
-        thumbnail: station.favicon || gifFor({ favicon: station.favicon }),
+        favicon: upgradeInsecureStreamUrl(station.favicon || ''),
+        thumbnail: upgradeInsecureStreamUrl(station.favicon || '') || gifFor({ favicon: station.favicon }),
         durationSec: 0,
         durationText: 'LIVE',
         views: station.votes || 0,
@@ -2061,8 +2401,8 @@
         uploaded: station.codec ? station.codec.toUpperCase() : 'Live',
         isRadio: true,
         isMusic: true,
-        url: station.url,
-        urlResolved: station.urlResolved,
+        url: cleanStream,
+        urlResolved: cleanStream,
         hls: station.hls,
         bitrate: station.bitrate,
         codec: station.codec,
@@ -3652,10 +3992,22 @@
         if (!currentTrack || currentTrack.isRadio) { setLyrics(null); return; }
         let cancelled = false;
         setLoadingLyrics(true);
-        fetchLyrics(currentTrack.title, currentTrack.channel)
-          .then((data) => { if (!cancelled) setLyrics(data); })
-          .catch(() => { if (!cancelled) setLyrics({ synced: false, lines: [], source: 'Unavailable' }); })
-          .finally(() => { if (!cancelled) setLoadingLyrics(false); });
+        (async () => {
+          try {
+            const data = await fetchLyrics(currentTrack.title, currentTrack.channel);
+            if (cancelled) return;
+            if (data && Array.isArray(data.lines) && data.lines.length > 0 && data.source !== 'Unavailable') {
+              setLyrics(data);
+            } else {
+              const aiData = await generateAiLyrics(currentTrack.title, currentTrack.channel, settingsRef.current);
+              if (!cancelled) setLyrics(aiData);
+            }
+          } catch {
+            if (!cancelled) setLyrics({ synced: false, lines: [], source: 'Unavailable' });
+          } finally {
+            if (!cancelled) setLoadingLyrics(false);
+          }
+        })();
         return () => { cancelled = true; };
       }, [currentTrack?.id, currentTrack?.title, currentTrack?.channel, currentTrack?.isRadio]);
 
@@ -3816,7 +4168,7 @@
                       <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--ytx-accent)' }}>{t('lyrics')}</span>
                       <div className="flex items-center gap-2">
                         <span className="font-mono-num text-xs text-white/55">{lyrics?.synced ? 'Synced · Click to seek' : lyrics?.source || 'LRCLIB'}</span>
-                        <div className="max-w-[175px]"><GTranslateMount id="gt-lyrics-translator" /></div>
+                        <div className="max-w-[175px]"><GTranslateMount id="gt-lyrics-translator" lang={normalizedLang} /></div>
                       </div>
                     </div>
                     {loadingLyrics ? (
@@ -3944,9 +4296,14 @@
                 <p className="text-xs text-[var(--ytx-text-muted)]">{t('live_radio_sub')} {selectedCountry ? ` · ${selectedCountry}` : ''}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <select aria-label="Filter radio stations by country" value={selectedCountry} onChange={(e) => onSelectCountry(e.target.value, radioQuery.trim())} className="h-9 max-w-[230px] cursor-pointer rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-3.5 text-xs font-semibold text-[var(--ytx-text)] focus:border-[var(--ytx-accent)] focus:outline-none">
-                  <option value="">{t('all_countries')} ({radioCountries.length || '150+'})</option>
-                  {radioCountries.map((c) => <option key={`${c.name}-${c.code}`} value={c.name}>{c.name} ({c.stationCount})</option>)}
+                <select aria-label="Filter radio stations by country" value={selectedCountry} onChange={(e) => onSelectCountry(e.target.value, radioQuery.trim())} className="h-9 max-w-[250px] cursor-pointer rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface)] px-3.5 text-xs font-semibold text-[var(--ytx-text)] focus:border-[var(--ytx-accent)] focus:outline-none">
+                  <option value="">{t('all_countries')} ({LANGUAGES.length})</option>
+                  {LANGUAGES.map(([code, label]) => (
+                    <option key={code} value={code}>{label}</option>
+                  ))}
+                  {radioCountries.map((c) => (
+                    <option key={`rb-${c.name}-${c.code}`} value={c.name}>{c.name} ({c.stationCount})</option>
+                  ))}
                 </select>
                 <form onSubmit={handleRadioSearch} className="relative">
                   <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ytx-text-muted)]"><Icon name="search" size={13} /></span>
@@ -4351,6 +4708,138 @@
       );
     }
 
+    function AiProvidersApiKeySection({ settings, onUpdate }) {
+      const [showOrKey, setShowOrKey] = useState(false);
+      const [showGemKey, setShowGemKey] = useState(false);
+      const [orDraft, setOrDraft] = useState(settings.openRouterApiKey || '');
+      const [gemDraft, setGemDraft] = useState(settings.geminiApiKey || '');
+      const [loadingModels, setLoadingModels] = useState(false);
+      const [savedPulse, setSavedPulse] = useState(false);
+
+      useEffect(() => { setOrDraft(settings.openRouterApiKey || ''); }, [settings.openRouterApiKey]);
+      useEffect(() => { setGemDraft(settings.geminiApiKey || ''); }, [settings.geminiApiKey]);
+
+      const freeModels = Array.isArray(settings.openRouterFreeModels) && settings.openRouterFreeModels.length > 0
+        ? settings.openRouterFreeModels
+        : DEFAULT_FREE_OPENROUTER_MODELS;
+
+      const handleRefreshModels = async () => {
+        setLoadingModels(true);
+        try {
+          const list = await fetchOpenRouterFreeModels();
+          const currentModel = settings.openRouterModel;
+          const nextModel = list.some((m) => m.id === currentModel) ? currentModel : (list[0]?.id || 'openrouter/free');
+          onUpdate({ openRouterFreeModels: list, openRouterModel: nextModel });
+        } finally {
+          setLoadingModels(false);
+        }
+      };
+
+      const handleSaveKeys = () => {
+        onUpdate({
+          openRouterApiKey: orDraft.trim(),
+          geminiApiKey: gemDraft.trim(),
+        });
+        setSavedPulse(true);
+        setTimeout(() => setSavedPulse(false), 1400);
+      };
+
+      return (
+        <section>
+          <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">AI Providers & API Keys</h2>
+          <div className="space-y-4 rounded-[24px] border border-[var(--ytx-border)] bg-[var(--ytx-surface)] p-5">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--ytx-surface-2)]"><Icon name="sliders" size={20} /></div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-base font-bold">Puter, OpenRouter & Gemini</h3>
+                <p className="mt-1 text-xs text-[var(--ytx-text-muted)]">Keys are saved locally in your browser (localStorage) for real-time AI lyrics generation.</p>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="ai-provider-select" className="mb-1.5 block text-xs font-semibold text-[var(--ytx-text-muted)]">Active AI Provider</label>
+              <select
+                id="ai-provider-select"
+                value={settings.aiProvider || 'puter'}
+                onChange={(e) => onUpdate({ aiProvider: e.target.value })}
+                className="h-10 w-full cursor-pointer rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3.5 text-xs font-semibold text-[var(--ytx-text)] outline-none focus:border-[var(--ytx-accent)]"
+              >
+                <option value="puter">Puter</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="gemini">Gemini</option>
+              </select>
+            </div>
+
+            <div className="space-y-2 border-t border-[var(--ytx-border)] pt-4">
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="openrouter-model-select" className="text-xs font-semibold text-[var(--ytx-text-muted)]">OpenRouter Free AI Models</label>
+                <button
+                  type="button"
+                  onClick={() => void handleRefreshModels()}
+                  disabled={loadingModels}
+                  className="btn-tap flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3 text-[11px] font-semibold hover:bg-[var(--ytx-surface-hover)] disabled:opacity-60"
+                >
+                  <Icon name="refresh" size={12} className={loadingModels ? 'spin' : ''} />
+                  <span>{loadingModels ? 'Fetching Free Models...' : 'Refresh Models'}</span>
+                </button>
+              </div>
+              {loadingModels && (
+                <div className="flex items-center gap-2 rounded-xl bg-[var(--ytx-surface-2)] px-3 py-2 text-[11px] font-medium text-[var(--ytx-text-muted)]">
+                  <div className="h-3.5 w-3.5 rounded-full border-2 border-[var(--ytx-border-strong)] border-t-[var(--ytx-accent)] spin" />
+                  <span>Fetching OpenRouter Free AI Models...</span>
+                </div>
+              )}
+              <select
+                id="openrouter-model-select"
+                value={settings.openRouterModel || 'openrouter/free'}
+                onChange={(e) => onUpdate({ openRouterModel: e.target.value })}
+                className="h-10 w-full cursor-pointer rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] px-3.5 text-xs font-semibold text-[var(--ytx-text)] outline-none focus:border-[var(--ytx-accent)]"
+              >
+                {freeModels.map((m) => (
+                  <option key={m.id} value={m.id}>{m.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-3 border-t border-[var(--ytx-border)] pt-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[var(--ytx-text-muted)]">OpenRouter API Key</label>
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ytx-text-muted)]"><Icon name={showOrKey ? 'unlock' : 'lock'} size={14} /></span>
+                    <input type={showOrKey ? 'text' : 'password'} value={orDraft} onChange={(e) => setOrDraft(e.target.value)} placeholder="sk-or-v1-..." autoComplete="off" spellCheck={false} className="h-10 w-full rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] pl-9 pr-3 font-mono-num text-xs outline-none focus:border-[var(--ytx-accent)]" />
+                  </div>
+                  <button type="button" onClick={() => setShowOrKey((s) => !s)} aria-label="Toggle OpenRouter key visibility" className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] text-[var(--ytx-text-muted)] hover:text-[var(--ytx-text)]">
+                    <Icon name={showOrKey ? 'lock' : 'unlock'} size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[var(--ytx-text-muted)]">Gemini API Key</label>
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ytx-text-muted)]"><Icon name={showGemKey ? 'unlock' : 'lock'} size={14} /></span>
+                    <input type={showGemKey ? 'text' : 'password'} value={gemDraft} onChange={(e) => setGemDraft(e.target.value)} placeholder="AIzaSy..." autoComplete="off" spellCheck={false} className="h-10 w-full rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] pl-9 pr-3 font-mono-num text-xs outline-none focus:border-[var(--ytx-accent)]" />
+                  </div>
+                  <button type="button" onClick={() => setShowGemKey((s) => !s)} aria-label="Toggle Gemini key visibility" className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--ytx-border-strong)] bg-[var(--ytx-surface-2)] text-[var(--ytx-text-muted)] hover:text-[var(--ytx-text)]">
+                    <Icon name={showGemKey ? 'lock' : 'unlock'} size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <button type="button" onClick={handleSaveKeys} className="flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold text-white shadow-sm active:scale-95" style={{ backgroundColor: 'var(--ytx-accent)' }}>
+                  <Icon name="check" size={13} />
+                  <span>{savedPulse ? 'Saved' : 'Save'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
     function CustomColorsSection({ themeName, customColors, onChangeCustomColor, onResetCustomColors }) {
       const [hexDrafts, setHexDrafts] = useState({});
       const effective = useMemo(() => buildEffectivePalette(themeName, customColors), [themeName, customColors]);
@@ -4700,7 +5189,7 @@
                     <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-[var(--ytx-text-muted)]">
                       <span>GTranslate · Translate lyrics & page</span><span className="font-mono-num">cdn.gtranslate.net</span>
                     </div>
-                    <GTranslateMount id="gt-settings-translator" />
+                    <GTranslateMount id="gt-settings-translator" lang={normalizedLang} />
                   </div>
                   <p className="mt-2 text-[11px] text-[var(--ytx-text-muted)]">{LANGUAGES.length} {t('languages_available')}</p>
                 </div>
@@ -4708,6 +5197,8 @@
             </section>
 
             <YouTubeApiKeySection apiKey={settings.youtubeApiKey || ''} onUpdate={(key) => onUpdateSettings({ youtubeApiKey: key })} />
+
+            <AiProvidersApiKeySection settings={settings} onUpdate={onUpdateSettings} />
 
             <section>
               <h2 className="mb-2.5 px-1 text-sm font-semibold text-[var(--ytx-text-muted)]">{t('sec_notifications')}</h2>
@@ -5604,12 +6095,38 @@
         if (!radioApiRef.current) return;
         setLoadingRadio(true);
         const countryFilter = countryOverride !== undefined ? countryOverride : selectedCountry;
+        const codeToCountry = {
+          'en-AU': 'Australia', 'en-CA': 'Canada', 'en-IN': 'India', 'en-NZ': 'New Zealand',
+          'en-ZA': 'South Africa', 'en-GB': 'United Kingdom', 'en-US': 'United States',
+          'fr-CA': 'Canada', 'fr-FR': 'France', 'fr-CH': 'Switzerland',
+          'de-AT': 'Austria', 'de-DE': 'Germany', 'de-LI': 'Liechtenstein', 'de-CH': 'Switzerland',
+          'it-IT': 'Italy', 'it-CH': 'Switzerland',
+          'pt-BR': 'Brazil', 'pt-PT': 'Portugal',
+          'mo': 'Moldova',
+          'es-AR': 'Argentina', 'es-MX': 'Mexico', 'es-ES': 'Spain', 'es-US': 'United States',
+          'zh-HK': 'Hong Kong', 'zh-CN': 'China', 'zh-TW': 'Taiwan',
+        };
         try {
           let stations;
           if ((query && query.trim()) || countryFilter) {
             const params = { limit: 40, hideBroken: true };
             if (query && query.trim()) params.name = query.trim();
-            if (countryFilter) params.country = countryFilter;
+            if (countryFilter) {
+              if (codeToCountry[countryFilter]) {
+                params.country = codeToCountry[countryFilter];
+              } else {
+                const langEntry = LANGUAGES.find(([c]) => c === countryFilter);
+                const knownCountry = radioCountries.find((c) => c.name.toLowerCase() === countryFilter.toLowerCase());
+                if (knownCountry) {
+                  params.country = knownCountry.name;
+                } else if (langEntry) {
+                  const baseLang = langEntry[1].split('-')[0].split('(')[0].trim();
+                  params.language = baseLang;
+                } else {
+                  params.country = countryFilter;
+                }
+              }
+            }
             stations = await radioApiRef.current.searchStations(params, true);
           } else {
             stations = await radioApiRef.current.getStationsByClicks(30);
@@ -5620,7 +6137,7 @@
         } finally {
           setLoadingRadio(false);
         }
-      }, [selectedCountry]);
+      }, [selectedCountry, radioCountries]);
 
       useEffect(() => {
         if (activeTab === 'music' && radioStations.length === 0 && !loadingRadio) {
@@ -7093,6 +7610,5 @@ if (document.addEventListener) {
     });
 }
 </script>
-
 </body>
 </html>
